@@ -1,0 +1,5 @@
+,modality,kind,raw_dim,embedding_dim,n_available
+0,left_fundus,embedding,2048,64,3198
+1,right_fundus,embedding,2048,64,3194
+2,demographics,tabular,2,2,3500
+3,keywords,text,1,64,3500

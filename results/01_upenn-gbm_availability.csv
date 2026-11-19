@@ -1,0 +1,6 @@
+,modality,n_available,percentage
+0,clinical,606,100.0
+1,molecular,510,84.2
+2,mri_structural,606,100.0
+3,mri_dti,527,87.0
+4,mri_dsc,472,77.9

@@ -1,0 +1,5 @@
+,modality,kind,raw_dim,embedding_dim,n_available
+0,clinical,tabular,14,20,580
+1,genomic,tabular,3,3,424
+2,wsi,embedding,1024,64,580
+3,ct,tabular,20,31,221

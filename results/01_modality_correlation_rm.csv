@@ -1,0 +1,13 @@
+modality,mmist-ccrcc,odir-5k,odir-5k-multilabel,upenn-gbm
+clinical,0.0936,,,0.0951
+ct,0.064,,,
+demographics,,0.048,0.0532,
+genomic,0.084,,,
+keywords,,0.0637,0.0618,
+left_fundus,,0.0347,0.0358,
+molecular,,,,0.0784
+mri_dsc,,,,0.0499
+mri_dti,,,,0.0455
+mri_structural,,,,0.0465
+right_fundus,,0.0343,0.0366,
+wsi,0.0466,,,

@@ -1,0 +1,9 @@
+method,mmist-ccrcc,odir-5k-binary,odir-5k-multilabel,upenn-gbm
+m0_complete_case,33.0,607.0,607.0,78.0
+m1_masking,116.0,700.0,700.0,121.0
+m2_zero_fill,116.0,700.0,700.0,121.0
+m3_mean,116.0,700.0,700.0,121.0
+m4_knn,116.0,700.0,700.0,121.0
+m5_learnable_token,116.0,700.0,700.0,121.0
+m6_graph_imputation,116.0,700.0,700.0,121.0
+m7_proposed,116.0,700.0,700.0,121.0

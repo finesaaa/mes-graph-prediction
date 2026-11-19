@@ -1,0 +1,4 @@
+,dataset,raw_records,raw_patients,samples,cohort_patients,total_raw_features
+0,mmist-ccrcc,618,618,618 wsi files,580,1061
+1,upenn-gbm,671,630,671 mri sessions,606,4758
+2,odir-5k,3500,3500,"7000 fundus images, 6392 embeddings",3500,4099

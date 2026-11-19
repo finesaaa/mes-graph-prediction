@@ -1,0 +1,6 @@
+,modality,cell_missing_%,cols_with_missing,n_cols,max_col_missing_%
+0,clinical,23.47,2,4,87.8
+1,molecular,24.51,1,2,49.0
+2,mri_structural,0.88,1152,1728,1.8
+3,mri_dti,1.01,1152,1728,1.9
+4,mri_dsc,0.99,865,1296,4.4

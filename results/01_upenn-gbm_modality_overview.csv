@@ -1,0 +1,6 @@
+,modality,kind,raw_dim,embedding_dim,n_available
+0,clinical,tabular,4,6,606
+1,molecular,tabular,2,3,510
+2,mri_structural,embedding,1728,64,606
+3,mri_dti,embedding,1728,64,527
+4,mri_dsc,embedding,1296,64,472

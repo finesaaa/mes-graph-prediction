@@ -1,0 +1,11 @@
+,dataset,check,count
+0,mmist-ccrcc,duplicate case_id (raw),0
+1,upenn-gbm,patient dengan >1 mri session (raw),41
+2,odir-5k,duplicate patient ID (raw),0
+3,odir-5k,duplicate image file name,0
+4,mmist-ccrcc,patient dengan vector wsi identik,0
+5,upenn-gbm,patient dengan vector mri_structural identik,0
+6,upenn-gbm,patient dengan vector mri_dti identik,0
+7,upenn-gbm,patient dengan vector mri_dsc identik,0
+8,odir-5k,patient dengan vector left_fundus identik,0
+9,odir-5k,patient dengan vector right_fundus identik,0

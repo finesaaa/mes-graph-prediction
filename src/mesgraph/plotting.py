@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 
-def plot_metric(df, metric="f1_macro", order=None, height=3.4, aspect=1.4):
+def plot_metric(df, metric="f1_macro", order=None, height=3.4, aspect=1.4, save_as=None):
     """bar chart mean ± std (lintas seed dan fold) per method, satu panel per task."""
     order = order or list(dict.fromkeys(df["method"]))
     g = sns.catplot(data=df, x="method", y=metric, col="task", kind="bar", order=order,
@@ -13,5 +13,7 @@ def plot_metric(df, metric="f1_macro", order=None, height=3.4, aspect=1.4):
     g.set_xticklabels(rotation=45, ha="right")
     g.set_titles("{col_name}")
     g.fig.suptitle(metric, y=1.02)
+    if save_as:
+        from .experiment import save_figure
+        save_figure(g.fig, save_as)
     plt.show()
-    return g

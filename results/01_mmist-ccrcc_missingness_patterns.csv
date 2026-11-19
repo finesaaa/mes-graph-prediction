@@ -1,0 +1,5 @@
+,n_patients,modalities,complete
+1110,260,"clinical, genomic, wsi",False
+1111,164,"clinical, genomic, wsi, ct",True
+1010,99,"clinical, wsi",False
+1011,57,"clinical, wsi, ct",False

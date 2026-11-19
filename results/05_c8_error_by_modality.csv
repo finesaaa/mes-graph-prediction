@@ -1,0 +1,15 @@
+task,modality,available,n,n_pos,fn_rate,fp_rate
+mmist-ccrcc,genomic,False,468.0,72.0,0.1944,0.2449
+mmist-ccrcc,genomic,True,1272.0,93.0,0.5914,0.1756
+mmist-ccrcc,ct,False,1077.0,126.0,0.3413,0.2282
+mmist-ccrcc,ct,True,663.0,39.0,0.6667,0.1394
+upenn-gbm,molecular,False,288.0,174.0,0.3851,0.2632
+upenn-gbm,molecular,True,1530.0,621.0,0.4364,0.3135
+upenn-gbm,mri_dti,False,237.0,99.0,0.5859,0.3913
+upenn-gbm,mri_dti,True,1581.0,696.0,0.4023,0.2949
+upenn-gbm,mri_dsc,False,402.0,192.0,0.4635,0.4048
+upenn-gbm,mri_dsc,True,1416.0,603.0,0.4129,0.2829
+odir-5k-binary,left_fundus,False,906.0,270.0,0.0111,0.0425
+odir-5k-binary,left_fundus,True,9594.0,3150.0,0.0,0.0042
+odir-5k-binary,right_fundus,False,918.0,267.0,0.0112,0.0461
+odir-5k-binary,right_fundus,True,9582.0,3153.0,0.0,0.0037

@@ -1,0 +1,14 @@
+,r
+ajcc_clin_metastasis_cm,0.3663
+ajcc_path_tumor_stage,0.3076
+ajcc_path_tumor_pt,0.2755
+ajcc_path_metastasis_pm,0.2752
+grade,0.2211
+age_diag,0.1527
+ajcc_path_nodes_pn,0.1298
+gender,-0.0283
+race_Asian,-0.0269
+race_White,0.0217
+race_Hispanic or Latino,-0.015
+race_other,0.0078
+race_Black or African American,0.0003

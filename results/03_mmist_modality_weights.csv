@@ -1,0 +1,5 @@
+,modality,r_m,w_m (jika semua modality dimiliki bersama)
+0,clinical,0.1088,0.332
+1,genomic,0.0938,0.286
+2,wsi,0.0493,0.15
+3,ct,0.0757,0.231

@@ -1,0 +1,4 @@
+,dataset,n_neg (0),n_pos (1),pos_%,imbalance_ratio
+0,mmist-ccrcc,525,55,9.5,9.55
+1,upenn-gbm,341,265,43.7,1.29
+2,odir-5k-binary,2360,1140,32.6,2.07

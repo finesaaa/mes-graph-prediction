@@ -1,0 +1,5 @@
+,modality,n_available,percentage
+0,clinical,580,100.0
+1,genomic,424,73.1
+2,wsi,580,100.0
+3,ct,221,38.1

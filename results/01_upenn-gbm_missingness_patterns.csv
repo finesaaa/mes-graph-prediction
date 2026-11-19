@@ -1,0 +1,9 @@
+,n_patients,modalities,complete
+11111,389,"clinical, molecular, mri_structural, mri_dti, mri_dsc",True
+10111,76,"clinical, mri_structural, mri_dti, mri_dsc",False
+11100,60,"clinical, molecular, mri_structural",False
+11110,55,"clinical, molecular, mri_structural, mri_dti",False
+10100,12,"clinical, mri_structural",False
+10110,7,"clinical, mri_structural, mri_dti",False
+11101,6,"clinical, molecular, mri_structural, mri_dsc",False
+10101,1,"clinical, mri_structural, mri_dsc",False

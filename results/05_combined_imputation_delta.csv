@@ -1,0 +1,17 @@
+task,comparison,delta_f1_macro,std,folds_better
+mmist-ccrcc,c5_impute − c1_mask,0.0,0.0,0/15
+mmist-ccrcc,c6_impute+over − c2_mask+over,-0.0238,0.054,4/15
+mmist-ccrcc,c7_impute+under − c3_mask+under,0.0072,0.0707,10/15
+mmist-ccrcc,c8_impute+weight − c4_mask+weight,0.0187,0.0783,7/15
+upenn-gbm,c5_impute − c1_mask,-0.0177,0.0235,3/15
+upenn-gbm,c6_impute+over − c2_mask+over,0.0074,0.0506,9/15
+upenn-gbm,c7_impute+under − c3_mask+under,-0.0009,0.0462,6/15
+upenn-gbm,c8_impute+weight − c4_mask+weight,-0.0131,0.0534,6/15
+odir-5k-binary,c5_impute − c1_mask,0.0003,0.0012,4/15
+odir-5k-binary,c6_impute+over − c2_mask+over,0.0006,0.0016,7/15
+odir-5k-binary,c7_impute+under − c3_mask+under,-0.0002,0.0029,4/15
+odir-5k-binary,c8_impute+weight − c4_mask+weight,-0.0,0.0012,3/15
+odir-5k-multilabel,c5_impute − c1_mask,0.0225,0.0295,10/15
+odir-5k-multilabel,c6_impute+over − c2_mask+over,0.0148,0.0127,14/15
+odir-5k-multilabel,c7_impute+under − c3_mask+under,-0.0005,0.0117,6/15
+odir-5k-multilabel,c8_impute+weight − c4_mask+weight,-0.0091,0.0161,7/15

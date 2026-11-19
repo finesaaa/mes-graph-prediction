@@ -1,0 +1,4 @@
+,modality,cell_missing_%,cols_with_missing,n_cols,max_col_missing_%
+0,left_fundus,0.0,0,2048,0.0
+1,right_fundus,0.0,0,2048,0.0
+2,demographics,0.0,0,2,0.0

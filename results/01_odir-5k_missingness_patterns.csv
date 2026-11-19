@@ -1,0 +1,5 @@
+,n_patients,modalities,complete
+1111,3034,"left_fundus, right_fundus, demographics, keywords",True
+1011,164,"left_fundus, demographics, keywords",False
+0111,160,"right_fundus, demographics, keywords",False
+0011,142,"demographics, keywords",False
