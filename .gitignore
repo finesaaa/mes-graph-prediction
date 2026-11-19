@@ -1,3 +1,9 @@
 # foto fundus mentah ODIR-5K (1,3 GB, 7.000 file): unduh sendiri, lihat data/odir-5k/README.md
 data/odir-5k/training-images/
 .DS_Store
+
+# hasil smoke test dan environment lokal
+results/quick/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
