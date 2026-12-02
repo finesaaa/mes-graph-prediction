@@ -7,3 +7,4 @@ results/quick/
 .venv/
 __pycache__/
 .ipynb_checkpoints/
+_docs

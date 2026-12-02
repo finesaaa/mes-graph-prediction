@@ -1,0 +1,9 @@
+task,method,label,tn,fp,fn,tp
+odir-5k-binary,c1_mask,positive,6144,936,2341,1079
+odir-5k-binary,c2_mask+over,positive,4439,2641,1103,2317
+odir-5k-binary,c3_mask+under,positive,4228,2852,1010,2410
+odir-5k-binary,c4_mask+weight,positive,4152,2928,942,2478
+odir-5k-binary,c5_impute,positive,6098,982,2256,1164
+odir-5k-binary,c6_impute+over,positive,4461,2619,1133,2287
+odir-5k-binary,c7_impute+under,positive,4300,2780,1068,2352
+odir-5k-binary,c8_impute+weight,positive,4238,2842,1011,2409

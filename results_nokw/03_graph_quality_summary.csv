@@ -1,0 +1,6 @@
+task,scheme,all,complete,incomplete
+odir-5k-binary,correlation,0.544,0.5337,0.6109
+odir-5k-binary,equal,0.5435,0.5333,0.6096
+odir-5k-binary,hybrid,0.544,0.5339,0.6099
+odir-5k-binary,naive,0.5992,0.5973,0.6108
+odir-5k-binary,random,0.5623,,

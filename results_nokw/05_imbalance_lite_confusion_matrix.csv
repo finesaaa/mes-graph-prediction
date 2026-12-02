@@ -1,0 +1,11 @@
+task,method,label,tn,fp,fn,tp
+odir-5k-binary,xgb_i0_none,positive,6502,578,2651,769
+odir-5k-binary,xgb_i1_oversampling,positive,5074,2006,1573,1847
+odir-5k-binary,xgb_i3_undersampling,positive,4444,2636,1196,2224
+odir-5k-binary,xgb_i4_class_weight,positive,4930,2150,1439,1981
+odir-5k-binary,xgb_i6_threshold,positive,5051,2029,1536,1884
+odir-5k-binary,graph_i0_none,positive,6118,962,2292,1128
+odir-5k-binary,graph_i1_oversampling,positive,4438,2642,1126,2294
+odir-5k-binary,graph_i3_undersampling,positive,4461,2619,1232,2188
+odir-5k-binary,graph_i4_class_weight,positive,4299,2781,1030,2390
+odir-5k-binary,graph_i6_threshold,positive,4956,2124,1451,1969

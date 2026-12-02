@@ -1,0 +1,13 @@
+G0 no graph, XGBoost & 0.591 & 0.170 & 0.649 & 0.576 & \textbf{0.629} & 0.579 \\
+G0 no graph, MLP & 0.496 & 0.467 & 0.600 & 0.548 & -- & -- \\
+G0 no graph, cross-attention & 0.491 & 0.539 & 0.602 & 0.626 & -- & -- \\
+G1 graph only, GCN & 0.577 & 0.618 & 0.637 & 0.618 & 0.519 & 0.608 \\
+G2 graph only, GraphSAGE & 0.584 & 0.600 & 0.631 & 0.633 & -- & -- \\
+G3 graph only, GAT & 0.598 & \textbf{0.697} & 0.638 & \textbf{0.645} & 0.491 & 0.548 \\
+G4 XGBoost + GCN embedding & 0.612 & 0.267 & 0.640 & 0.587 & 0.625 & 0.569 \\
+G5 XGBoost + GraphSAGE embedding & 0.606 & 0.248 & 0.635 & 0.599 & -- & -- \\
+G6 XGBoost + GAT embedding & \textbf{0.622} & 0.267 & 0.639 & 0.587 & 0.623 & 0.556 \\
+G7 residual correction, GCN & 0.572 & 0.648 & \textbf{0.652} & 0.642 & 0.617 & 0.694 \\
+G8 residual correction, GAT & 0.608 & 0.455 & 0.650 & 0.628 & 0.623 & 0.664 \\
+G9 cross-attention + GNN & 0.518 & 0.545 & 0.620 & 0.634 & -- & -- \\
+F8 proposed graph model & 0.619 & 0.618 & 0.639 & 0.595 & 0.621 & \textbf{0.710} \\

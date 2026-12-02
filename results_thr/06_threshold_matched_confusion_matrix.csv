@@ -1,0 +1,13 @@
+task,method,label,tn,fp,fn,tp
+mmist-ccrcc,xgb_f1_thr,positive,1477,98,110,55
+mmist-ccrcc,xgb_bacc_thr,positive,1394,181,86,79
+mmist-ccrcc,xgb_cw_bacc_thr,positive,1288,287,84,81
+mmist-ccrcc,graph_bacc_thr,positive,1212,363,65,100
+upenn-gbm,xgb_f1_thr,positive,729,294,338,457
+upenn-gbm,xgb_bacc_thr,positive,706,317,335,460
+upenn-gbm,xgb_cw_bacc_thr,positive,641,382,289,506
+upenn-gbm,graph_bacc_thr,positive,683,340,323,472
+odir-5k-binary,xgb_f1_thr,positive,5051,2029,1536,1884
+odir-5k-binary,xgb_bacc_thr,positive,3728,3352,835,2585
+odir-5k-binary,xgb_cw_bacc_thr,positive,3762,3318,853,2567
+odir-5k-binary,graph_bacc_thr,positive,4042,3038,929,2491

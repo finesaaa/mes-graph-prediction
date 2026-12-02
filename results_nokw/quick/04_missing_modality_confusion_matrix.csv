@@ -1,0 +1,8 @@
+task,method,label,tn,fp,fn,tp
+odir-5k-binary,m1_masking,positive,1407,953,405,735
+odir-5k-binary,m2_zero_fill,positive,1344,1016,347,793
+odir-5k-binary,m3_mean,positive,1331,1029,338,802
+odir-5k-binary,m4_knn,positive,1350,1010,389,751
+odir-5k-binary,m5_learnable_token,positive,1375,985,354,786
+odir-5k-binary,m6_graph_imputation,positive,1324,1036,374,766
+odir-5k-binary,m7_proposed,positive,1430,930,392,748

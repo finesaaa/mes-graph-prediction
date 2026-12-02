@@ -1,0 +1,7 @@
+task,method,label,tn,fp,fn,tp
+odir-5k-binary,f0_left_fundus,positive,3852,2592,1102,2048
+odir-5k-binary,f0_right_fundus,positive,4171,2258,1172,1981
+odir-5k-binary,f0_demographics,positive,4009,3071,1685,1735
+odir-5k-binary,f2_early_xgb,positive,4930,2150,1439,1981
+odir-5k-binary,f7_mm_transformer,positive,3967,3113,989,2431
+odir-5k-binary,f8_proposed_graph,positive,4209,2871,993,2427

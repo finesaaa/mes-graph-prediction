@@ -1,0 +1,120 @@
+modalities : ['left_fundus', 'right_fundus', 'demographics']
+results dir: /Users/maroqijalil/Documents/_Bismillah Double Degree ITSxNTUST/Term 1/Data Mining/mes-graph-prediction/results_nokw | seeds: [0, 1, 2] | folds: 5 | quick: False
+[13:21:07] START 02_fusion
+[odir-5k-binary] seed=0 fold=0 selesai
+[odir-5k-binary] seed=0 fold=1 selesai
+[odir-5k-binary] seed=0 fold=2 selesai
+[odir-5k-binary] seed=0 fold=3 selesai
+[odir-5k-binary] seed=0 fold=4 selesai
+[odir-5k-binary] seed=1 fold=0 selesai
+[odir-5k-binary] seed=1 fold=1 selesai
+[odir-5k-binary] seed=1 fold=2 selesai
+[odir-5k-binary] seed=1 fold=3 selesai
+[odir-5k-binary] seed=1 fold=4 selesai
+[odir-5k-binary] seed=2 fold=0 selesai
+[odir-5k-binary] seed=2 fold=1 selesai
+[odir-5k-binary] seed=2 fold=2 selesai
+[odir-5k-binary] seed=2 fold=3 selesai
+[odir-5k-binary] seed=2 fold=4 selesai
+hasil disimpan: results/02_fusion_results.csv, _predictions.csv, _summary.csv, _confusion_matrix.csv
+[13:24:20] DONE  02_fusion in 3.2 min (total 3.2 min)
+[13:24:20] START 02_modality_ablation
+[odir-5k-binary] seed=0 fold=0 selesai
+[odir-5k-binary] seed=0 fold=1 selesai
+[odir-5k-binary] seed=0 fold=2 selesai
+[odir-5k-binary] seed=0 fold=3 selesai
+[odir-5k-binary] seed=0 fold=4 selesai
+[odir-5k-binary] seed=1 fold=0 selesai
+[odir-5k-binary] seed=1 fold=1 selesai
+[odir-5k-binary] seed=1 fold=2 selesai
+[odir-5k-binary] seed=1 fold=3 selesai
+[odir-5k-binary] seed=1 fold=4 selesai
+[odir-5k-binary] seed=2 fold=0 selesai
+[odir-5k-binary] seed=2 fold=1 selesai
+[odir-5k-binary] seed=2 fold=2 selesai
+[odir-5k-binary] seed=2 fold=3 selesai
+[odir-5k-binary] seed=2 fold=4 selesai
+hasil disimpan: results/02_modality_ablation_results.csv, _predictions.csv, _summary.csv, _confusion_matrix.csv
+[13:28:00] DONE  02_modality_ablation in 3.7 min (total 6.9 min)
+[13:28:00] START 04_missing_modality
+[odir-5k-binary] seed=0 fold=0 selesai
+[odir-5k-binary] seed=0 fold=1 selesai
+[odir-5k-binary] seed=0 fold=2 selesai
+[odir-5k-binary] seed=0 fold=3 selesai
+[odir-5k-binary] seed=0 fold=4 selesai
+[odir-5k-binary] seed=1 fold=0 selesai
+[odir-5k-binary] seed=1 fold=1 selesai
+[odir-5k-binary] seed=1 fold=2 selesai
+[odir-5k-binary] seed=1 fold=3 selesai
+[odir-5k-binary] seed=1 fold=4 selesai
+[odir-5k-binary] seed=2 fold=0 selesai
+[odir-5k-binary] seed=2 fold=1 selesai
+[odir-5k-binary] seed=2 fold=2 selesai
+[odir-5k-binary] seed=2 fold=3 selesai
+[odir-5k-binary] seed=2 fold=4 selesai
+hasil disimpan: results/04_missing_modality_results.csv, _predictions.csv, _summary.csv, _confusion_matrix.csv
+[13:37:32] DONE  04_missing_modality in 9.5 min (total 16.4 min)
+[13:37:32] START 04_imputation_fidelity
+hasil disimpan: results_nokw/04_imputation_fidelity.csv
+tabel disimpan: results_nokw/04_imputation_fidelity_summary.csv
+[13:38:29] DONE  04_imputation_fidelity in 0.9 min (total 17.4 min)
+[13:38:29] START 05_combined
+[odir-5k-binary] seed=0 fold=0 selesai
+[odir-5k-binary] seed=0 fold=1 selesai
+[odir-5k-binary] seed=0 fold=2 selesai
+[odir-5k-binary] seed=0 fold=3 selesai
+[odir-5k-binary] seed=0 fold=4 selesai
+[odir-5k-binary] seed=1 fold=0 selesai
+[odir-5k-binary] seed=1 fold=1 selesai
+[odir-5k-binary] seed=1 fold=2 selesai
+[odir-5k-binary] seed=1 fold=3 selesai
+[odir-5k-binary] seed=1 fold=4 selesai
+[odir-5k-binary] seed=2 fold=0 selesai
+[odir-5k-binary] seed=2 fold=1 selesai
+[odir-5k-binary] seed=2 fold=2 selesai
+[odir-5k-binary] seed=2 fold=3 selesai
+[odir-5k-binary] seed=2 fold=4 selesai
+hasil disimpan: results/05_combined_results.csv, _predictions.csv, _summary.csv, _confusion_matrix.csv
+[13:44:31] DONE  05_combined in 6.0 min (total 23.4 min)
+[13:44:31] START 03_weighting
+[odir-5k-binary] seed=0 fold=0 selesai
+[odir-5k-binary] seed=0 fold=1 selesai
+[odir-5k-binary] seed=0 fold=2 selesai
+[odir-5k-binary] seed=0 fold=3 selesai
+[odir-5k-binary] seed=0 fold=4 selesai
+[odir-5k-binary] seed=1 fold=0 selesai
+[odir-5k-binary] seed=1 fold=1 selesai
+[odir-5k-binary] seed=1 fold=2 selesai
+[odir-5k-binary] seed=1 fold=3 selesai
+[odir-5k-binary] seed=1 fold=4 selesai
+[odir-5k-binary] seed=2 fold=0 selesai
+[odir-5k-binary] seed=2 fold=1 selesai
+[odir-5k-binary] seed=2 fold=2 selesai
+[odir-5k-binary] seed=2 fold=3 selesai
+[odir-5k-binary] seed=2 fold=4 selesai
+hasil disimpan: results/03_weighting_results.csv, _predictions.csv, _summary.csv, _confusion_matrix.csv
+[13:47:52] DONE  03_weighting in 3.3 min (total 26.7 min)
+[13:47:52] START 03_graph_quality
+hasil disimpan: results_nokw/03_graph_quality.csv
+tabel disimpan: results_nokw/03_graph_quality_summary.csv
+[13:48:33] DONE  03_graph_quality in 0.7 min (total 27.4 min)
+[13:48:33] START 03_graph_utilization
+[odir-5k-binary] seed=0 fold=0 selesai
+[odir-5k-binary] seed=0 fold=1 selesai
+[odir-5k-binary] seed=0 fold=2 selesai
+[odir-5k-binary] seed=0 fold=3 selesai
+[odir-5k-binary] seed=0 fold=4 selesai
+[odir-5k-binary] seed=1 fold=0 selesai
+[odir-5k-binary] seed=1 fold=1 selesai
+[odir-5k-binary] seed=1 fold=2 selesai
+[odir-5k-binary] seed=1 fold=3 selesai
+[odir-5k-binary] seed=1 fold=4 selesai
+[odir-5k-binary] seed=2 fold=0 selesai
+[odir-5k-binary] seed=2 fold=1 selesai
+[odir-5k-binary] seed=2 fold=2 selesai
+[odir-5k-binary] seed=2 fold=3 selesai
+[odir-5k-binary] seed=2 fold=4 selesai
+hasil disimpan: results/03_graph_utilization_results.csv, _predictions.csv, _summary.csv, _confusion_matrix.csv
+[13:56:44] DONE  03_graph_utilization in 8.2 min (total 35.6 min)
+[13:56:44] ALL DONE
+exit:0

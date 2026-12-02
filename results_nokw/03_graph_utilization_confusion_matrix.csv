@@ -1,0 +1,8 @@
+task,method,label,tn,fp,fn,tp
+odir-5k-binary,g0_xgb,positive,4930,2150,1439,1981
+odir-5k-binary,g1_gcn,positive,3469,3611,1339,2081
+odir-5k-binary,g3_gat,positive,3573,3507,1545,1875
+odir-5k-binary,g4_xgb+gcn,positive,4935,2145,1474,1946
+odir-5k-binary,g6_xgb+gat,positive,4982,2098,1517,1903
+odir-5k-binary,g7_residual_gcn,positive,4229,2851,1046,2374
+odir-5k-binary,g8_residual_gat,positive,4441,2639,1149,2271

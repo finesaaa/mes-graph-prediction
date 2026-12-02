@@ -1,0 +1,67 @@
+[14:28:38] START 06_threshold_matched -> /Users/maroqijalil/Documents/_Bismillah Double Degree ITSxNTUST/Term 1/Data Mining/mes-graph-prediction/results_thr
+[mmist-ccrcc] seed=0 fold=0 selesai
+[mmist-ccrcc] seed=0 fold=1 selesai
+[mmist-ccrcc] seed=0 fold=2 selesai
+[mmist-ccrcc] seed=0 fold=3 selesai
+[mmist-ccrcc] seed=0 fold=4 selesai
+[mmist-ccrcc] seed=1 fold=0 selesai
+[mmist-ccrcc] seed=1 fold=1 selesai
+[mmist-ccrcc] seed=1 fold=2 selesai
+[mmist-ccrcc] seed=1 fold=3 selesai
+[mmist-ccrcc] seed=1 fold=4 selesai
+[mmist-ccrcc] seed=2 fold=0 selesai
+[mmist-ccrcc] seed=2 fold=1 selesai
+[mmist-ccrcc] seed=2 fold=2 selesai
+[mmist-ccrcc] seed=2 fold=3 selesai
+[mmist-ccrcc] seed=2 fold=4 selesai
+[upenn-gbm] seed=0 fold=0 selesai
+[upenn-gbm] seed=0 fold=1 selesai
+[upenn-gbm] seed=0 fold=2 selesai
+[upenn-gbm] seed=0 fold=3 selesai
+[upenn-gbm] seed=0 fold=4 selesai
+[upenn-gbm] seed=1 fold=0 selesai
+[upenn-gbm] seed=1 fold=1 selesai
+[upenn-gbm] seed=1 fold=2 selesai
+[upenn-gbm] seed=1 fold=3 selesai
+[upenn-gbm] seed=1 fold=4 selesai
+[upenn-gbm] seed=2 fold=0 selesai
+[upenn-gbm] seed=2 fold=1 selesai
+[upenn-gbm] seed=2 fold=2 selesai
+[upenn-gbm] seed=2 fold=3 selesai
+[upenn-gbm] seed=2 fold=4 selesai
+[odir-5k-binary] seed=0 fold=0 selesai
+[odir-5k-binary] seed=0 fold=1 selesai
+[odir-5k-binary] seed=0 fold=2 selesai
+[odir-5k-binary] seed=0 fold=3 selesai
+[odir-5k-binary] seed=0 fold=4 selesai
+[odir-5k-binary] seed=1 fold=0 selesai
+[odir-5k-binary] seed=1 fold=1 selesai
+[odir-5k-binary] seed=1 fold=2 selesai
+[odir-5k-binary] seed=1 fold=3 selesai
+[odir-5k-binary] seed=1 fold=4 selesai
+[odir-5k-binary] seed=2 fold=0 selesai
+[odir-5k-binary] seed=2 fold=1 selesai
+[odir-5k-binary] seed=2 fold=2 selesai
+[odir-5k-binary] seed=2 fold=3 selesai
+[odir-5k-binary] seed=2 fold=4 selesai
+hasil disimpan: results/06_threshold_matched_results.csv, _predictions.csv, _summary.csv, _confusion_matrix.csv
+[14:31:18] DONE  06_threshold_matched in 2.7 min
+[14:31:18] START 05_imbalance_lite -> /Users/maroqijalil/Documents/_Bismillah Double Degree ITSxNTUST/Term 1/Data Mining/mes-graph-prediction/results_nokw
+[odir-5k-binary] seed=0 fold=0 selesai
+[odir-5k-binary] seed=0 fold=1 selesai
+[odir-5k-binary] seed=0 fold=2 selesai
+[odir-5k-binary] seed=0 fold=3 selesai
+[odir-5k-binary] seed=0 fold=4 selesai
+[odir-5k-binary] seed=1 fold=0 selesai
+[odir-5k-binary] seed=1 fold=1 selesai
+[odir-5k-binary] seed=1 fold=2 selesai
+[odir-5k-binary] seed=1 fold=3 selesai
+[odir-5k-binary] seed=1 fold=4 selesai
+[odir-5k-binary] seed=2 fold=0 selesai
+[odir-5k-binary] seed=2 fold=1 selesai
+[odir-5k-binary] seed=2 fold=2 selesai
+[odir-5k-binary] seed=2 fold=3 selesai
+[odir-5k-binary] seed=2 fold=4 selesai
+hasil disimpan: results/05_imbalance_lite_results.csv, _predictions.csv, _summary.csv, _confusion_matrix.csv
+[14:35:57] DONE  05_imbalance_lite in 4.6 min
+[14:35:57] ALL DONE

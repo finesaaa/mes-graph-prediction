@@ -1,0 +1,4 @@
+task,modality,graph,knn,mean
+odir-5k-binary,demographics,0.1394,0.0843,0.0164
+odir-5k-binary,left_fundus,0.0121,0.0108,-0.0096
+odir-5k-binary,right_fundus,0.0347,0.0356,0.0062

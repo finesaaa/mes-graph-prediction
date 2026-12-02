@@ -1,0 +1,5 @@
+task,method,label,tn,fp,fn,tp
+odir-5k-binary,w0_naive,positive,4176,2904,1003,2417
+odir-5k-binary,w1_equal,positive,4267,2813,1010,2410
+odir-5k-binary,w2_correlation,positive,4281,2799,1021,2399
+odir-5k-binary,w3_hybrid,positive,4286,2794,1020,2400

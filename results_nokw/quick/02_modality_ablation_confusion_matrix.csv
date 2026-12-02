@@ -1,0 +1,5 @@
+task,method,label,tn,fp,fn,tp
+odir-5k-binary,full,positive,1403,957,341,799
+odir-5k-binary,without_left_fundus,positive,1381,979,401,739
+odir-5k-binary,without_right_fundus,positive,1347,1013,392,748
+odir-5k-binary,without_demographics,positive,1391,969,343,797
