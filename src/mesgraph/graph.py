@@ -40,16 +40,47 @@ def _cosine(z):
     return (z_norm @ z_norm.T).astype(np.float32)
 
 
+# modality klinis untuk cpm: "clinical" jika ada, selain itu "demographics" (odir-5k)
+def clinical_modality(ff):
+    for name in ("clinical", "demographics"):
+        if name in ff.names:
+            return name
+    raise ValueError("tidak ada modality klinis untuk cpm")
+
+
+# clinical phenotype matching: w_ij = exp(-d_ij^2 / (2 * median(d^2)))
+# d = jarak euclidean embedding klinis; median heuristic dihitung pada pasangan di pool saja
+def clinical_phenotype_matching(ff, pool_idx=None):
+    z = ff.Z[clinical_modality(ff)].astype(np.float64)
+    sq = (z**2).sum(1)
+    d2 = np.maximum(sq[:, None] + sq[None, :] - 2 * z @ z.T, 0)
+    pool = np.arange(len(z)) if pool_idx is None else np.asarray(pool_idx)
+    sub = d2[np.ix_(pool, pool)]
+    med = np.median(sub[np.triu_indices(len(pool), 1)])
+    return np.exp(-d2 / (2 * max(med, EPS))).astype(np.float32)
+
+
+# min-max normalisasi ke [0, 1], opsional hanya memakai entri valid
+def _minmax(e, valid=None):
+    v = e[valid] if valid is not None else e[np.isfinite(e)]
+    lo, hi = float(v.min()), float(v.max())
+    return (e - lo) / max(hi - lo, EPS)
+
+
 # e_ij untuk semua pasangan patient
 # scheme:
 # - "equal"       : rata-rata s_ij^m pada M_ij (availability-aware edge)
 # - "correlation" : bobot w_m = |r_m| / sum_{m' in M_ij} |r_m'|
 # - "hybrid"      : w_m = lam / |M_ij| + (1 - lam) * |r_m| / sum |r_m'|
 # - "naive"       : baseline non-availability-aware, cosine pada concatenation zero-filled
+# - "cpm"         : clinical phenotype matching, gaussian rbf pada modality klinis (selalu available)
+# - "mes_cpm"     : lam * minmax(e_equal) + (1 - lam) * minmax(e_cpm)
 # pasangan tanpa modality bersama (|M_ij| = 0) diberi -inf (tidak boleh jadi edge)
-def similarity_matrix(ff, scheme="hybrid", r=None, lam=0.5):
+def similarity_matrix(ff, scheme="hybrid", r=None, lam=0.5, pool_idx=None):
     if scheme == "naive":
         return _cosine(ff.concat(with_mask=False))
+    if scheme == "cpm":
+        return clinical_phenotype_matching(ff, pool_idx)
 
     n, M = ff.A.shape
     r = np.ones(M) if r is None else np.abs(np.asarray(r, dtype=float))
@@ -78,6 +109,11 @@ def similarity_matrix(ff, scheme="hybrid", r=None, lam=0.5):
         e = e_corr
     elif scheme == "hybrid":
         e = lam * e_equal + (1 - lam) * e_corr
+    elif scheme == "mes_cpm":
+        # pasangan tanpa modality bersama tidak punya bukti mes -> skor mes 0 setelah normalisasi
+        mes = np.where(count > 0, _minmax(e_equal, count > 0), 0.0)
+        cpm = _minmax(clinical_phenotype_matching(ff, pool_idx))
+        return (lam * mes + (1 - lam) * cpm).astype(np.float32)
     else:
         raise ValueError(scheme)
 
@@ -122,7 +158,7 @@ def knn_graph(E, pool_idx, k):
 def build_graph(ff, y, pool_idx, scheme="hybrid", lam=0.5, k=10, r=None):
     if r is None and scheme in ("correlation", "hybrid"):
         r = modality_correlation(ff, y, pool_idx)
-    E = similarity_matrix(ff, scheme=scheme, r=r, lam=lam)
+    E = similarity_matrix(ff, scheme=scheme, r=r, lam=lam, pool_idx=pool_idx)
     edge_index, edge_weight = knn_graph(E, pool_idx, k)
     return PatientGraph(edge_index, edge_weight, E, np.asarray(pool_idx))
 

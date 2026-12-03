@@ -1,0 +1,63 @@
+results dir: /Users/maroqijalil/Documents/_Bismillah Double Degree ITSxNTUST/Term 1/Data Mining/mes-graph-prediction/results_cpm
+tabel disimpan: results_cpm/03_cpm_graph_quality.csv
+                        homophily  density
+task           scheme                     
+mmist-ccrcc    cpm         0.8713   0.0270
+               equal       0.8446   0.0270
+               hybrid      0.8470   0.0270
+               mes_cpm     0.8600   0.0270
+odir-5k-binary cpm         0.5637   0.0045
+               equal       0.5435   0.0045
+               hybrid      0.5440   0.0045
+               mes_cpm     0.5470   0.0045
+upenn-gbm      cpm         0.5649   0.0259
+               equal       0.5693   0.0259
+               hybrid      0.5702   0.0259
+               mes_cpm     0.5604   0.0259
+[mmist-ccrcc] seed=0 fold=0 selesai
+[mmist-ccrcc] seed=0 fold=1 selesai
+[mmist-ccrcc] seed=0 fold=2 selesai
+[mmist-ccrcc] seed=0 fold=3 selesai
+[mmist-ccrcc] seed=0 fold=4 selesai
+[mmist-ccrcc] seed=1 fold=0 selesai
+[mmist-ccrcc] seed=1 fold=1 selesai
+[mmist-ccrcc] seed=1 fold=2 selesai
+[mmist-ccrcc] seed=1 fold=3 selesai
+[mmist-ccrcc] seed=1 fold=4 selesai
+[mmist-ccrcc] seed=2 fold=0 selesai
+[mmist-ccrcc] seed=2 fold=1 selesai
+[mmist-ccrcc] seed=2 fold=2 selesai
+[mmist-ccrcc] seed=2 fold=3 selesai
+[mmist-ccrcc] seed=2 fold=4 selesai
+[upenn-gbm] seed=0 fold=0 selesai
+[upenn-gbm] seed=0 fold=1 selesai
+[upenn-gbm] seed=0 fold=2 selesai
+[upenn-gbm] seed=0 fold=3 selesai
+[upenn-gbm] seed=0 fold=4 selesai
+[upenn-gbm] seed=1 fold=0 selesai
+[upenn-gbm] seed=1 fold=1 selesai
+[upenn-gbm] seed=1 fold=2 selesai
+[upenn-gbm] seed=1 fold=3 selesai
+[upenn-gbm] seed=1 fold=4 selesai
+[upenn-gbm] seed=2 fold=0 selesai
+[upenn-gbm] seed=2 fold=1 selesai
+[upenn-gbm] seed=2 fold=2 selesai
+[upenn-gbm] seed=2 fold=3 selesai
+[upenn-gbm] seed=2 fold=4 selesai
+[odir-5k-binary] seed=0 fold=0 selesai
+[odir-5k-binary] seed=0 fold=1 selesai
+[odir-5k-binary] seed=0 fold=2 selesai
+[odir-5k-binary] seed=0 fold=3 selesai
+[odir-5k-binary] seed=0 fold=4 selesai
+[odir-5k-binary] seed=1 fold=0 selesai
+[odir-5k-binary] seed=1 fold=1 selesai
+[odir-5k-binary] seed=1 fold=2 selesai
+[odir-5k-binary] seed=1 fold=3 selesai
+[odir-5k-binary] seed=1 fold=4 selesai
+[odir-5k-binary] seed=2 fold=0 selesai
+[odir-5k-binary] seed=2 fold=1 selesai
+[odir-5k-binary] seed=2 fold=2 selesai
+[odir-5k-binary] seed=2 fold=3 selesai
+[odir-5k-binary] seed=2 fold=4 selesai
+hasil disimpan: results/03_cpm_results.csv, _predictions.csv, _summary.csv, _confusion_matrix.csv
+done
