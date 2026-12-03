@@ -1,0 +1,10 @@
+task,method,n_fn,median_prob,share_below_0_2
+mmist-ccrcc,g0_xgb,137,0.084,0.745
+mmist-ccrcc,g3_gat,50,0.195,0.52
+mmist-ccrcc,g7_residual_gcn,58,0.225,0.448
+odir-5k-binary,g0_xgb,1439,0.397,0.048
+odir-5k-binary,g3_gat,1545,0.483,0.0
+odir-5k-binary,g7_residual_gcn,1046,0.404,0.029
+upenn-gbm,g0_xgb,337,0.316,0.255
+upenn-gbm,g3_gat,282,0.385,0.05
+upenn-gbm,g7_residual_gcn,285,0.286,0.288

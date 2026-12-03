@@ -8,3 +8,4 @@ results/quick/
 __pycache__/
 .ipynb_checkpoints/
 _docs
+results_extra/cache/

@@ -1,0 +1,5 @@
+task,method,auroc,precision_pos,accuracy,f1_macro,recall_pos,balanced_accuracy
+mmist-ccrcc,b0_clingen_lr,0.789,0.261,0.779,0.622,0.709,0.748
+mmist-ccrcc,b0_clingen_xgb,0.805,0.363,0.863,0.681,0.582,0.737
+mmist-ccrcc,b1_all_xgb,0.756,0.426,0.899,0.591,0.17,0.573
+mmist-ccrcc,b2_proposed_graph,0.754,0.254,0.767,0.601,0.618,0.7

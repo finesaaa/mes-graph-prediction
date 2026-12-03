@@ -1,0 +1,5 @@
+task,method,f1_macro,recall_macro,precision_macro,accuracy,balanced_accuracy,hamming_loss,macro_auc
+odir-5k-multilabel,f1_early_lr,0.446,0.607,0.373,0.165,0.706,0.208,0.764
+odir-5k-multilabel,f8_proposed_graph,0.435,0.702,0.34,0.091,0.726,0.244,0.782
+odir-5k-multilabel,g0_xgb,0.439,0.446,0.447,0.267,0.664,0.155,0.782
+odir-5k-multilabel,g7_residual_gcn,0.411,0.744,0.314,0.064,0.722,0.289,0.785

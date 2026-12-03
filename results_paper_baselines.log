@@ -1,0 +1,53 @@
+[10:14:56] START 08_mmist_early_fusion
+[mmist-ccrcc] seed=0 fold=0 selesai
+[mmist-ccrcc] seed=0 fold=1 selesai
+[mmist-ccrcc] seed=0 fold=2 selesai
+[mmist-ccrcc] seed=0 fold=3 selesai
+[mmist-ccrcc] seed=0 fold=4 selesai
+[mmist-ccrcc] seed=1 fold=0 selesai
+[mmist-ccrcc] seed=1 fold=1 selesai
+[mmist-ccrcc] seed=1 fold=2 selesai
+[mmist-ccrcc] seed=1 fold=3 selesai
+[mmist-ccrcc] seed=1 fold=4 selesai
+[mmist-ccrcc] seed=2 fold=0 selesai
+[mmist-ccrcc] seed=2 fold=1 selesai
+[mmist-ccrcc] seed=2 fold=2 selesai
+[mmist-ccrcc] seed=2 fold=3 selesai
+[mmist-ccrcc] seed=2 fold=4 selesai
+hasil disimpan: results/08_mmist_early_fusion_results.csv, _predictions.csv, _summary.csv, _confusion_matrix.csv
+[10:15:12] DONE  08_mmist_early_fusion (total 0.3 min)
+[10:15:12] START 08_odir_cnn
+[10:15:13] decode 7000 foto fundus ke 224x224
+[10:21:06]   seed=0 fold=0 epoch=1/5 val_bce=0.5683
+[10:23:22]   seed=0 fold=0 epoch=2/5 val_bce=0.5567
+[10:25:31]   seed=0 fold=0 epoch=3/5 val_bce=0.6132
+[10:27:39]   seed=0 fold=0 epoch=4/5 val_bce=0.6542
+[10:30:00]   seed=0 fold=0 epoch=5/5 val_bce=0.6766
+[odir-5k-binary] seed=0 fold=0 selesai
+[10:32:41]   seed=0 fold=1 epoch=1/5 val_bce=0.5973
+[10:34:56]   seed=0 fold=1 epoch=2/5 val_bce=0.5695
+[10:37:16]   seed=0 fold=1 epoch=3/5 val_bce=0.6514
+[10:39:40]   seed=0 fold=1 epoch=4/5 val_bce=0.6727
+[10:41:50]   seed=0 fold=1 epoch=5/5 val_bce=0.7396
+[odir-5k-binary] seed=0 fold=1 selesai
+[10:44:13]   seed=0 fold=2 epoch=1/5 val_bce=0.6183
+[10:46:23]   seed=0 fold=2 epoch=2/5 val_bce=0.5568
+[11:11:55]   seed=0 fold=2 epoch=3/5 val_bce=0.5870
+[11:14:12]   seed=0 fold=2 epoch=4/5 val_bce=0.6943
+[11:16:31]   seed=0 fold=2 epoch=5/5 val_bce=0.7917
+[odir-5k-binary] seed=0 fold=2 selesai
+[11:19:00]   seed=0 fold=3 epoch=1/5 val_bce=0.5919
+[11:21:11]   seed=0 fold=3 epoch=2/5 val_bce=0.5827
+[11:23:21]   seed=0 fold=3 epoch=3/5 val_bce=0.8941
+[11:25:35]   seed=0 fold=3 epoch=4/5 val_bce=1.0225
+[11:27:45]   seed=0 fold=3 epoch=5/5 val_bce=0.9184
+[odir-5k-binary] seed=0 fold=3 selesai
+[11:30:17]   seed=0 fold=4 epoch=1/5 val_bce=0.5849
+[11:32:24]   seed=0 fold=4 epoch=2/5 val_bce=0.5341
+[11:34:30]   seed=0 fold=4 epoch=3/5 val_bce=0.6822
+[11:36:48]   seed=0 fold=4 epoch=4/5 val_bce=0.7397
+[11:39:08]   seed=0 fold=4 epoch=5/5 val_bce=0.7160
+[odir-5k-binary] seed=0 fold=4 selesai
+hasil disimpan: results/08_odir_cnn_results.csv, _predictions.csv, _summary.csv, _confusion_matrix.csv
+[11:39:21] DONE  08_odir_cnn (total 84.4 min)
+[11:39:21] ALL DONE

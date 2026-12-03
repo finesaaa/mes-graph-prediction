@@ -1,0 +1,5 @@
+task,method,label,tn,fp,fn,tp
+mmist-ccrcc,b0_clingen_lr,positive,1238,337,48,117
+mmist-ccrcc,b0_clingen_xgb,positive,1406,169,69,96
+mmist-ccrcc,b1_all_xgb,positive,1537,38,137,28
+mmist-ccrcc,b2_proposed_graph,positive,1232,343,63,102

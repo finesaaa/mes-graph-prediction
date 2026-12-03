@@ -37,9 +37,27 @@ CONTRASTS = [
     ("results_nokw", "02_modality_ablation", ODIR, "full", "without_right_fundus"),
     ("results", "05_imbalance", MAIN, "graph_i4_class_weight", "graph_i0_none"),
     ("results", "05_imbalance", MAIN, "graph_i4_class_weight", "xgb_i4_class_weight"),
-    ("results_nokw", "05_imbalance_lite", ODIR, "graph_i4_class_weight", "graph_i0_none"),
-    ("results_nokw", "05_imbalance_lite", ODIR, "graph_i4_class_weight", "xgb_i4_class_weight"),
-    ("results_thr", "06_threshold_matched", MAIN + ODIR, "graph_bacc_thr", "xgb_bacc_thr"),
+    (
+        "results_nokw",
+        "05_imbalance_lite",
+        ODIR,
+        "graph_i4_class_weight",
+        "graph_i0_none",
+    ),
+    (
+        "results_nokw",
+        "05_imbalance_lite",
+        ODIR,
+        "graph_i4_class_weight",
+        "xgb_i4_class_weight",
+    ),
+    (
+        "results_thr",
+        "06_threshold_matched",
+        MAIN + ODIR,
+        "graph_bacc_thr",
+        "xgb_bacc_thr",
+    ),
 ]
 
 
@@ -72,12 +90,20 @@ def main():
                 continue
             for metric in METRICS:
                 diff = (df_a[metric] - df_b[metric]).dropna()
-                rows.append({
-                    "task": task, "stage": stage, "a": name_a, "b": name_b,
-                    "metric": metric, "diff": diff.mean(), "std": diff.std(),
-                    "wins": int((diff > 0).sum()), "n": len(diff),
-                    "p_value": wilcoxon(diff).pvalue if diff.any() else 1.0,
-                })
+                rows.append(
+                    {
+                        "task": task,
+                        "stage": stage,
+                        "a": name_a,
+                        "b": name_b,
+                        "metric": metric,
+                        "diff": diff.mean(),
+                        "std": diff.std(),
+                        "wins": int((diff > 0).sum()),
+                        "n": len(diff),
+                        "p_value": wilcoxon(diff).pvalue if diff.any() else 1.0,
+                    }
+                )
 
     out_dir = ROOT / "results_summary"
     out_dir.mkdir(exist_ok=True)

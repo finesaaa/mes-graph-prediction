@@ -1,0 +1,37 @@
+[09:39:01] START 07_baseline_rerun
+[mmist-ccrcc] seed=0 fold=0 selesai
+[mmist-ccrcc] seed=0 fold=1 selesai
+[mmist-ccrcc] seed=0 fold=2 selesai
+[mmist-ccrcc] seed=0 fold=3 selesai
+[mmist-ccrcc] seed=0 fold=4 selesai
+[mmist-ccrcc] seed=1 fold=0 selesai
+[mmist-ccrcc] seed=1 fold=1 selesai
+[mmist-ccrcc] seed=1 fold=2 selesai
+[mmist-ccrcc] seed=1 fold=3 selesai
+[mmist-ccrcc] seed=1 fold=4 selesai
+[mmist-ccrcc] seed=2 fold=0 selesai
+[mmist-ccrcc] seed=2 fold=1 selesai
+[mmist-ccrcc] seed=2 fold=2 selesai
+[mmist-ccrcc] seed=2 fold=3 selesai
+[mmist-ccrcc] seed=2 fold=4 selesai
+hasil disimpan: results/07_baseline_rerun_results.csv, _predictions.csv, _summary.csv, _confusion_matrix.csv
+[09:39:13] DONE  07_baseline_rerun (total 0.2 min)
+[09:39:13] START 07_odir_multilabel
+[odir-5k-multilabel] seed=0 fold=0 selesai
+[odir-5k-multilabel] seed=0 fold=1 selesai
+[odir-5k-multilabel] seed=0 fold=2 selesai
+[odir-5k-multilabel] seed=0 fold=3 selesai
+[odir-5k-multilabel] seed=0 fold=4 selesai
+[odir-5k-multilabel] seed=1 fold=0 selesai
+[odir-5k-multilabel] seed=1 fold=1 selesai
+[odir-5k-multilabel] seed=1 fold=2 selesai
+[odir-5k-multilabel] seed=1 fold=3 selesai
+[odir-5k-multilabel] seed=1 fold=4 selesai
+[odir-5k-multilabel] seed=2 fold=0 selesai
+[odir-5k-multilabel] seed=2 fold=1 selesai
+[odir-5k-multilabel] seed=2 fold=2 selesai
+[odir-5k-multilabel] seed=2 fold=3 selesai
+[odir-5k-multilabel] seed=2 fold=4 selesai
+hasil disimpan: results/07_odir_multilabel_results.csv, _predictions.csv, _summary.csv, _confusion_matrix.csv
+[09:48:45] DONE  07_odir_multilabel (total 9.7 min)
+[09:48:45] ALL DONE

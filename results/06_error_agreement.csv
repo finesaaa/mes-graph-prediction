@@ -1,0 +1,7 @@
+task,graph_method,both_wrong,only_xgb_wrong,only_graph_wrong,both_right,only_xgb_wrong_pos,only_graph_wrong_pos
+mmist-ccrcc,g3_gat,23,31,117,409,30,0
+mmist-ccrcc,g7_residual_gcn,25,29,117,409,29,0
+odir-5k-binary,g3_gat,637,540,1032,1291,252,266
+odir-5k-binary,g7_residual_gcn,1030,147,244,2079,146,1
+upenn-gbm,g3_gat,120,78,90,318,44,27
+upenn-gbm,g7_residual_gcn,173,25,22,386,23,2

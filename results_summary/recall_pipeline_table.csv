@@ -1,0 +1,150 @@
+task,id,stage,model,missing,imb,recall,prec,f1,bacc,auroc,tp
+mmist-ccrcc,f0_clinical,02,single modality (clinical),–,class weight,0.5879,0.3139,0.6539,0.7254,0.8103,6.4667
+mmist-ccrcc,f1_early_lr,02,early fusion LR,mask,class weight,0.4,0.2459,0.6002,0.634,0.7186,4.4
+mmist-ccrcc,f2_early_xgb,02,early fusion XGBoost,mask,class weight,0.1697,0.4263,0.5905,0.5728,0.7558,1.8667
+mmist-ccrcc,f3_early_mlp,02,early fusion MLP,mask,class weight,0.4667,0.1528,0.4967,0.5784,0.5971,5.1333
+mmist-ccrcc,f4_late_weighted,02,late fusion weighted,per modality,class weight,0.4121,0.252,0.605,0.6403,0.7825,4.5333
+mmist-ccrcc,f5_late_stacking,02,late fusion stacking,per modality,class weight,0.7152,0.2146,0.5751,0.7176,0.7658,7.8667
+mmist-ccrcc,f6_cross_attention,02,cross-attention,mask,class weight,0.4667,0.147,0.5098,0.5844,0.6267,5.1333
+mmist-ccrcc,f7_mm_transformer,02,multimodal transformer,mask,class weight,0.5576,0.1468,0.4939,0.6004,0.6386,6.1333
+mmist-ccrcc,f8_proposed_graph,02,graph GCN (proposed),graph imputation,class weight,0.6182,0.2613,0.6193,0.7139,0.7548,6.8
+upenn-gbm,f0_clinical,02,single modality (clinical),–,class weight,0.6616,0.581,0.6417,0.6456,0.6973,35.0667
+upenn-gbm,f1_early_lr,02,early fusion LR,mask,class weight,0.5811,0.5463,0.6006,0.6028,0.6497,30.8
+upenn-gbm,f2_early_xgb,02,early fusion XGBoost,mask,class weight,0.5761,0.6171,0.6493,0.6487,0.7098,30.5333
+upenn-gbm,f3_early_mlp,02,early fusion MLP,mask,class weight,0.561,0.5353,0.5851,0.5889,0.6379,29.7333
+upenn-gbm,f4_late_weighted,02,late fusion weighted,per modality,class weight,0.6264,0.5949,0.6441,0.646,0.7072,33.2
+upenn-gbm,f5_late_stacking,02,late fusion stacking,per modality,class weight,0.6352,0.5998,0.6489,0.6513,0.7232,33.6667
+upenn-gbm,f6_cross_attention,02,cross-attention,mask,class weight,0.6063,0.5609,0.6149,0.6178,0.668,32.1333
+upenn-gbm,f7_mm_transformer,02,multimodal transformer,mask,class weight,0.6553,0.5402,0.6024,0.6101,0.6557,34.7333
+upenn-gbm,f8_proposed_graph,02,graph GCN (proposed),graph imputation,class weight,0.595,0.5963,0.6389,0.643,0.7,31.5333
+mmist-ccrcc,g0_cross_attention,03,cross-attention,mask,class weight,0.5394,0.146,0.4911,0.5916,0.6402,5.9333
+mmist-ccrcc,g0_mlp,03,MLP,mask,class weight,0.4667,0.1668,0.4963,0.58,0.6196,5.1333
+mmist-ccrcc,g0_xgb,03,XGBoost,mask,class weight,0.1697,0.4263,0.5905,0.5728,0.7558,1.8667
+mmist-ccrcc,g1_gcn,03,GCN saja,mask,class weight,0.6182,0.2141,0.5773,0.6904,0.7291,6.8
+mmist-ccrcc,g2_graphsage,03,GraphSAGE saja,mask,class weight,0.6,0.2392,0.5836,0.6863,0.7315,6.6
+mmist-ccrcc,g3_gat,03,GAT saja,mask,class weight,0.697,0.2383,0.5981,0.7272,0.7562,7.6667
+mmist-ccrcc,g4_xgb+gcn,03,XGBoost + GCN (fitur),mask,class weight,0.2667,0.3419,0.6115,0.6044,0.7769,2.9333
+mmist-ccrcc,g5_xgb+graphsage,03,XGBoost + GraphSAGE (fitur),mask,class weight,0.2485,0.3482,0.6057,0.5973,0.6955,2.7333
+mmist-ccrcc,g6_xgb+gat,03,XGBoost + GAT (fitur),mask,class weight,0.2667,0.3856,0.6224,0.6108,0.7497,2.9333
+mmist-ccrcc,g7_residual_gcn,03,XGBoost + residual GCN,mask,class weight,0.6485,0.2067,0.5719,0.6944,0.7709,7.1333
+mmist-ccrcc,g8_residual_gat,03,XGBoost + residual GAT,mask,class weight,0.4545,0.2572,0.6076,0.6565,0.7637,5.0
+mmist-ccrcc,g9_cross_attention+gnn,03,cross-attention + GNN,mask,class weight,0.5455,0.1641,0.5182,0.6165,0.6706,6.0
+upenn-gbm,g0_cross_attention,03,cross-attention,mask,class weight,0.6264,0.5427,0.6024,0.6068,0.6578,33.2
+upenn-gbm,g0_mlp,03,MLP,mask,class weight,0.5484,0.5544,0.5995,0.6006,0.6484,29.0667
+upenn-gbm,g0_xgb,03,XGBoost,mask,class weight,0.5761,0.6171,0.6493,0.6487,0.7098,30.5333
+upenn-gbm,g1_gcn,03,GCN saja,mask,class weight,0.6176,0.5891,0.637,0.6391,0.6983,32.7333
+upenn-gbm,g2_graphsage,03,GraphSAGE saja,mask,class weight,0.6327,0.5725,0.631,0.6349,0.6929,33.5333
+upenn-gbm,g3_gat,03,GAT saja,mask,class weight,0.6453,0.5845,0.6376,0.6417,0.6959,34.2
+upenn-gbm,g4_xgb+gcn,03,XGBoost + GCN (fitur),mask,class weight,0.5874,0.5985,0.6399,0.6402,0.7056,31.1333
+upenn-gbm,g5_xgb+graphsage,03,XGBoost + GraphSAGE (fitur),mask,class weight,0.5987,0.5886,0.6349,0.6361,0.6885,31.7333
+upenn-gbm,g6_xgb+gat,03,XGBoost + GAT (fitur),mask,class weight,0.5874,0.5982,0.639,0.6392,0.7007,31.1333
+upenn-gbm,g7_residual_gcn,03,XGBoost + residual GCN,mask,class weight,0.6415,0.6001,0.6524,0.6545,0.7086,34.0
+upenn-gbm,g8_residual_gat,03,XGBoost + residual GAT,mask,class weight,0.6277,0.6007,0.6501,0.6516,0.7102,33.2667
+upenn-gbm,g9_cross_attention+gnn,03,cross-attention + GNN,mask,class weight,0.634,0.5612,0.6203,0.6238,0.6781,33.6
+mmist-ccrcc,m0_complete_case,04,complete case,buang pasien tidak lengkap,class weight,0.2689,0.1032,0.4326,0.4871,0.499,0.6
+mmist-ccrcc,m1_masking,04,transformer,mask,class weight,0.5212,0.1342,0.4738,0.5727,0.6035,5.7333
+mmist-ccrcc,m2_zero_fill,04,transformer,zero fill,class weight,0.4424,0.118,0.4669,0.5409,0.5796,4.8667
+mmist-ccrcc,m3_mean,04,transformer,mean,class weight,0.4606,0.1126,0.4436,0.5243,0.5818,5.0667
+mmist-ccrcc,m4_knn,04,transformer,kNN,class weight,0.5091,0.123,0.4522,0.5466,0.5872,5.6
+mmist-ccrcc,m5_learnable_token,04,transformer,learnable token,class weight,0.5333,0.13,0.4658,0.5676,0.5996,5.8667
+mmist-ccrcc,m6_graph_imputation,04,transformer,graph imputation,class weight,0.5576,0.1481,0.4944,0.6001,0.6322,6.1333
+mmist-ccrcc,m7_proposed,04,graph GCN (proposed),graph imputation,class weight,0.6061,0.2453,0.6022,0.6973,0.7572,6.6667
+upenn-gbm,m0_complete_case,04,complete case,buang pasien tidak lengkap,class weight,0.6076,0.4664,0.564,0.5786,0.6226,18.3333
+upenn-gbm,m1_masking,04,transformer,mask,class weight,0.6453,0.5521,0.6124,0.6177,0.6518,34.2
+upenn-gbm,m2_zero_fill,04,transformer,zero fill,class weight,0.6277,0.525,0.5858,0.5923,0.6412,33.2667
+upenn-gbm,m3_mean,04,transformer,mean,class weight,0.6277,0.5364,0.5939,0.6007,0.6444,33.2667
+upenn-gbm,m4_knn,04,transformer,kNN,class weight,0.6214,0.5319,0.5897,0.596,0.6503,32.9333
+upenn-gbm,m5_learnable_token,04,transformer,learnable token,class weight,0.6566,0.5311,0.5932,0.6015,0.6289,34.8
+upenn-gbm,m6_graph_imputation,04,transformer,graph imputation,class weight,0.6528,0.5412,0.6037,0.6104,0.6552,34.6
+upenn-gbm,m7_proposed,04,graph GCN (proposed),graph imputation,class weight,0.605,0.5911,0.6383,0.6402,0.7091,32.0667
+mmist-ccrcc,c0_complete_case,05,graph GCN,buang pasien tidak lengkap,tanpa,0.0,0.0,0.5166,0.5333,0.454,0.0
+mmist-ccrcc,c1_mask,05,graph GCN,mask,tanpa,0.0,0.0,0.4751,0.5,0.7135,0.0
+mmist-ccrcc,c2_mask+over,05,graph GCN,mask,random oversampling,0.4667,0.3569,0.661,0.6873,0.7612,5.1333
+mmist-ccrcc,c3_mask+under,05,graph GCN,mask,undersampling,0.503,0.1493,0.5328,0.6337,0.6787,5.5333
+mmist-ccrcc,c4_mask+weight,05,graph GCN,mask,class weight,0.6,0.2386,0.5833,0.6829,0.7461,6.6
+mmist-ccrcc,c5_impute,05,graph GCN,graph imputation,tanpa,0.0,0.0,0.4751,0.5,0.74,0.0
+mmist-ccrcc,c6_impute+over,05,graph GCN,graph imputation,random oversampling,0.4121,0.3313,0.6372,0.6607,0.7568,4.5333
+mmist-ccrcc,c7_impute+under,05,graph GCN,graph imputation,undersampling,0.5818,0.1864,0.54,0.6595,0.6821,6.4
+mmist-ccrcc,c8_impute+weight,05,graph GCN,graph imputation,class weight,0.5818,0.2402,0.602,0.6944,0.746,6.4
+upenn-gbm,c0_complete_case,05,graph GCN,buang pasien tidak lengkap,tanpa,0.3452,0.6097,0.5864,0.6025,0.678,10.5333
+upenn-gbm,c1_mask,05,graph GCN,mask,tanpa,0.5157,0.6576,0.6495,0.6502,0.7122,27.3333
+upenn-gbm,c2_mask+over,05,graph GCN,mask,random oversampling,0.5673,0.5991,0.6356,0.637,0.7035,30.0667
+upenn-gbm,c3_mask+under,05,graph GCN,mask,undersampling,0.5849,0.6026,0.6361,0.6393,0.7053,31.0
+upenn-gbm,c4_mask+weight,05,graph GCN,mask,class weight,0.6164,0.5959,0.6415,0.6435,0.7074,32.6667
+upenn-gbm,c5_impute,05,graph GCN,graph imputation,tanpa,0.4931,0.6366,0.6318,0.6335,0.707,26.1333
+upenn-gbm,c6_impute+over,05,graph GCN,graph imputation,random oversampling,0.5811,0.6066,0.6431,0.6449,0.7101,30.8
+upenn-gbm,c7_impute+under,05,graph GCN,graph imputation,undersampling,0.5925,0.6019,0.6351,0.6382,0.6996,31.4
+upenn-gbm,c8_impute+weight,05,graph GCN,graph imputation,class weight,0.5748,0.5943,0.6284,0.6334,0.7027,30.4667
+mmist-ccrcc,graph_i0_none,05,graph GCN,graph imputation,tanpa,0.0,0.0,0.4751,0.5,0.7359,0.0
+mmist-ccrcc,graph_i1_oversampling,05,graph GCN,graph imputation,random oversampling,0.4,0.3104,0.6328,0.6549,0.7634,4.4
+mmist-ccrcc,graph_i2_smote,05,graph GCN,graph imputation,SMOTE,0.3939,0.3044,0.6234,0.6446,0.7578,4.3333
+mmist-ccrcc,graph_i3_undersampling,05,graph GCN,graph imputation,undersampling,0.6121,0.18,0.5463,0.6673,0.704,6.7333
+mmist-ccrcc,graph_i4_class_weight,05,graph GCN,graph imputation,class weight,0.6667,0.2654,0.6051,0.719,0.7573,7.3333
+mmist-ccrcc,graph_i5_focal,05,graph GCN,graph imputation,focal loss,0.0,0.0,0.4751,0.5,0.6848,0.0
+mmist-ccrcc,graph_i6_threshold,05,graph GCN,graph imputation,threshold tuning,0.3273,0.3716,0.6229,0.6287,0.7269,3.6
+mmist-ccrcc,xgb_i0_none,05,XGBoost,mask,tanpa,0.0667,0.3067,0.5272,0.5305,0.7656,0.7333
+mmist-ccrcc,xgb_i1_oversampling,05,XGBoost,mask,random oversampling,0.1333,0.3381,0.5646,0.5543,0.7479,1.4667
+mmist-ccrcc,xgb_i2_smote,05,XGBoost,mask,SMOTE,0.2909,0.4765,0.6459,0.627,0.798,3.2
+mmist-ccrcc,xgb_i3_undersampling,05,XGBoost,mask,undersampling,0.6727,0.1721,0.5231,0.6637,0.707,7.4
+mmist-ccrcc,xgb_i4_class_weight,05,XGBoost,mask,class weight,0.1697,0.4263,0.5905,0.5728,0.7558,1.8667
+mmist-ccrcc,xgb_i6_threshold,05,XGBoost,mask,threshold tuning,0.3333,0.3701,0.6327,0.6356,0.7656,3.6667
+upenn-gbm,graph_i0_none,05,graph GCN,graph imputation,tanpa,0.5119,0.6244,0.633,0.6337,0.7084,27.1333
+upenn-gbm,graph_i1_oversampling,05,graph GCN,graph imputation,random oversampling,0.5849,0.6064,0.6424,0.6443,0.711,31.0
+upenn-gbm,graph_i2_smote,05,graph GCN,graph imputation,SMOTE,0.522,0.6147,0.6208,0.6294,0.713,27.6667
+upenn-gbm,graph_i3_undersampling,05,graph GCN,graph imputation,undersampling,0.5774,0.5748,0.6186,0.6214,0.6843,30.6
+upenn-gbm,graph_i4_class_weight,05,graph GCN,graph imputation,class weight,0.6,0.6016,0.6424,0.644,0.708,31.8
+upenn-gbm,graph_i5_focal,05,graph GCN,graph imputation,focal loss,0.478,0.6416,0.6281,0.6319,0.7035,25.3333
+upenn-gbm,graph_i6_threshold,05,graph GCN,graph imputation,threshold tuning,0.5396,0.6149,0.6253,0.6339,0.7073,28.6
+upenn-gbm,xgb_i0_none,05,XGBoost,mask,tanpa,0.5409,0.6305,0.6476,0.6473,0.7061,28.6667
+upenn-gbm,xgb_i1_oversampling,05,XGBoost,mask,random oversampling,0.5522,0.6067,0.6379,0.6378,0.7017,29.2667
+upenn-gbm,xgb_i2_smote,05,XGBoost,mask,SMOTE,0.5836,0.6117,0.6473,0.6476,0.7156,30.9333
+upenn-gbm,xgb_i3_undersampling,05,XGBoost,mask,undersampling,0.6604,0.5954,0.6518,0.6552,0.7006,35.0
+upenn-gbm,xgb_i4_class_weight,05,XGBoost,mask,class weight,0.5761,0.6171,0.6493,0.6487,0.7098,30.5333
+upenn-gbm,xgb_i6_threshold,05,XGBoost,mask,threshold tuning,0.5748,0.6158,0.6397,0.6437,0.7061,30.4667
+odir-5k-binary,f2_early_xgb,02,early fusion XGBoost,mask,class weight,0.5792,0.4795,0.6287,0.6378,0.7037,132.0667
+odir-5k-binary,f7_mm_transformer,02,multimodal transformer,mask,class weight,0.7108,0.4385,0.6003,0.6356,0.689,162.0667
+odir-5k-binary,f8_proposed_graph,02,graph GCN (proposed),graph imputation,class weight,0.7096,0.4581,0.6209,0.6521,0.7138,161.8
+odir-5k-binary,g0_xgb,03,XGBoost,mask,class weight,0.5792,0.4795,0.6287,0.6378,0.7037,132.0667
+odir-5k-binary,g1_gcn,03,GCN saja,mask,class weight,0.6085,0.3664,0.5195,0.5492,0.5654,138.7333
+odir-5k-binary,g3_gat,03,GAT saja,mask,class weight,0.5482,0.3476,0.4912,0.5265,0.5366,125.0
+odir-5k-binary,g4_xgb+gcn,03,XGBoost + GCN (fitur),mask,class weight,0.569,0.4756,0.6246,0.633,0.7001,129.7333
+odir-5k-binary,g6_xgb+gat,03,XGBoost + GAT (fitur),mask,class weight,0.5564,0.4753,0.6231,0.6301,0.7005,126.8667
+odir-5k-binary,g7_residual_gcn,03,XGBoost + residual GCN,mask,class weight,0.6942,0.4544,0.6167,0.6457,0.7039,158.2667
+odir-5k-binary,g8_residual_gat,03,XGBoost + residual GAT,mask,class weight,0.664,0.4626,0.6229,0.6456,0.7034,151.4
+odir-5k-binary,m1_masking,04,transformer,mask,class weight,0.7009,0.4389,0.6011,0.6342,0.6891,159.8
+odir-5k-binary,m2_zero_fill,04,transformer,zero fill,class weight,0.6918,0.4369,0.5983,0.6302,0.6844,157.7333
+odir-5k-binary,m3_mean,04,transformer,mean,class weight,0.7099,0.4433,0.6054,0.6395,0.6909,161.8667
+odir-5k-binary,m4_knn,04,transformer,kNN,class weight,0.7003,0.4435,0.6051,0.6374,0.689,159.6667
+odir-5k-binary,m5_learnable_token,04,transformer,learnable token,class weight,0.6912,0.4398,0.6019,0.6331,0.6893,157.6
+odir-5k-binary,m6_graph_imputation,04,transformer,graph imputation,class weight,0.6851,0.442,0.6039,0.6335,0.6893,156.2
+odir-5k-binary,m7_proposed,04,graph GCN (proposed),graph imputation,class weight,0.7015,0.4566,0.6191,0.6491,0.7122,159.9333
+odir-5k-binary,c1_mask,05,graph GCN,mask,tanpa,0.3155,0.5383,0.5917,0.5916,0.7108,71.9333
+odir-5k-binary,c2_mask+over,05,graph GCN,mask,random oversampling,0.6775,0.4673,0.6279,0.6522,0.7144,154.4667
+odir-5k-binary,c3_mask+under,05,graph GCN,mask,undersampling,0.7047,0.4582,0.6203,0.6509,0.7079,160.6667
+odir-5k-binary,c4_mask+weight,05,graph GCN,mask,class weight,0.7246,0.4585,0.6217,0.6555,0.7162,165.2
+odir-5k-binary,c5_impute,05,graph GCN,graph imputation,tanpa,0.3404,0.5442,0.6032,0.6008,0.7146,77.6
+odir-5k-binary,c6_impute+over,05,graph GCN,graph imputation,random oversampling,0.6687,0.4663,0.6265,0.6494,0.7125,152.4667
+odir-5k-binary,c7_impute+under,05,graph GCN,graph imputation,undersampling,0.6877,0.4584,0.6203,0.6475,0.707,156.8
+odir-5k-binary,c8_impute+weight,05,graph GCN,graph imputation,class weight,0.7044,0.4589,0.6215,0.6515,0.7146,160.6
+odir-5k-binary,graph_i0_none,05,graph GCN,graph imputation,tanpa,0.3298,0.5435,0.5978,0.597,0.7136,75.2
+odir-5k-binary,graph_i1_oversampling,05,graph GCN,graph imputation,random oversampling,0.6708,0.4649,0.6253,0.6488,0.7126,152.9333
+odir-5k-binary,graph_i3_undersampling,05,graph GCN,graph imputation,undersampling,0.6398,0.425,0.6029,0.6349,0.6914,145.8667
+odir-5k-binary,graph_i4_class_weight,05,graph GCN,graph imputation,class weight,0.6988,0.4617,0.6243,0.653,0.7179,159.3333
+odir-5k-binary,graph_i6_threshold,05,graph GCN,graph imputation,threshold tuning,0.5757,0.4845,0.629,0.6379,0.7128,131.2667
+odir-5k-binary,xgb_i0_none,05,XGBoost,mask,tanpa,0.2249,0.5707,0.5617,0.5716,0.7023,51.2667
+odir-5k-binary,xgb_i1_oversampling,05,XGBoost,mask,random oversampling,0.5401,0.479,0.6233,0.6284,0.6953,123.1333
+odir-5k-binary,xgb_i3_undersampling,05,XGBoost,mask,undersampling,0.6503,0.4574,0.6177,0.639,0.7008,148.2667
+odir-5k-binary,xgb_i4_class_weight,05,XGBoost,mask,class weight,0.5792,0.4795,0.6287,0.6378,0.7037,132.0667
+odir-5k-binary,xgb_i6_threshold,05,XGBoost,mask,threshold tuning,0.5509,0.4824,0.6255,0.6321,0.7023,125.6
+mmist-ccrcc,graph_bacc_thr,06,graph GCN,graph imputation,class weight + threshold (BAcc),0.6061,0.2318,0.5845,0.6878,0.7345,6.6667
+mmist-ccrcc,xgb_bacc_thr,06,XGBoost,mask,threshold (BAcc),0.4788,0.3682,0.6439,0.6819,0.7656,5.2667
+mmist-ccrcc,xgb_cw_bacc_thr,06,XGBoost,mask,class weight + threshold (BAcc),0.4909,0.2194,0.5834,0.6543,0.7558,5.4
+mmist-ccrcc,xgb_f1_thr,06,XGBoost,mask,threshold (F1),0.3333,0.3701,0.6327,0.6356,0.7656,3.6667
+odir-5k-binary,graph_bacc_thr,06,graph GCN,graph imputation,class weight + threshold (BAcc),0.7284,0.4538,0.6101,0.6496,0.7163,166.0667
+odir-5k-binary,xgb_bacc_thr,06,XGBoost,mask,threshold (BAcc),0.7558,0.4374,0.5943,0.6412,0.7023,172.3333
+odir-5k-binary,xgb_cw_bacc_thr,06,XGBoost,mask,class weight + threshold (BAcc),0.7506,0.4399,0.5951,0.641,0.7037,171.1333
+odir-5k-binary,xgb_f1_thr,06,XGBoost,mask,threshold (F1),0.5509,0.4824,0.6255,0.6321,0.7023,125.6
+upenn-gbm,graph_bacc_thr,06,graph GCN,graph imputation,class weight + threshold (BAcc),0.5937,0.5966,0.6218,0.6306,0.7082,31.4667
+upenn-gbm,xgb_bacc_thr,06,XGBoost,mask,threshold (BAcc),0.5786,0.6011,0.6277,0.6343,0.7061,30.6667
+upenn-gbm,xgb_cw_bacc_thr,06,XGBoost,mask,class weight + threshold (BAcc),0.6365,0.58,0.6225,0.6315,0.7098,33.7333
+upenn-gbm,xgb_f1_thr,06,XGBoost,mask,threshold (F1),0.5748,0.6158,0.6397,0.6437,0.7061,30.4667

@@ -1,0 +1,10 @@
+task,method,n_pos,fn_rate,fp_rate,error_rate
+mmist-ccrcc,g0_xgb,165.0,0.83,0.024,0.101
+mmist-ccrcc,g3_gat,165.0,0.303,0.243,0.248
+mmist-ccrcc,g7_residual_gcn,165.0,0.352,0.26,0.268
+odir-5k-binary,g0_xgb,3420.0,0.421,0.304,0.342
+odir-5k-binary,g3_gat,3420.0,0.452,0.495,0.481
+odir-5k-binary,g7_residual_gcn,3420.0,0.306,0.403,0.371
+upenn-gbm,g0_xgb,795.0,0.424,0.279,0.342
+upenn-gbm,g3_gat,795.0,0.355,0.362,0.359
+upenn-gbm,g7_residual_gcn,795.0,0.358,0.332,0.344

@@ -1,7 +1,7 @@
 # full pipeline: training (resumable) -> metrik per stage (termasuk auroc) -> ranking per dataset
 #
 # jalankan dari root repo:
-#   .venv/bin/python scripts/run_pipeline.py                  # semua stage, csv yang sudah ada dilewati
+#   .venv/bin/python scripts/run_pipeline.py                  # semua stage
 #   .venv/bin/python scripts/run_pipeline.py --only report    # hanya agregasi, tanpa training
 #   .venv/bin/python scripts/run_pipeline.py --only odir thr  # pilih stage
 #   MESGRAPH_QUICK=1 .venv/bin/python scripts/run_pipeline.py # smoke test
@@ -57,8 +57,16 @@ PRIORITY = {
     "upenn-gbm": ["auroc", "f1_macro", "recall_pos", "precision_pos"],
 }
 METRICS = [
-    "auroc", "recall_pos", "precision_pos", "accuracy",
-    "f1_macro", "balanced_accuracy", "tp", "fp", "fn", "tn",
+    "auroc",
+    "recall_pos",
+    "precision_pos",
+    "accuracy",
+    "f1_macro",
+    "balanced_accuracy",
+    "tp",
+    "fp",
+    "fn",
+    "tn",
 ]
 
 
@@ -74,10 +82,18 @@ def run_notebooks():
         print(f"\n=== notebook {nb}", flush=True)
         subprocess.run(
             [
-                sys.executable, "-m", "nbconvert", "--to", "notebook",
-                "--execute", "--inplace", str(ROOT / "notebooks" / f"{nb}.ipynb"),
+                sys.executable,
+                "-m",
+                "nbconvert",
+                "--to",
+                "notebook",
+                "--execute",
+                "--inplace",
+                str(ROOT / "notebooks" / f"{nb}.ipynb"),
             ],
-            cwd=ROOT, env=ENV, check=True,
+            cwd=ROOT,
+            env=ENV,
+            check=True,
         )
 
 
@@ -125,7 +141,9 @@ def build_report():
     df_cand = df_all[df_all["stage"] != "02_modality_ablation"]
     df_top = pd.concat(
         [
-            df_cand[df_cand["task"] == task].sort_values(order, ascending=False).head(10)
+            df_cand[df_cand["task"] == task]
+            .sort_values(order, ascending=False)
+            .head(10)
             for task, order in PRIORITY.items()
         ],
         ignore_index=True,
@@ -139,12 +157,29 @@ def build_report():
             for (task, _), g in df_all.groupby(["task", "stage"])
         ]
     )
-    cols_best = ["task", "stage", "method", "auroc", "recall_pos", "precision_pos",
-                 "f1_macro", "accuracy", "tp"]
+    cols_best = [
+        "task",
+        "stage",
+        "method",
+        "auroc",
+        "recall_pos",
+        "precision_pos",
+        "f1_macro",
+        "accuracy",
+        "tp",
+    ]
     df_best[cols_best].round(4).to_csv(OUT_DIR / "best_per_stage.csv", index=False)
 
-    cols_show = ["stage", "method", "auroc", "recall_pos", "precision_pos",
-                 "f1_macro", "accuracy", "tp"]
+    cols_show = [
+        "stage",
+        "method",
+        "auroc",
+        "recall_pos",
+        "precision_pos",
+        "f1_macro",
+        "accuracy",
+        "tp",
+    ]
     for task, order in PRIORITY.items():
         print(f"\n=== top 5 {task} (urut: {' > '.join(order)})")
         df_show = df_top[df_top["task"] == task].head(5)[cols_show]
@@ -154,7 +189,9 @@ def build_report():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--only", nargs="+", choices=["notebooks", "odir", "thr", "report"])
+    parser.add_argument(
+        "--only", nargs="+", choices=["notebooks", "odir", "thr", "report"]
+    )
     parser.add_argument("--with-notebooks", action="store_true")
     args = parser.parse_args()
 

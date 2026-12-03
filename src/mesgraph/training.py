@@ -1,4 +1,4 @@
-"""training utilities: loss function, full-batch torch trainer, dan wrapper sklearn/xgboost."""
+# training utilities: loss function, full-batch torch trainer, wrapper sklearn/xgboost
 
 import copy
 import random
@@ -24,16 +24,15 @@ def as_2d(y):
     return y[:, None] if y.ndim == 1 else y
 
 
+# bobot kelas positif per label = n_negative / n_positive (weighted bce)
 def pos_weight(y_fit):
-    """bobot kelas positif per label = n_negative / n_positive (weighted bce)."""
     Y = as_2d(y_fit).astype(float)
-    pos = Y.sum(0)
-    return torch.tensor((len(Y) - pos) / np.maximum(pos, 1), dtype=torch.float32)
+    n_pos = Y.sum(0)
+    return torch.tensor((len(Y) - n_pos) / np.maximum(n_pos, 1), dtype=torch.float32)
 
 
+# focal loss (lin et al., 2017): menurunkan kontribusi sample yang sudah mudah
 class FocalLoss(nn.Module):
-    """focal loss (lin et al., 2017): menurunkan kontribusi sample yang sudah mudah diklasifikasi."""
-
     def __init__(self, gamma=2.0):
         super().__init__()
         self.gamma = gamma
@@ -52,8 +51,8 @@ def make_loss(kind, y_fit):
     return nn.BCEWithLogitsLoss()
 
 
+# ubah FoldFeatures (+ graph) menjadi dict tensor untuk model torch
 def to_batch(ff, graph=None, base_logit=None):
-    """ubah FoldFeatures (+ graph) menjadi dict tensor untuk model torch."""
     batch = {
         "x": torch.tensor(ff.concat(with_mask=True)),
         "tokens": [torch.tensor(ff.Z[m]) for m in ff.names],
@@ -67,18 +66,30 @@ def to_batch(ff, graph=None, base_logit=None):
     return batch
 
 
-def train_torch(model, batch, y, fit_idx, val_idx, loss_kind="class_weight", sample_idx=None,
-                epochs=None, lr=None, patience=None, seed=0):
-    """full-batch training dengan early stopping berdasarkan validation loss.
-
-    sample_idx: index node yang masuk ke loss (boleh berulang untuk oversampling,
-    atau subset untuk undersampling). default = fit_idx.
-    """
+# full-batch training dengan early stopping berdasarkan validation loss
+# sample_idx: index node yang masuk ke loss (boleh berulang untuk oversampling,
+# atau subset untuk undersampling), default = fit_idx
+def train_torch(
+    model,
+    batch,
+    y,
+    fit_idx,
+    val_idx,
+    loss_kind="class_weight",
+    sample_idx=None,
+    epochs=None,
+    lr=None,
+    patience=None,
+    seed=0,
+):
     set_seed(seed)
-    epochs, lr, patience = epochs or config.EPOCHS, lr or config.LR, patience or config.PATIENCE
+    epochs = epochs or config.EPOCHS
+    lr = lr or config.LR
+    patience = patience or config.PATIENCE
+
     Y = torch.tensor(as_2d(y), dtype=torch.float32)
     sample_idx = torch.tensor(fit_idx if sample_idx is None else sample_idx)
-    val_t = torch.tensor(val_idx)
+    val_idx = torch.tensor(val_idx)
     loss_fn = make_loss(loss_kind, as_2d(y)[np.asarray(sample_idx)])
     opt = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=config.WEIGHT_DECAY)
 
@@ -87,21 +98,21 @@ def train_torch(model, batch, y, fit_idx, val_idx, loss_kind="class_weight", sam
         # training step pada node/sample training
         model.train()
         opt.zero_grad()
-        out = model(batch)
-        loss = loss_fn(out[sample_idx], Y[sample_idx])
+        loss = loss_fn(model(batch)[sample_idx], Y[sample_idx])
         loss.backward()
         opt.step()
 
         # early stopping: simpan state dengan validation loss terendah
         model.eval()
         with torch.no_grad():
-            val_loss = loss_fn(model(batch)[val_t], Y[val_t]).item()
+            val_loss = loss_fn(model(batch)[val_idx], Y[val_idx]).item()
         if val_loss < best_loss - 1e-4:
             best_loss, best_state, wait = val_loss, copy.deepcopy(model.state_dict()), 0
         else:
             wait += 1
             if wait >= patience:
                 break
+
     model.load_state_dict(best_state)
     return model
 
@@ -120,21 +131,31 @@ def logit(p, eps=1e-6):
 
 def _make_sklearn(name, y_col, class_weight, seed):
     if name == "lr":
-        return LogisticRegression(max_iter=2000, C=0.1, class_weight="balanced" if class_weight else None)
+        return LogisticRegression(
+            max_iter=2000, C=0.1, class_weight="balanced" if class_weight else None
+        )
     if name == "xgb":
-        spw = (len(y_col) - y_col.sum()) / max(y_col.sum(), 1) if class_weight else 1.0
-        return XGBClassifier(n_estimators=200, max_depth=3, learning_rate=0.05, subsample=0.8,
-                             colsample_bytree=0.8, scale_pos_weight=spw, random_state=seed,
-                             n_jobs=4, verbosity=0)
+        scale_pos = (
+            (len(y_col) - y_col.sum()) / max(y_col.sum(), 1) if class_weight else 1.0
+        )
+        return XGBClassifier(
+            n_estimators=200,
+            max_depth=3,
+            learning_rate=0.05,
+            subsample=0.8,
+            colsample_bytree=0.8,
+            scale_pos_weight=scale_pos,
+            random_state=seed,
+            n_jobs=4,
+            verbosity=0,
+        )
     raise ValueError(name)
 
 
+# fit model klasik lalu prediksi probabilitas
+# multilabel pakai binary relevance (satu model per label), supaya class weighting
+# (scale_pos_weight) bisa berbeda per label
 def fit_predict_sklearn(name, X_train, y_train, X_pred, class_weight=True, seed=0):
-    """fit model klasik lalu prediksi probabilitas.
-
-    multilabel ditangani dengan binary relevance: satu model per label, agar
-    class weighting (scale_pos_weight) bisa berbeda per label.
-    """
     Y = as_2d(y_train)
     probs = []
     for j in range(Y.shape[1]):
@@ -145,5 +166,6 @@ def fit_predict_sklearn(name, X_train, y_train, X_pred, class_weight=True, seed=
             continue
         model = _make_sklearn(name, y_col, class_weight, seed).fit(X_train, y_col)
         probs.append(model.predict_proba(X_pred)[:, 1])
+
     P = np.column_stack(probs)
     return P[:, 0] if P.shape[1] == 1 else P
