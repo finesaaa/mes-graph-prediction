@@ -1,0 +1,53 @@
+baseline,task,metric,p,wins,p_holm_all,p_holm_metric,sig_raw,sig_holm_all,sig_holm_metric
+"XGBoost, class weighting",MMIST-ccRCC,Recall,0.0006,15,0.0294,0.0156,True,True,True
+"XGBoost, class weighting",MMIST-ccRCC,AUROC,0.0198,12,0.6336,0.3564,True,False,False
+"XGBoost, class weighting",UPenn-GBM,Recall,0.0009,14,0.0396,0.0207,True,True,True
+"XGBoost, class weighting",UPenn-GBM,AUROC,0.3303,9,1.0,1.0,False,False,False
+"XGBoost, class weighting",ODIR-5K,Recall,0.0007,15,0.0315,0.0168,True,True,True
+"XGBoost, class weighting",ODIR-5K,AUROC,0.3894,9,1.0,1.0,False,False,False
+"XGBoost, tuned threshold",MMIST-ccRCC,Recall,0.0031,11,0.1178,0.0558,True,False,False
+"XGBoost, tuned threshold",MMIST-ccRCC,AUROC,0.57,7,1.0,1.0,False,False,False
+"XGBoost, tuned threshold",UPenn-GBM,Recall,0.1814,8,1.0,1.0,False,False,False
+"XGBoost, tuned threshold",UPenn-GBM,AUROC,0.2219,9,1.0,1.0,False,False,False
+"XGBoost, tuned threshold",ODIR-5K,Recall,0.0084,3,0.294,0.1344,True,False,False
+"XGBoost, tuned threshold",ODIR-5K,AUROC,0.804,8,1.0,1.0,False,False,False
+"XGBoost, SMOTE",MMIST-ccRCC,Recall,0.0006,15,0.0294,0.0156,True,True,True
+"XGBoost, SMOTE",MMIST-ccRCC,AUROC,0.0309,3,0.9579,0.5253,True,False,False
+"XGBoost, SMOTE",UPenn-GBM,Recall,0.0027,12,0.1053,0.0513,True,False,False
+"XGBoost, SMOTE",UPenn-GBM,AUROC,0.1876,7,1.0,1.0,False,False,False
+"XGBoost, undersampling",MMIST-ccRCC,Recall,0.7667,4,1.0,1.0,False,False,False
+"XGBoost, undersampling",MMIST-ccRCC,AUROC,0.0125,12,0.425,0.2375,True,False,False
+"XGBoost, undersampling",UPenn-GBM,Recall,0.2921,5,1.0,1.0,False,False,False
+"XGBoost, undersampling",UPenn-GBM,AUROC,0.2078,9,1.0,1.0,False,False,False
+"XGBoost, undersampling",ODIR-5K,Recall,0.0013,14,0.0546,0.0273,True,False,True
+"XGBoost, undersampling",ODIR-5K,AUROC,0.2769,10,1.0,1.0,False,False,False
+MLP,MMIST-ccRCC,Recall,0.005,10,0.18,0.085,True,False,False
+MLP,MMIST-ccRCC,AUROC,0.0001,15,0.0052,0.0026,True,True,True
+MLP,UPenn-GBM,Recall,0.0021,13,0.0861,0.042,True,False,True
+MLP,UPenn-GBM,AUROC,0.0006,13,0.0294,0.0138,True,True,True
+Multimodal transformer,MMIST-ccRCC,Recall,0.0489,10,1.0,0.6846,True,False,False
+Multimodal transformer,MMIST-ccRCC,AUROC,0.0003,14,0.015,0.0072,True,True,True
+Multimodal transformer,UPenn-GBM,Recall,0.4131,6,1.0,1.0,False,False,False
+Multimodal transformer,UPenn-GBM,AUROC,0.0034,13,0.1258,0.068,True,False,False
+Multimodal transformer,ODIR-5K,Recall,0.3342,6,1.0,1.0,False,False,False
+Multimodal transformer,ODIR-5K,AUROC,0.073,10,1.0,1.0,False,False,False
+"Transformer, masking",MMIST-ccRCC,Recall,0.0154,11,0.5082,0.231,True,False,False
+"Transformer, masking",MMIST-ccRCC,AUROC,0.0006,13,0.0294,0.0138,True,True,True
+"Transformer, masking",UPenn-GBM,Recall,0.7772,7,1.0,1.0,False,False,False
+"Transformer, masking",UPenn-GBM,AUROC,0.0026,12,0.104,0.0546,True,False,False
+"Transformer, masking",ODIR-5K,Recall,0.5696,4,1.0,1.0,False,False,False
+"Transformer, masking",ODIR-5K,AUROC,0.0413,12,1.0,0.6195,True,False,False
+Clinical modality only,MMIST-ccRCC,Recall,0.3069,8,1.0,1.0,False,False,False
+Clinical modality only,MMIST-ccRCC,AUROC,0.0353,4,1.0,0.5648,True,False,False
+Clinical modality only,UPenn-GBM,Recall,0.461,5,1.0,1.0,False,False,False
+Clinical modality only,UPenn-GBM,AUROC,0.1688,10,1.0,1.0,False,False,False
+Late stacking,MMIST-ccRCC,Recall,0.1018,3,1.0,1.0,False,False,False
+Late stacking,MMIST-ccRCC,AUROC,0.804,5,1.0,1.0,False,False,False
+Late stacking,UPenn-GBM,Recall,0.8197,7,1.0,1.0,False,False,False
+Late stacking,UPenn-GBM,AUROC,0.1354,4,1.0,1.0,False,False,False
+"GNN-only, GCN",MMIST-ccRCC,Recall,0.66,6,1.0,1.0,False,False,False
+"GNN-only, GCN",MMIST-ccRCC,AUROC,0.0946,10,1.0,1.0,False,False,False
+"GNN-only, GCN",UPenn-GBM,Recall,0.3789,8,1.0,1.0,False,False,False
+"GNN-only, GCN",UPenn-GBM,AUROC,0.572,7,1.0,1.0,False,False,False
+"GNN-only, GCN",ODIR-5K,Recall,0.0012,14,0.0516,0.0264,True,False,True
+"GNN-only, GCN",ODIR-5K,AUROC,0.0001,15,0.0052,0.0026,True,True,True

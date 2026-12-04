@@ -1,0 +1,53 @@
+baseline,task,metric,diff,n,p_t,p_t_corrected,p_wilcoxon,p_t_corrected_holm
+"XGBoost, class weighting",mmist-ccrcc,recall_pos,0.4788,15,0.0,0.001,0.0006,0.0242
+"XGBoost, class weighting",mmist-ccrcc,auroc,0.0151,15,0.0339,0.299,0.0198,1.0
+"XGBoost, tuned threshold",mmist-ccrcc,recall_pos,0.1697,15,0.0009,0.0753,0.0031,1.0
+"XGBoost, tuned threshold",mmist-ccrcc,auroc,0.0053,15,0.6519,0.8356,0.57,1.0
+"XGBoost, SMOTE",mmist-ccrcc,recall_pos,0.3576,15,0.0,0.0048,0.0006,0.1142
+"XGBoost, SMOTE",mmist-ccrcc,auroc,-0.0271,15,0.0317,0.2922,0.0309,1.0
+"XGBoost, undersampling",mmist-ccrcc,recall_pos,-0.0242,15,0.6882,0.8536,0.7667,1.0
+"XGBoost, undersampling",mmist-ccrcc,auroc,0.0639,15,0.0079,0.1776,0.0125,1.0
+MLP,mmist-ccrcc,recall_pos,0.1818,15,0.0034,0.1291,0.005,1.0
+MLP,mmist-ccrcc,auroc,0.1513,15,0.0006,0.0631,0.0001,1.0
+Multimodal transformer,mmist-ccrcc,recall_pos,0.0909,15,0.0824,0.4051,0.0489,1.0
+Multimodal transformer,mmist-ccrcc,auroc,0.1324,15,0.0001,0.0263,0.0003,0.6579
+"Transformer, masking",mmist-ccrcc,recall_pos,0.1273,15,0.0107,0.1987,0.0154,1.0
+"Transformer, masking",mmist-ccrcc,auroc,0.1674,15,0.0004,0.0537,0.0006,1.0
+Clinical modality only,mmist-ccrcc,recall_pos,0.0606,15,0.3488,0.6633,0.3069,1.0
+Clinical modality only,mmist-ccrcc,auroc,-0.0394,15,0.0723,0.3875,0.0353,1.0
+Late stacking,mmist-ccrcc,recall_pos,-0.0667,15,0.1106,0.4475,0.1018,1.0
+Late stacking,mmist-ccrcc,auroc,0.0051,15,0.7741,0.8951,0.804,1.0
+"GNN-only, GCN",mmist-ccrcc,recall_pos,0.0303,15,0.6798,0.8494,0.66,1.0
+"GNN-only, GCN",mmist-ccrcc,auroc,0.0418,15,0.1247,0.466,0.0946,1.0
+"XGBoost, class weighting",odir-5k-binary,recall_pos,0.1149,15,0.0,0.0,0.0007,0.0001
+"XGBoost, class weighting",odir-5k-binary,auroc,0.0001,15,0.8187,0.9162,0.3894,1.0
+"XGBoost, tuned threshold",odir-5k-binary,recall_pos,-0.0617,15,0.0075,0.1737,0.0084,1.0
+"XGBoost, tuned threshold",odir-5k-binary,auroc,0.0016,15,0.5591,0.7876,0.804,1.0
+"XGBoost, undersampling",odir-5k-binary,recall_pos,0.0439,15,0.0004,0.0513,0.0013,1.0
+"XGBoost, undersampling",odir-5k-binary,auroc,0.003,15,0.279,0.6134,0.2769,1.0
+Multimodal transformer,odir-5k-binary,recall_pos,-0.0167,15,0.3829,0.6856,0.3342,1.0
+Multimodal transformer,odir-5k-binary,auroc,0.0148,15,0.0447,0.3289,0.073,1.0
+"Transformer, masking",odir-5k-binary,recall_pos,-0.0067,15,0.6867,0.8529,0.5696,1.0
+"Transformer, masking",odir-5k-binary,auroc,0.0147,15,0.0459,0.3319,0.0413,1.0
+"GNN-only, GCN",odir-5k-binary,recall_pos,0.0857,15,0.0001,0.0317,0.0012,0.7285
+"GNN-only, GCN",odir-5k-binary,auroc,0.1384,15,0.0,0.0,0.0001,0.0007
+"XGBoost, class weighting",upenn-gbm,recall_pos,0.0654,15,0.0013,0.0878,0.0009,1.0
+"XGBoost, class weighting",upenn-gbm,auroc,-0.0012,15,0.8161,0.9149,0.3303,1.0
+"XGBoost, tuned threshold",upenn-gbm,recall_pos,0.0629,15,0.0859,0.4108,0.1814,1.0
+"XGBoost, tuned threshold",upenn-gbm,auroc,0.0025,15,0.7118,0.8651,0.2219,1.0
+"XGBoost, SMOTE",upenn-gbm,recall_pos,0.0579,15,0.0007,0.0664,0.0027,1.0
+"XGBoost, SMOTE",upenn-gbm,auroc,-0.007,15,0.0888,0.4155,0.1876,1.0
+"XGBoost, undersampling",upenn-gbm,recall_pos,-0.0189,15,0.2931,0.624,0.2921,1.0
+"XGBoost, undersampling",upenn-gbm,auroc,0.0079,15,0.2232,0.568,0.2078,1.0
+MLP,upenn-gbm,recall_pos,0.0931,15,0.0003,0.0454,0.0021,0.9979
+MLP,upenn-gbm,auroc,0.0602,15,0.0018,0.1007,0.0006,1.0
+Multimodal transformer,upenn-gbm,recall_pos,-0.0138,15,0.5377,0.7762,0.4131,1.0
+Multimodal transformer,upenn-gbm,auroc,0.0529,15,0.0009,0.0748,0.0034,1.0
+"Transformer, masking",upenn-gbm,recall_pos,-0.0038,15,0.8885,0.9487,0.7772,1.0
+"Transformer, masking",upenn-gbm,auroc,0.0568,15,0.0018,0.1001,0.0026,1.0
+Clinical modality only,upenn-gbm,recall_pos,-0.0201,15,0.3401,0.6574,0.461,1.0
+Clinical modality only,upenn-gbm,auroc,0.0113,15,0.3376,0.6557,0.1688,1.0
+Late stacking,upenn-gbm,recall_pos,0.0063,15,0.7975,0.9062,0.8197,1.0
+Late stacking,upenn-gbm,auroc,-0.0146,15,0.0924,0.4211,0.1354,1.0
+"GNN-only, GCN",upenn-gbm,recall_pos,0.0239,15,0.3725,0.6789,0.3789,1.0
+"GNN-only, GCN",upenn-gbm,auroc,0.0103,15,0.45,0.7267,0.572,1.0
