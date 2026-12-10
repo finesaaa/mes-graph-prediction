@@ -1,0 +1,327 @@
+\documentclass[journal,twoside,web]{ieeecolor}
+\usepackage{generic}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{hidelinks=true}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{array,tabularx,booktabs}
+\usepackage{bm,multirow,makecell}
+\usepackage{placeins}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Pool}{\mathcal{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{2em}
+
+\markboth{\hskip25pc IEEE JOURNAL OF BIOMEDICAL AND HEALTH INFORMATICS}
+{Sari \MakeLowercase{\textit{et al.}}: MES-Graph}
+
+\begin{document}
+
+\title{MES-Graph: Multimodal Patient Similarity Graphs for Prediction under Missing Modalities and Class Imbalance}
+
+\author{Fiqey Indriati Eka Sari, Nabhyla Niagara Rannuan, Gloriyano Cristho Daniel Pepuho, Muh. Hendri, Diana Purwitasari, Ratih Nur Esti Anggraini, and Shintami Chusnul Hidayati
+\thanks{This research is funded by ...}
+\thanks{All authors are with the Department of Informatics, Institut Teknologi Sepuluh Nopember, Kampus ITS Sukolilo, Surabaya 60111, Indonesia (e-mail: 6025261037@student.its.ac.id; 6025261044@student.its.ac.id; 6025252017@student.its.ac.id; 6025252013@student.its.ac.id).}}
+
+\maketitle
+
+\begin{abstract}
+Clinical prediction often combines imaging, clinical records, and genomics, but routine cohorts suffer from missing modalities and strong class imbalance at the same time. This study proposes MES-Graph (Multimodal Embedding Similarity Graph), an inductive graph correction on top of class-weighted XGBoost. Patient similarity is computed only over the modalities that both patients have, the modalities are weighted by their supervised signal, and a gated two-layer graph convolutional network (GCN) corrects the out-of-fold XGBoost logits while missing inputs are masked. The method is evaluated with a patient-level protocol without leakage (3 seeds $\times$ 5 folds) on MMIST-ccRCC, UPenn-GBM, and ODIR-5K (label-leaking keywords removed), 4,686 patients in total. At the default threshold of 0.5, the basic variant of MES-Graph increases recall over class-weighted XGBoost on all cohorts ($+0.479$, $+0.065$, and $+0.115$), but its AUROC is higher only on MMIST-ccRCC, and the recall gap narrows to $+0.006$ to $+0.063$ when both thresholds are tuned. Diagnostics point to weak edge homophily on frozen embeddings, dominance of clinical variables, and the effect of class weighting. The full design, with supervised similarity weights, ego-neighbor gating, and logit adjustment, gives significant AUROC gains over XGBoost on all three cohorts (MMIST-ccRCC 0.783, $p=0.0004$; ODIR-5K 0.708, $p=0.0151$; UPenn-GBM 0.717, $p=0.0479$), with CPU training of 1.6 to 4.1\,s.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Class imbalance, graph neural networks, missing modalities, multimodal learning, patient similarity graph.
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+
+Clinical prediction increasingly integrates medical imaging, electronic health record (EHR) variables, and molecular profiles, because no single modality describes the full condition of a patient \cite{huang2020fusion,acosta2022multimodal}. Most fusion frameworks, however, assume that every patient has every modality \cite{baltrusaitis2019multimodal}. Routine cohorts rarely satisfy this assumption: in MMIST-ccRCC \cite{mota2024mmist}, only 164 of 580 patients (28.3\%) have all four modalities. Complete-case analysis discards most of the cohort, while zero filling or imputation introduces values that were never observed \cite{wu2026missingsurvey,le2025missingreview}. A second problem often accompanies incomplete records, class imbalance. Only 9.5\% of the MMIST-ccRCC patients die within 12 months, and a classifier that predicts survival for everyone reaches an accuracy of 90.5\% while finding no patient at risk \cite{he2009imbalanced}. Recall of the minority class and the threshold-independent AUROC are therefore used as the main metrics.
+
+A patient similarity graph is a natural way to handle sparse records, because a patient who lacks a modality can borrow evidence from similar patients. Population graphs improve disease classification \cite{parisot2018population}, and inductive layers \cite{hamilton2017graphsage,velickovic2018gat} allow inference on unseen patients. Gradient-boosted trees such as XGBoost \cite{chen2016xgboost}, however, remain strong on heterogeneous tabular features and pre-extracted embeddings. This raises an open question: does a patient similarity graph improve multimodal prediction when the tabular baselines, the class imbalance, and the decision thresholds are controlled?
+
+To answer this question, MES-Graph (Multimodal Embedding Similarity Graph) is proposed and audited (Fig.~\ref{fig:framework}). Edges use the cosine similarity over the shared observed modalities, each patient is connected only to the top-$k$ neighbors of the training pool so that no test information leaks, and a gated two-layer GCN adds a correction to the out-of-fold logits of a class-weighted XGBoost model. Missing modalities are masked, not imputed. The method is evaluated on three public cohorts, MMIST-ccRCC \cite{mota2024mmist}, UPenn-GBM \cite{bakas2022upenn}, and ODIR-5K \cite{li2021odir,odir2019}, with one patient-level protocol and 15 paired splits. The contributions are as follows.
+\begin{itemize}
+  \item An inductive patient similarity graph restricted to shared observed modalities, with supervised modality weights, combined with a gated GCN correction of class-weighted XGBoost logits.
+  \item A controlled comparison with early, late, and joint fusion, standalone GNNs, imbalance strategies, three reimplemented missing-modality methods, and published studies, including matched thresholds and 0 to 60\% injected missingness.
+  \item Diagnostics that explain why a basic patient graph does not consistently beat tuned tabular baselines in AUROC, and targeted extensions that give significant AUROC gains over XGBoost on all three cohorts at a low CPU cost.
+\end{itemize}
+
+\section{Related Work}\label{sec:related}
+
+Multimodal fusion is usually grouped into early, late, and joint fusion \cite{baltrusaitis2019multimodal,huang2020fusion}. On MMIST-ccRCC, Mota \emph{et al.} \cite{mota2024mmist} reported that early fusion with latent generation of missing modalities improved the balanced accuracy of 12-month survival over unimodal baselines. MeD-3D \cite{maqsood2026med3d} used domain-specific 3D and pathology encoders but only for patients with all modalities, and CaPTion \cite{shalaby2026caption} kept all five modalities with a patch graph inside each slide, confidence-aware attention, and a LightGBM ensemble. Both train task-specific encoders end to end, while this study uses frozen benchmark embeddings and builds the graph across patients.
+
+Population graphs connect patients through clinical or imaging affinity \cite{parisot2018population}. Later frameworks learn the adjacency jointly with the node representations \cite{zheng2022mmgl,huang2020evgcn}. With incomplete data, Vivar \emph{et al.} \cite{vivar2019inductive} build an inductive $k$NN graph from the available modalities, and MAGNET \cite{tabakhi2025magnet} infers connectivity from missingness patterns. Message passing relies on homophily, the tendency of connected nodes to share a label \cite{zhu2020homophily}, so edge homophily is compared with random graphs before any gain is interpreted.
+
+Missing-modality strategies include filling, $k$NN imputation, learnable tokens, and graph-based completion. M3Care imputes task-relevant representations from latent neighbors \cite{zhang2022m3care}, MUSE models patients and modalities as a bipartite graph \cite{wu2024muse}, and ModDrop randomly drops modalities during training \cite{neverova2016moddrop}. In multimodal recommendation, training-free feature propagation over an item graph works when the graph is homophilous \cite{malitesta2026trainingfree}. Clinical cohorts have no such natural graph, so it is built from incomplete features and tested in the ablation study. For class imbalance, common remedies are resampling, SMOTE \cite{chawla2002smote}, cost-sensitive weighting, focal loss \cite{lin2017focal}, and threshold tuning \cite{he2009imbalanced}.
+
+\section{Datasets}\label{sec:data}
+
+Table~\ref{tab:datasets} summarizes the cohorts. MMIST-ccRCC \cite{mota2024mmist} provides clinical variables, a three-gene mutation profile, a 1024-dimensional whole-slide embedding, and 20 CT shape and intensity features. UPenn-GBM \cite{bakas2022upenn} provides clinical variables, IDH1 and MGMT status, and CaPTk radiomics \cite{davatzikos2018captk} grouped into structural, diffusion (DTI), and perfusion (DSC) MRI, with one baseline scan per patient. For both, the target is death within 12 months (positive class), and patients censored earlier are excluded, with survival times from \cite{liu2018tcgacdr} and the GDC API. ODIR-5K \cite{odir2019} provides left and right fundus photographs, age, and sex, embedded with a frozen ResNet-50 \cite{he2016resnet}; the task is normal (positive) versus abnormal. The diagnostic keywords of ODIR-5K reproduce the label with an accuracy of 96.0\% and a keyword-only model reaches an F1 of 0.998, against 0.600 to 0.622 for one fundus embedding. They are label leakage \cite{kaufman2012leakage} and are excluded from every experiment. The cohorts differ in the fraction of complete patients $\kappa$ (28.3\% to 86.7\%), the imbalance ratio (1.3:1 to 9.6:1), and the clinical domain, so that the results do not depend on one condition.
+
+\begin{table}[!t]
+\caption{Cohorts after label construction.}
+\label{tab:datasets}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrcrrr}
+\toprule
+Cohort & Patients & Modalities & Positive & Ratio & Complete \\
+\midrule
+MMIST-ccRCC & 580 & 4 & 55 (9.5\%) & 9.6:1 & 164 (28.3\%) \\
+UPenn-GBM & 606 & 5 & 265 (43.7\%) & 1.3:1 & 389 (64.2\%) \\
+ODIR-5K & 3,500 & 3 & 1,140 (32.6\%) & 2.1:1 & 3,034 (86.7\%) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Methodology}\label{sec:method}
+
+Fig.~\ref{fig:framework} shows the pipeline, with panels (a) to (c) matching Sections~\ref{sec:encoding}, \ref{sec:graph}, and \ref{sec:residual}.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/framework.pdf}
+  \caption{MES-Graph framework: encoding, patient graph, and graph correction.}
+  \label{fig:framework}
+\end{figure*}
+
+\subsection{Encoding and Availability}
+\label{sec:encoding}
+
+A cohort has $N$ patients and $M$ modalities. Patient $i$ has an availability vector $\mathbf{a}_i \in \{0,1\}^M$, an input $\mathbf{x}_i^m$ only if $a_i^m = 1$, and a label $y_i$. The patients are split at the patient level into a fit set $\Pool$, a validation set, and a test set. Each modality has an encoder $\psi_m$ fitted on the fit-set patients who observe it,
+\begin{equation}
+  \mathbf{z}_i^m = \psi_m(\mathbf{x}_i^m) \in \R^{d_m}, \qquad a_i^m = 1,
+  \label{eq:encoder}
+\end{equation}
+which applies median imputation with a missing-value indicator for feature values inside an observed modality, standardization, and reduction to at most 64 dimensions with principal component analysis, or with partial least squares (PLS) in the supervised variant. For $a_i^m = 0$, $\mathbf{z}_i^m = \mathbf{0}$ is a placeholder that is never used as evidence, because every later step refers to $\mathbf{a}_i$. Missing modality ($a_i^m=0$) is handled by the graph and masking, and a missing feature value is handled by the encoder.
+
+\subsection{Availability-Aware Edges}
+\label{sec:graph}
+
+For patients $i$ and $j$, the shared modalities are $\M_{ij} = \{m : a_i^m = a_j^m = 1\}$, and the edge score is a weighted cosine similarity over them only,
+\begin{equation}
+  e_{ij} = \sum_{m \in \M_{ij}} w_m^{ij}\, \frac{\mathbf{z}_i^m \cdot \mathbf{z}_j^m}{\lVert \mathbf{z}_i^m \rVert\,\lVert \mathbf{z}_j^m \rVert},
+  \qquad
+  w_m^{ij} = \frac{\omega_m}{\sum_{m' \in \M_{ij}} \omega_{m'}},
+  \label{eq:edge}
+\end{equation}
+with $e_{ij} = -\infty$ if $\M_{ij} = \varnothing$. Because the weights are renormalized over $\M_{ij}$, a pair is never penalized for what it lacks. Three choices of $\omega_m$ are used. The equal weighting sets $\omega_m = 1$. The correlation-aware weighting sets $\omega_m = r_m$, the mean absolute Pearson correlation between the embedding dimensions and the label on the fit set. The hybrid weighting averages the two normalized weights with $\lambda = 0.5$. The proposed Supervised-MES weighting projects each modality with PLS and sets $\omega_m = \max(0,\mathrm{AUROC}_m - 0.5)^2 + \epsilon$, where $\mathrm{AUROC}_m$ is the inner out-of-fold AUROC of a unimodal model, so that uninformative modalities are down-weighted. As a baseline, the naive graph uses the cosine similarity of the zero-filled concatenation.
+
+\subsection{Inductive Top-$k$ Graph}
+\label{sec:knn}
+
+Every patient, whether in the fit, validation, or test set, keeps the $k = 10$ neighbors with the highest score from the fit pool,
+\begin{equation}
+  A_{ij} = \max(e_{ij}, \epsilon) \ \text{ if } j \in \operatorname{top-}k_{j' \in \Pool \setminus \{i\}}\, e_{ij'}, \quad 0 \ \text{otherwise}.
+  \label{eq:knn}
+\end{equation}
+Edges point from the neighbor to $i$, so the representation of a test patient depends only on training patients and no label outside $\Pool$ enters the graph. The graph density is $\rho = k/(|\Pool|-1)$ and depends only on $k$ and the size of the fit set.
+
+\subsection{Gated Graph Correction of XGBoost}
+\label{sec:residual}
+
+Let $\ell_i$ be the logit of a class-weighted XGBoost model \cite{chen2016xgboost} fitted on $[\mathbf{z}_i \Vert \mathbf{a}_i]$. For fit-set patients, $\ell_i$ is an out-of-fold prediction from a five-fold split of $\Pool$, so the correction is not trained on base predictions that have seen the patient's own label. A linear projection of the same features gives the ego representation $\mathbf{h}_{0,i}$, and a two-layer GCN \cite{kipf2017gcn} on the graph of Eq.~\eqref{eq:knn} gives the neighbor representation $\mathbf{g}_i$. A per-node gate separates the two, in the spirit of the ego and neighbor separation of \cite{zhu2020homophily}:
+\begin{equation}
+  \boldsymbol{\alpha}_i = \sigma\bigl(\mathbf{W}[\mathbf{h}_{0,i}\Vert\mathbf{g}_i\Vert\mathbf{a}_i]\bigr), \qquad
+  \mathbf{u}_i = \boldsymbol{\alpha}_i \odot \mathbf{g}_i + (1-\boldsymbol{\alpha}_i) \odot \mathbf{h}_{0,i},
+  \label{eq:gate}
+\end{equation}
+so a patient whose neighborhood is not informative falls back to its own features. The prediction adds the correction to the base logit,
+\begin{equation}
+  \hat{y}_i = \sigma\bigl(\ell_i + \delta_i\bigr), \qquad \delta_i = \mathbf{w}^{\top}\mathbf{u}_i + b.
+  \label{eq:correction}
+\end{equation}
+The base logit is a fixed input and the graph can only add to it. The basic variant used in the broad comparisons has no gate ($\mathbf{u}_i = \mathbf{g}_i$) and uses the hybrid weighting; the proposed variant uses Supervised-MES and the gate. Both mask missing modalities. The gated graph network is a separate neural baseline without XGBoost, with per-modality encoders, an availability gate, and the same GCN.
+
+\subsection{Imbalance-Aware Training}
+\label{sec:imbalance}
+
+The correction is trained on $\Pool$ with a class-weighted cross-entropy,
+\begin{equation}
+  \mathcal{L} = -\frac{1}{|\Pool|}\sum_{i \in \Pool}\bigl[\beta\, y_i \log \hat{y}_i + (1-y_i)\log(1-\hat{y}_i)\bigr], \qquad \beta = \frac{n^-}{n^+},
+  \label{eq:loss}
+\end{equation}
+with full batch, Adam (learning rate $10^{-3}$, weight decay $10^{-3}$), hidden size 32, dropout 0.5, and early stopping on the validation loss. Three further remedies are tested: post-hoc logit adjustment, class-balanced focal loss \cite{lin2017focal}, and availability-stratified weighting, which weights each (label, completeness) stratum by its inverse frequency. The edge scores need $O(n|\Pool|\sum_m d_m)$ operations, which is negligible for a few thousand patients.
+
+\section{Experimental Setup}\label{sec:setup}
+
+Fig.~\ref{fig:experiments} summarizes the workflow. The patients are split into five stratified folds, repeated with three seeds, which gives 15 splits per configuration. Inside each training fold, 20\% of the patients form a validation set for early stopping and threshold tuning. Encoders, scalers, PCA or PLS, modality weights, the graph pool, and all resampling are fitted on the fit set only, and the test fold keeps its class distribution. Differences between configurations are read from the 15 paired splits, as the difference in means, the number of splits won, and a two-sided Wilcoxon signed-rank test; $p<0.05$ is shown in bold. Folds from the same seed share training patients, so $p$ indicates consistency and is not a formal test, and no correction for multiple comparisons is applied.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/experiments.pdf}
+\caption{Overall experimental workflow from cohorts to analysis.}
+\label{fig:experiments}
+\end{figure*}
+
+MES-Graph is compared with each modality alone; early fusion (logistic regression, XGBoost, MLP); late fusion (weighted average and stacking); joint fusion (cross-attention and a multimodal transformer with key-padding masks); standalone GNNs (GCN, GraphSAGE, GAT); and the gated graph network. ModDrop, M3Care, and MUSE are reimplemented on the same features following the idea of the original methods, not the official code. Imbalance handling (none, over- and undersampling, SMOTE, class weighting, focal loss, threshold tuning) and missing-modality handling (complete case, masking, zero and mean filling, $k$NN, a learnable token, and graph imputation) are compared as ablations. In graph imputation, a missing embedding is replaced by the similarity-weighted average of the $k$ most similar fit-set donors that observe the modality, which makes the module training-free and based on the same $e_{ij}$. All neural models use hidden size 32 and dropout 0.5, and XGBoost uses 200 trees of depth 3 with \texttt{scale\_pos\_weight} $=n^-/n^+$.
+
+The main metrics are recall of the positive class and AUROC, with macro F1 and balanced accuracy (BAcc) as secondary metrics. Accuracy is not informative at a ratio of 9.6:1. Graph quality is measured by edge homophily, the proportion of edges that connect patients with the same label, compared with a random graph. The implementation uses PyTorch Geometric \cite{fey2019pyg}, scikit-learn, and XGBoost. Unless stated otherwise, models use a class-weighted loss and the threshold of 0.5.
+
+\section{Results}\label{sec:results}
+
+\subsection{Comparison with Fusion and Missing-Modality Methods}
+\label{sec:res-fusion}
+
+Table~\ref{tab:fusion} compares the basic variant of MES-Graph with fusion strategies. Adding modalities does not by itself improve prediction. On MMIST-ccRCC, clinical data alone reach an AUROC of 0.810, higher than every fusion model, including MES-Graph (0.771; $p=0.035$). On UPenn-GBM, late stacking has the highest AUROC (0.723), and on ODIR-5K the gated graph network does (0.714). Against XGBoost on the same features, MES-Graph has a higher recall on all three cohorts ($+0.479$, $+0.065$, and $+0.115$; $p<0.001$) and a higher AUROC only on MMIST-ccRCC ($+0.015$, $p=0.02$). It is also better than the transformer with masking in AUROC on all three cohorts ($+0.167$, $+0.057$, and $+0.015$).
+
+\begin{table*}[!t]
+\caption{Fusion strategies compared with the best single modality.}
+\label{tab:fusion}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{0.9\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+ & \multicolumn{3}{c}{MMIST-ccRCC} & \multicolumn{3}{c}{UPenn-GBM} & \multicolumn{3}{c}{ODIR-5K} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Model & AUROC & F1 & Recall & AUROC & F1 & Recall & AUROC & F1 & Recall \\
+\midrule
+Best single modality & \textbf{0.810} & 0.654 & 0.588 & 0.697 & 0.642 & 0.662 & 0.693 & 0.622 & 0.629 \\
+Early fusion, XGBoost & 0.756 & 0.591 & 0.170 & 0.710 & 0.649 & 0.576 & 0.704 & \textbf{0.629} & 0.579 \\
+Late fusion, stacking & 0.766 & 0.575 & \textbf{0.715} & \textbf{0.723} & 0.649 & 0.635 & -- & -- & -- \\
+Joint fusion, transformer & 0.639 & 0.494 & 0.558 & 0.656 & 0.602 & \textbf{0.655} & 0.689 & 0.600 & \textbf{0.711} \\
+Gated graph network & 0.755 & \textbf{0.619} & 0.618 & 0.700 & 0.639 & 0.595 & \textbf{0.714} & 0.621 & 0.710 \\
+MES-Graph (basic) & 0.771 & 0.572 & 0.649 & 0.709 & \textbf{0.652} & 0.642 & 0.704 & 0.617 & 0.694 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+The comparison is less favorable against better-tuned baselines. When only the threshold of XGBoost is tuned for balanced accuracy, MES-Graph keeps its recall advantage on MMIST-ccRCC ($+0.170$, $p=0.003$) but is lower on ODIR-5K ($-0.062$), and the AUROC does not differ on any cohort. Table~\ref{tab:natural} compares the methods with the threshold tuned on the validation set for every method. On MMIST-ccRCC, MES-Graph has the highest AUROC (0.775 against 0.756 for XGBoost; $p=0.013$) and is far above the three missing-modality methods (0.630 to 0.700). On UPenn-GBM, it equals XGBoost, and on ODIR-5K, M3Care-style has the highest AUROC (0.717). After tuning, the recall of MES-Graph is higher than XGBoost on UPenn-GBM ($+0.063$, $p=0.032$) and ODIR-5K ($+0.030$, $p=0.028$) and equal on MMIST-ccRCC ($+0.006$). At the default threshold, class-weighted XGBoost is very conservative (recall 0.170 on MMIST-ccRCC), which explains most of the large recall gap in Table~\ref{tab:fusion}.
+
+\begin{table}[!t]
+\caption{Missing-modality methods at validation-tuned thresholds.}
+\label{tab:natural}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{MMIST-ccRCC} & \multicolumn{2}{c}{UPenn-GBM} & \multicolumn{2}{c}{ODIR-5K} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Method & AUROC & Recall & AUROC & Recall & AUROC & Recall \\
+\midrule
+XGBoost & 0.756 & 0.339 & \textbf{0.710} & 0.561 & 0.704 & 0.553 \\
+Transformer, masking & 0.631 & 0.303 & 0.629 & 0.521 & 0.690 & 0.577 \\
+ModDrop-style & 0.635 & 0.224 & 0.655 & 0.542 & 0.693 & 0.548 \\
+M3Care-style & 0.700 & 0.291 & 0.678 & 0.543 & \textbf{0.717} & 0.544 \\
+MUSE-style & 0.630 & 0.164 & 0.662 & 0.545 & 0.710 & 0.570 \\
+MES-Graph (basic) & \textbf{0.775} & \textbf{0.345} & \textbf{0.710} & \textbf{0.624} & 0.704 & \textbf{0.584} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Under injected missingness of 0 to 60\% (patients with all modalities, one protected modality), the AUROC of MES-Graph on UPenn-GBM falls from 0.692 to 0.666 and stays above XGBoost up to 40\% missingness ($+0.005$ to $+0.015$), then equals it at 60\%. The transformer, M3Care-style, and MUSE-style fall further. On ODIR-5K, all methods fall from about 0.71 to 0.61 to 0.64, MES-Graph equals XGBoost, and the two latent graph-imputation methods keep a small advantage (0.641 and 0.631 against 0.612 at 60\%). This test does not show that availability-aware edges become better as the missing rate grows.
+
+\subsection{Supervised Similarity, Gating, and Imbalance Remedies}
+\label{sec:res-extensions}
+
+Guided by the diagnostics in Section~\ref{sec:discussion}, the proposed design is compared with the basic variant on the same splits (Table~\ref{tab:extensions}). On MMIST-ccRCC, it raises the AUROC to 0.783 ($+0.027$ over XGBoost, 14 of 15 splits, $p=0.0004$; $+0.010$ over the basic variant, $p=0.0355$) and the AUPRC to 0.375 ($p=0.0020$), and the edge homophily rises from 0.831 (naive) and 0.847 (hybrid) to 0.857. On ODIR-5K, where the basic variant only equaled XGBoost, the proposed design has a higher AUROC (0.708 against 0.704; $p=0.0151$) and AUPRC (0.514 against 0.506; $p=0.0084$). On UPenn-GBM, post-hoc logit adjustment raises the AUROC from 0.708 to 0.717 ($p=0.0479$), above XGBoost (0.710). On MMIST-ccRCC, availability-stratified weighting raises the BAcc at 0.5 from 0.691 to 0.716 and lowers the false negative rate of complete patients (0.610 to 0.592). The proposed design has 6.1K to 8.8K neural parameters and trains in 1.6 to 4.1\,s on a CPU, and the graph of all 3,500 ODIR-5K patients is built in 438\,ms, which makes it 12.7 times faster to train than M3Care-style (52.2\,s).
+
+\begin{table*}[!t]
+\caption{Proposed MES-Graph against the basic variant and XGBoost.}
+\label{tab:extensions}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{0.85\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+Cohort & Method & AUROC & AUPRC & BAcc$_{0.5}$ & F1$_{0.5}$ & BAcc$_{\text{tuned}}$ & F1$_{\text{tuned}}$ \\
+\midrule
+MMIST-ccRCC & XGBoost (class-weighted) & 0.756 & 0.336 & 0.573 & 0.591 & 0.625 & 0.610 \\
+ & MES-Graph (basic) & 0.773 & 0.360 & 0.691 & 0.571 & 0.645 & 0.623 \\
+ & \textbf{MES-Graph (proposed)} & \textbf{0.783}$^{\ast}$ & \textbf{0.375}$^{\ast}$ & 0.701 & 0.583 & \textbf{0.648} & \textbf{0.628} \\
+ & Proposed + availability-stratified & 0.773 & 0.352 & \textbf{0.716} & 0.590 & 0.631 & 0.615 \\
+\addlinespace
+UPenn-GBM & XGBoost (class-weighted) & 0.710 & 0.666 & 0.649 & 0.649 & 0.642 & 0.639 \\
+ & MES-Graph (basic) & 0.711 & 0.671 & 0.654 & 0.651 & 0.641 & 0.637 \\
+ & \textbf{Proposed + logit adjustment} & \textbf{0.717}$^{\ast}$ & \textbf{0.672} & \textbf{0.663} & \textbf{0.661} & \textbf{0.646} & \textbf{0.640} \\
+\addlinespace
+ODIR-5K & XGBoost (class-weighted) & 0.704 & 0.506 & 0.637 & 0.629 & 0.635 & 0.628 \\
+ & MES-Graph (basic) & 0.704 & 0.506 & \textbf{0.649} & 0.620 & 0.637 & 0.627 \\
+ & \textbf{MES-Graph (proposed)} & \textbf{0.708}$^{\ast}$ & \textbf{0.514}$^{\ast}$ & 0.647 & \textbf{0.630} & \textbf{0.642} & \textbf{0.633} \\
+\bottomrule
+\multicolumn{8}{l}{\footnotesize $^{\ast}$Significant improvement ($p<0.05$, paired Wilcoxon) over XGBoost or the basic variant.}
+\end{tabular}}
+\end{table*}
+
+\subsection{Comparison with Published Studies}
+\label{sec:res-baselines}
+
+Published studies differ in splits, targets, and completeness filters, so the comparison is indicative. Mota \emph{et al.} \cite{mota2024mmist} reported a balanced accuracy of 0.732 for the best unimodal and late fusion models and 0.785 to 0.847 for early fusion with latent generation, on one split with about 15 positive test patients. Rerun under the protocol of this study, their clinical and genomic baseline gives 0.737 to 0.748, but their early fusion variants give only 0.606 to 0.659. MeD-3D \cite{maqsood2026med3d} (0.833 for recurrence, complete cases only) and CaPTion \cite{shalaby2026caption} (C-index 0.841, BAcc 0.778) report higher prognostic accuracy with task-specific encoders on GPUs. On UPenn-GBM, the AUROC of this study (0.717) is close to the external validation of Karabacak \emph{et al.} \cite{karabacak2024ngboost} (0.702). On ODIR-5K, end-to-end fine-tuning of ResNet-50 (one seed) reaches a binary AUROC of 0.744 against 0.704 to 0.714 for frozen embeddings, a larger gain than any graph design tested here, in line with Li \emph{et al.} \cite{li2021odir}. In contrast with these pipelines, MES-Graph keeps 100\% of the incomplete patients and uses frozen embeddings and a CPU.
+
+\section{Ablation Study}\label{sec:ablation}
+
+\subsection{Edge Weighting and Graph Use}
+\label{sec:res-graph}
+
+Table~\ref{tab:weighting} shows that restricting the similarity to shared modalities raises the homophily above the naive graph on MMIST-ccRCC and UPenn-GBM and lowers it on ODIR-5K. In the downstream task, the availability-aware graphs have a higher AUROC than the naive graph on all three cohorts ($+0.069$, $+0.031$, and $+0.008$ for the equal weighting). Correlation weighting adds $+0.036$ AUROC on MMIST-ccRCC (13 of 15 splits, $p=0.0125$), where clinical variables dominate, and does not change the other cohorts. On MMIST-ccRCC, the random graph already has a homophily of 0.826 because 90.5\% of the patients are negative, so the margin over the random graph is the informative quantity. Clinical phenotype matching, an RBF kernel on the clinical modality alone, gives the highest homophily on MMIST-ccRCC (0.871) but does not change the AUROC or recall of MES-Graph significantly ($p\ge0.096$).
+
+\begin{table}[!t]
+\caption{Edge homophily and AUROC by edge weighting.}
+\label{tab:weighting}
+\centering\small
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Edge homophily} & \multicolumn{3}{c}{AUROC} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Edge weighting & MMIST & UPenn & ODIR & MMIST & UPenn & ODIR \\
+\midrule
+Random graph & 0.826 & 0.508 & 0.562 & -- & -- & -- \\
+Naive (zero-filled) & 0.831 & 0.553 & \textbf{0.599} & 0.670 & 0.686 & 0.710 \\
+Equal weight & 0.845 & 0.569 & 0.543 & 0.739 & \textbf{0.717} & \textbf{0.718} \\
+Correlation-aware & \textbf{0.850} & 0.569 & 0.544 & \textbf{0.775} & 0.712 & 0.714 \\
+Hybrid ($\lambda=0.5$) & 0.847 & \textbf{0.570} & 0.544 & 0.733 & 0.716 & 0.717 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Graph use was also compared with non-graph baselines. GNN-only models find 60\% to 70\% of the patients who die on MMIST-ccRCC but fail on ODIR-5K (AUROC 0.537 to 0.565), and XGBoost with GNN embeddings gives a high AUROC but keeps the recall at 0.249 to 0.267. The graph correction keeps the AUROC of XGBoost and raises its recall, and its gain over GCN-only on ODIR-5K ($+0.138$) reflects the XGBoost base model and not the form of the correction. The graph density $\rho$ is 0.0270, 0.0259, and 0.0045 on the three cohorts, with 10 incoming edges for every patient. The recall gain follows the incompleteness and the rarity of the outcome (largest on MMIST-ccRCC) and not the density or the homophily margin ($+0.024$, $+0.061$, and $-0.018$), although three cohorts are too few to separate these factors.
+
+\subsection{Class Imbalance and Missing-Modality Handling}
+\label{sec:res-imbalance}
+
+Imbalance handling matters more than other preprocessing choices. Without handling, the graph model predicts survival for all patients on MMIST-ccRCC (recall 0 with an AUROC of 0.736), and class weighting raises the recall to 0.667 (ODIR-5K 0.330 to 0.699; UPenn-GBM 0.512 to 0.600) while the AUROC hardly moves ($+0.021$, $p=0.19$). Weighting changes the decision boundary and not the ranking. Oversampling gives the highest F1 on MMIST-ccRCC (0.633 at a recall of 0.400), undersampling lowers the AUROC on all cohorts, and focal loss does not change the collapse without weighting. XGBoost shows the same trade-off (SMOTE: F1 0.646 and recall 0.291; undersampling: recall 0.673 and F1 0.523). The choice therefore depends on the cost of missed cases.
+
+For missing modalities, complete-case analysis is the weakest option (AUROC 0.499 on MMIST-ccRCC and 0.623 on UPenn-GBM, on 33 and 78 test patients). With the same transformer, masking, filling, $k$NN, and a learnable token give an AUROC of 0.580 to 0.604 on MMIST-ccRCC, and graph imputation is slightly higher (0.632). This is not an effect of imputation alone, because the gated graph network with imputation (0.757) also differs in architecture and loss. In a controlled test that keeps the graph model fixed and switches imputation on and off, the AUROC changes by at most 0.006, imputation is better in only 3 to 10 of 15 splits, and all differences are within the variation between folds. Graph imputation reconstructs the CT embedding better than $k$NN (cosine 0.201 against 0.043) but not the clinical modality (0.197 against 0.271), and the modalities that are missing most often carry little signal, so recovering them adds little.
+
+\subsection{Which Modalities Help?}
+\label{sec:res-modalities}
+
+Clinical data are the modality that contributes most in both survival cohorts. On MMIST-ccRCC, removing the clinical modality from the gated graph network lowers the AUROC from 0.767 to 0.538 ($p=0.0001$), while removing CT or genomic data hardly changes it and removing the whole-slide embedding slightly raises it. The unimodal out-of-fold AUROC is 0.790 for clinical data and only 0.591 for CT, which is available for 38.1\% of the patients. Missingness is also not at random: 12-month mortality is 22.2\% in patients with two modalities and 6.7\% in complete patients, so the availability mask itself carries a survival signal and part of the recall gain on incomplete patients may be a shift toward positive predictions. On ODIR-5K, the right fundus is the most informative modality (AUROC 0.693 alone), and demographics are not informative (0.550). Adding Med3D CT and MRI embeddings does not change the AUROC of XGBoost or MES-Graph (difference $-0.01$ to $+0.01$).
+
+\section{Discussion}\label{sec:discussion}
+
+The basic MES-Graph increases recall at the default threshold on all cohorts and the AUROC over naive graphs, but it does not consistently exceed a tuned XGBoost model or a dominant clinical modality in AUROC. Five causes follow from the ablations, and the proposed extensions act on the first two.
+\begin{enumerate}
+  \item Edge homophily is weak. The homophily margin over a random graph is $+0.021$ on MMIST-ccRCC and $+0.061$ on UPenn-GBM, and it is negative on ODIR-5K (0.544 against 0.562), probably because frozen ImageNet embeddings group fundus images by lighting and appearance, not by pathology. This is consistent with the near-chance AUROC of GNN-only models there \cite{zhu2020homophily}.
+  \item Clinical variables dominate the signal, and noisy 64-dimensional embeddings dilute the neighbor choice. Clinical data alone reach an AUROC of 0.810, and clinical and genomic data with XGBoost reach 0.805, both higher than the full multimodal models.
+  \item Missingness and signal are asymmetric. Training-free graph propagation works in recommendation when a homophilous graph exists and the imputed modality is predictive \cite{malitesta2026trainingfree}, but here the graph is built from incomplete features and the most often missing modalities carry little signal.
+  \item The operating point shifts without a better ranking. The recall gain at the threshold of 0.5 is largely a calibration difference, because the neural correction pushes probabilities above 0.5 more strongly than XGBoost with \texttt{scale\_pos\_weight}, and it narrows to $+0.006$ to $+0.063$ after tuning.
+  \item Frozen generic embeddings limit the result compared with task-specific encoders \cite{maqsood2026med3d,shalaby2026caption}, as the fine-tuned ResNet-50 on ODIR-5K shows.
+\end{enumerate}
+The cohort that fits MES-Graph best is incomplete, with a rare outcome and a strong tabular base, where class weighting moves the operating point toward recall and the graph adds signal that the patient record lacks. It fits less well for an almost complete and balanced cohort (UPenn-GBM) or one dominated by a single modality. This statement is limited to three binary cohorts with XGBoost as the base model. For practice, the order of work is to handle class imbalance first, to use task-specific encoders for images before adding graph complexity, and to avoid modality imputation when the missing modalities are weak. The error analysis adds a caveat: errors follow availability, and on ODIR-5K a missing fundus image pushes both models toward predicting normal, which increases missed abnormalities.
+
+Six limitations bound the conclusions. First, ODIR-5K keeps the original coding with normal as the positive class, whereas abnormal would be closer to screening. Second, each MMIST-ccRCC test fold has only about 11 deaths, and the paired tests over overlapping splits indicate consistency and not independence. Third, the default threshold favors models with shifted calibration, so matched thresholds are needed. Fourth, the image modalities use frozen embeddings, and the fine-tuned comparison used one seed. Fifth, comparisons with published studies are indicative, no external test set was available, and ModDrop, M3Care, and MUSE are reimplementations. Finally, $k=10$, $\lambda=0.5$, and the hidden size were fixed for all cohorts and not tuned.
+
+\section{Conclusion}\label{sec:conclusion}
+
+MES-Graph is an inductive gated GCN correction of class-weighted XGBoost for incomplete and imbalanced clinical cohorts. On three cohorts (4,686 patients) and 15 splits, its basic variant raises recall over XGBoost at the default threshold ($+0.479$, $+0.065$, and $+0.115$) and beats naive zero-filled graphs and masked transformers, but the AUROC gain over tuned tabular models appears only after supervised modality weights, ego-neighbor gating, and logit adjustment (0.783, 0.717, and 0.708). The diagnostics show that weak homophily on frozen embeddings, dominant clinical variables, weak signal in the often-missing modalities, and the threshold shift from class weighting explain the limits of a plain patient graph. Future work will combine availability-aware graphs with end-to-end domain encoders, apply calibration stratified by availability, and validate the method on external cohorts.
+
+\section*{Acknowledgment}
+This research is funded by ...
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
