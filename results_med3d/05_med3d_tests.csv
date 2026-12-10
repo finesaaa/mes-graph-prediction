@@ -1,0 +1,82 @@
+cmp,method,metric,diff,wins,n,p
+mmist-ccrcc-ct_med3d vs mmist-ccrcc,cat_class_weight,auroc,-0.008138528138528134,6,15,0.5614013671875
+mmist-ccrcc-ct_med3d vs mmist-ccrcc,cat_class_weight,recall_pos,0.06666666666666668,10,15,0.0054178370157564075
+mmist-ccrcc-ct_med3d vs mmist-ccrcc,cat_graph_correction,auroc,-0.0034632034632034792,7,15,0.8646775535945274
+mmist-ccrcc-ct_med3d vs mmist-ccrcc,cat_graph_correction,recall_pos,0.03030303030303031,6,15,0.22095972608332015
+mmist-ccrcc-ct_med3d vs mmist-ccrcc,lgbm_class_weight,auroc,-5.7720057720038e-05,7,15,0.93408203125
+mmist-ccrcc-ct_med3d vs mmist-ccrcc,lgbm_class_weight,recall_pos,-0.006060606060606062,3,15,0.4568210578719689
+mmist-ccrcc-ct_med3d vs mmist-ccrcc,lgbm_graph_correction,auroc,-0.007272727272727282,7,15,0.3341793830599731
+mmist-ccrcc-ct_med3d vs mmist-ccrcc,lgbm_graph_correction,recall_pos,0.012121212121212121,5,15,0.8871157967199846
+mmist-ccrcc-ct_med3d vs mmist-ccrcc,xgb_class_weight,auroc,-0.005945165945165935,7,15,0.42120361328125
+mmist-ccrcc-ct_med3d vs mmist-ccrcc,xgb_class_weight,recall_pos,0.024242424242424242,6,15,0.25730340930148465
+mmist-ccrcc-ct_med3d vs mmist-ccrcc,xgb_graph_correction,auroc,-0.0007503607503607383,8,15,0.890380859375
+mmist-ccrcc-ct_med3d vs mmist-ccrcc,xgb_graph_correction,recall_pos,-0.030303030303030307,4,15,0.3212990366593863
+mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc,cat_class_weight,auroc,-0.00900432900432897,7,15,0.45428466796875
+mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc,cat_class_weight,recall_pos,0.018181818181818184,6,15,0.27656495842622175
+mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc,cat_graph_correction,auroc,-0.011890331890331906,6,15,0.27685546875
+mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc,cat_graph_correction,recall_pos,0.03636363636363638,6,15,0.10045611308640223
+mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc,lgbm_class_weight,auroc,0.006868686868686905,10,15,0.1876220703125
+mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc,lgbm_class_weight,recall_pos,-0.02424242424242424,2,15,0.1677043036032393
+mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc,lgbm_graph_correction,auroc,0.0024819624819625075,8,15,0.909488229399474
+mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc,lgbm_graph_correction,recall_pos,0.0303030303030303,6,15,0.5094231585898558
+mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc,xgb_class_weight,auroc,0.0038095238095238403,8,15,0.5092754371240835
+mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc,xgb_class_weight,recall_pos,0.04848484848484848,8,15,0.041431618336698894
+mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc,xgb_graph_correction,auroc,0.011024531024531032,10,15,0.10544346013099623
+mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc,xgb_graph_correction,recall_pos,-0.0303030303030303,1,15,0.216367480257598
+mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618,cat_class_weight,auroc,0.0003152489900705972,7,15,0.890380859375
+mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618,cat_class_weight,recall_pos,-0.004444444444444444,5,15,0.9517392945782024
+mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618,cat_graph_correction,auroc,0.00235511760486277,7,15,0.97796630859375
+mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618,cat_graph_correction,recall_pos,0.017777777777777767,4,15,0.9519148949033647
+mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618,lgbm_class_weight,auroc,0.01006153962321137,10,15,0.072998046875
+mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618,lgbm_class_weight,recall_pos,0.013333333333333334,7,15,0.5042835180720096
+mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618,lgbm_graph_correction,auroc,0.009250198210442854,10,15,0.06908791715591993
+mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618,lgbm_graph_correction,recall_pos,0.00888888888888888,5,15,0.763024600552995
+mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618,xgb_class_weight,auroc,0.0032895382640540927,8,15,0.5508544798435477
+mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618,xgb_class_weight,recall_pos,0.026666666666666675,7,15,0.023477390148988007
+mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618,xgb_graph_correction,auroc,0.009520141956431465,10,15,0.15142822265625
+mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618,xgb_graph_correction,recall_pos,0.01333333333333333,5,15,0.7172451837847029
+graph vs base @ mmist-ccrcc,xgb,auroc,0.012987012987012991,11,15,0.06084060818276913
+graph vs base @ mmist-ccrcc,xgb,recall_pos,0.5393939393939392,15,15,0.0006209573643267209
+graph vs base @ mmist-ccrcc,xgb,balanced_accuracy,0.1573160173160173,15,15,6.103515625e-05
+graph vs base @ mmist-ccrcc,lgbm,auroc,0.01950937950937953,13,15,0.004505955590264732
+graph vs base @ mmist-ccrcc,lgbm,recall_pos,0.4666666666666667,15,15,0.0006434854148379289
+graph vs base @ mmist-ccrcc,lgbm,balanced_accuracy,0.11650793650793652,13,15,0.0008544921875
+graph vs base @ mmist-ccrcc,cat,auroc,0.012756132756132795,12,15,0.041259765625
+graph vs base @ mmist-ccrcc,cat,recall_pos,0.44848484848484843,15,15,0.0006451158437926243
+graph vs base @ mmist-ccrcc,cat,balanced_accuracy,0.11027417027417027,14,15,0.0009847668593688055
+graph vs base @ mmist-ccrcc-ct_med3d,xgb,auroc,0.018181818181818188,11,15,0.01574334591405324
+graph vs base @ mmist-ccrcc-ct_med3d,xgb,recall_pos,0.48484848484848475,15,15,0.0006289394206546051
+graph vs base @ mmist-ccrcc-ct_med3d,xgb,balanced_accuracy,0.13194805194805195,14,15,0.00030517578125
+graph vs base @ mmist-ccrcc-ct_med3d,lgbm,auroc,0.012294372294372283,10,15,0.10699462890625
+graph vs base @ mmist-ccrcc-ct_med3d,lgbm,recall_pos,0.4848484848484849,15,15,0.0006500242387180627
+graph vs base @ mmist-ccrcc-ct_med3d,lgbm,balanced_accuracy,0.1233766233766234,14,15,0.0001220703125
+graph vs base @ mmist-ccrcc-ct_med3d,cat,auroc,0.01743145743145745,12,15,0.003510363671504141
+graph vs base @ mmist-ccrcc-ct_med3d,cat,recall_pos,0.4121212121212121,15,15,0.0006337625600278512
+graph vs base @ mmist-ccrcc-ct_med3d,cat,balanced_accuracy,0.09082251082251082,14,15,0.00042724609375
+graph vs base @ mmist-ccrcc-ct_med3d-mri_med3d,xgb,auroc,0.020202020202020183,13,15,0.00537109375
+graph vs base @ mmist-ccrcc-ct_med3d-mri_med3d,xgb,recall_pos,0.4606060606060606,15,15,0.0006418578334382445
+graph vs base @ mmist-ccrcc-ct_med3d-mri_med3d,xgb,balanced_accuracy,0.12268398268398267,13,15,0.0017815591405881393
+graph vs base @ mmist-ccrcc-ct_med3d-mri_med3d,lgbm,auroc,0.01512265512265513,11,15,0.04791259765625
+graph vs base @ mmist-ccrcc-ct_med3d-mri_med3d,lgbm,recall_pos,0.5212121212121211,15,15,0.0006353759378356658
+graph vs base @ mmist-ccrcc-ct_med3d-mri_med3d,lgbm,balanced_accuracy,0.14917748917748916,15,15,0.0006533107814151373
+graph vs base @ mmist-ccrcc-ct_med3d-mri_med3d,cat,auroc,0.009870129870129859,9,15,0.22194815136169888
+graph vs base @ mmist-ccrcc-ct_med3d-mri_med3d,cat,recall_pos,0.4666666666666667,15,15,0.0006402330973173941
+graph vs base @ mmist-ccrcc-ct_med3d-mri_med3d,cat,balanced_accuracy,0.12031746031746035,15,15,0.0006533107814151373
+graph vs base @ mmist-ccrcc-full618,xgb,auroc,0.02220221240608601,12,15,0.00262451171875
+graph vs base @ mmist-ccrcc-full618,xgb,recall_pos,0.40444444444444444,15,15,0.0006483852534615972
+graph vs base @ mmist-ccrcc-full618,xgb,balanced_accuracy,0.08431815607656583,15,15,0.0006533107814151373
+graph vs base @ mmist-ccrcc-full618,lgbm,auroc,0.04093404311549063,12,15,0.00115966796875
+graph vs base @ mmist-ccrcc-full618,lgbm,recall_pos,0.47555555555555556,15,15,0.0006305443037266362
+graph vs base @ mmist-ccrcc-full618,lgbm,balanced_accuracy,0.1168212708120965,15,15,6.103515625e-05
+graph vs base @ mmist-ccrcc-full618,cat,auroc,0.005486842602031191,10,15,0.3785785500503219
+graph vs base @ mmist-ccrcc-full618,cat,recall_pos,0.3111111111111111,15,15,0.0006369921517973461
+graph vs base @ mmist-ccrcc-full618,cat,balanced_accuracy,0.04319571865443424,12,15,0.00201416015625
+graph vs base @ mmist-ccrcc-ct_med3d-mri_med3d-full618,xgb,auroc,0.028432816098463383,11,15,0.00537109375
+graph vs base @ mmist-ccrcc-ct_med3d-mri_med3d-full618,xgb,recall_pos,0.39111111111111113,15,15,0.0006500242387180627
+graph vs base @ mmist-ccrcc-ct_med3d-mri_med3d-full618,xgb,balanced_accuracy,0.08475025484199793,13,15,0.0008544921875
+graph vs base @ mmist-ccrcc-ct_med3d-mri_med3d-full618,lgbm,auroc,0.04012270170272211,13,15,0.00030517578125
+graph vs base @ mmist-ccrcc-ct_med3d-mri_med3d-full618,lgbm,recall_pos,0.4711111111111111,15,15,0.0006369921517973461
+graph vs base @ mmist-ccrcc-ct_med3d-mri_med3d-full618,lgbm,balanced_accuracy,0.11924283610827952,15,15,6.103515625e-05
+graph vs base @ mmist-ccrcc-ct_med3d-mri_med3d-full618,cat,auroc,0.007526711216823364,10,15,0.1876220703125
+graph vs base @ mmist-ccrcc-ct_med3d-mri_med3d-full618,cat,recall_pos,0.3333333333333333,15,15,0.0006483852534615972
+graph vs base @ mmist-ccrcc-ct_med3d-mri_med3d-full618,cat,balanced_accuracy,0.06137161626458263,13,15,0.00115966796875

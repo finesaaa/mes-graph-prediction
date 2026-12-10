@@ -149,6 +149,40 @@ def _make_sklearn(name, y_col, class_weight, seed):
             n_jobs=4,
             verbosity=0,
         )
+    if name == "lgbm":
+        from lightgbm import LGBMClassifier
+
+        scale_pos = (
+            (len(y_col) - y_col.sum()) / max(y_col.sum(), 1) if class_weight else 1.0
+        )
+        return LGBMClassifier(
+            n_estimators=200,
+            max_depth=3,
+            learning_rate=0.05,
+            subsample=0.8,
+            subsample_freq=1,
+            colsample_bytree=0.8,
+            scale_pos_weight=scale_pos,
+            random_state=seed,
+            n_jobs=4,
+            verbose=-1,
+        )
+    if name == "cat":
+        from catboost import CatBoostClassifier
+
+        scale_pos = (
+            (len(y_col) - y_col.sum()) / max(y_col.sum(), 1) if class_weight else 1.0
+        )
+        return CatBoostClassifier(
+            iterations=200,
+            depth=3,
+            learning_rate=0.05,
+            scale_pos_weight=scale_pos,
+            random_seed=seed,
+            thread_count=4,
+            verbose=0,
+            allow_writing_files=False,
+        )
     raise ValueError(name)
 
 

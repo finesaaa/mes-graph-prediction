@@ -1,0 +1,208 @@
+# Experiment 3: Publication-Ready Diagnostic Figures
+# 1) paper/figures/fig_graph_viz.pdf:
+#    3-panel subgraph visualization (80 stratified MMIST-ccRCC patients):
+#    Naive Zero-Fill Graph vs. MES Hybrid Graph vs. Supervised-MES Graph.
+#    Nodes colored by outcome (Died vs. Survived), shaped by modality completeness (2/3/4),
+#    edges colored by homophily (same-label vs. opposite-label).
+# 2) paper/figures/fig_ct_mnar_diag.pdf:
+#    2-panel diagnostic explaining why CT doesn't help on MMIST-ccRCC:
+#    (a) Per-modality predictive signal (unimodal OOF AUROC & mean |Pearson r|)
+#    (b) Missing-Not-At-Random (MNAR): 12-month mortality rate by completeness (2 vs 3 vs 4 modalities)
+#        and by CT/genomic availability.
+#
+# Usage:
+#   export KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1
+#   .venv/bin/python scripts/make_diagnostic_plots.py
+
+import sys
+import warnings
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
+warnings.filterwarnings("ignore")
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import networkx as nx
+import numpy as np
+from matplotlib.lines import Line2D
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import StratifiedKFold
+
+from mesgraph import config
+from mesgraph.data import load_task
+from mesgraph.experiment import iterate_folds
+from mesgraph.graph import build_graph, edge_homophily, modality_correlation
+from run_mes_v2 import build_supervised_mes_graph
+
+FIG_DIR = ROOT / "paper" / "figures"
+FIG_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def make_graph_viz(ctx):
+    rng = np.random.default_rng(42)
+    y = np.asarray(ctx.y, dtype=int)
+    n_mod = ctx.ff.A.sum(axis=1).astype(int)
+
+    # Pick a balanced-looking visual subset of 75 patients from fit+test:
+    # include 25 died (positives) and 50 survived (negatives) so class structure is clearly visible
+    pos_idx = np.where(y == 1)[0]
+    neg_idx = np.where(y == 0)[0]
+    sel_pos = rng.choice(pos_idx, size=min(25, len(pos_idx)), replace=False)
+    sel_neg = rng.choice(neg_idx, size=min(50, len(neg_idx)), replace=False)
+    sub_nodes = np.concatenate([sel_pos, sel_neg])
+    sub_set = set(sub_nodes.tolist())
+
+    g_naive = build_graph(ctx.ff, ctx.y, ctx.fit_idx, scheme="naive", k=config.KNN_K)
+    g_hyb = build_graph(ctx.ff, ctx.y, ctx.fit_idx, scheme="hybrid", lam=0.5, k=config.KNN_K)
+    g_sup, _ = build_supervised_mes_graph(ctx.ff, ctx.y, ctx.fit_idx, k=config.KNN_K, use_pls=True, n_comp=4)
+
+    graphs = [
+        ("Naive Zero-Fill Graph", g_naive),
+        ("MES Hybrid Graph (Original)", g_hyb),
+        ("Supervised-MES Graph (v2)", g_sup),
+    ]
+
+    fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.3), dpi=300)
+    marker_map = {2: "^", 3: "s", 4: "o"}
+
+    for ax, (title, gobj) in zip(axes, graphs):
+        G = nx.Graph()
+        for u in sub_nodes:
+            G.add_node(int(u))
+
+        src, dst = gobj.edge_index
+        hom_edges, het_edges = [], []
+        for s, d in zip(src, dst):
+            if int(s) in sub_set and int(d) in sub_set and s != d:
+                G.add_edge(int(s), int(d))
+                if y[s] == y[d]:
+                    hom_edges.append((int(s), int(d)))
+                else:
+                    het_edges.append((int(s), int(d)))
+
+        pos = nx.spring_layout(G, seed=42, k=0.45, iterations=60)
+        # Draw edges: heterophilous in red, homophilous in light slate
+        nx.draw_networkx_edges(G, pos, edgelist=hom_edges, ax=ax, edge_color="#94A3B8", alpha=0.45, width=0.8)
+        nx.draw_networkx_edges(G, pos, edgelist=het_edges, ax=ax, edge_color="#EF4444", alpha=0.55, width=1.0, style="--")
+
+        # Draw nodes by completeness marker & outcome color
+        for m_cnt, mk in marker_map.items():
+            for lbl, col in [(0, "#2B4FD6"), (1, "#E8A33A")]:
+                nodelist = [int(u) for u in sub_nodes if n_mod[u] == m_cnt and y[u] == lbl]
+                if nodelist:
+                    nx.draw_networkx_nodes(
+                        G, pos, nodelist=nodelist, ax=ax,
+                        node_color=col, node_shape=mk,
+                        node_size=55 if lbl == 1 else 36,
+                        edgecolors="#1E293B", linewidths=0.6, alpha=0.92,
+                    )
+
+        h_full = edge_homophily(gobj.edge_index, y)
+        sub_h = len(hom_edges) / max(len(hom_edges) + len(het_edges), 1)
+        ax.set_title(f"{title}\nFull Homophily={h_full:.3f} | Subgraph={sub_h:.3f}", fontsize=9.5, fontweight="bold")
+        ax.axis("off")
+
+    legend_elems = [
+        Line2D([0], [0], marker="o", color="w", label="Survived (y=0)", markerfacecolor="#2B4FD6", markeredgecolor="#1E293B", markersize=7),
+        Line2D([0], [0], marker="o", color="w", label="Died <=12m (y=1)", markerfacecolor="#E8A33A", markeredgecolor="#1E293B", markersize=7.5),
+        Line2D([0], [0], marker="^", color="w", label="2 modalities", markerfacecolor="#64748B", markersize=7),
+        Line2D([0], [0], marker="s", color="w", label="3 modalities", markerfacecolor="#64748B", markersize=6.5),
+        Line2D([0], [0], marker="o", color="w", label="4 modalities (complete)", markerfacecolor="#64748B", markersize=7),
+        Line2D([0], [0], color="#94A3B8", lw=1.4, label="Homophilous edge (same label)"),
+        Line2D([0], [0], color="#EF4444", lw=1.4, ls="--", label="Heterophilous edge (diff label)"),
+    ]
+    fig.legend(handles=legend_elems, loc="lower center", ncol=4, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, -0.02))
+    plt.tight_layout(rect=[0, 0.08, 1, 1])
+    out_path = FIG_DIR / "fig_graph_viz.pdf"
+    fig.savefig(out_path, bbox_inches="tight")
+    plt.close(fig)
+    print(f"Saved {out_path}")
+
+
+def make_ct_mnar_diag(data, ctx):
+    y = np.asarray(data.y, dtype=int)
+    A = ctx.ff.A
+    n_mod = A.sum(axis=1).astype(int)
+
+    # Panel A: Per-modality unimodal OOF AUROC (5-fold on observed patients) and availability
+    mod_names = list(ctx.ff.names)
+    aucs, avails, corrs = [], [], modality_correlation(ctx.ff, ctx.y, ctx.fit_idx)
+    for k, m in enumerate(mod_names):
+        obs = np.where(A[:, k] == 1)[0]
+        Xm, ym = ctx.ff.Z[m][obs], y[obs]
+        skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
+        oof = np.zeros(len(obs))
+        for tr, te in skf.split(Xm, ym):
+            clf = LogisticRegression(C=0.1, max_iter=1000, class_weight="balanced")
+            clf.fit(Xm[tr], ym[tr])
+            oof[te] = clf.predict_proba(Xm[te])[:, 1]
+        aucs.append(float(roc_auc_score(ym, oof)))
+        avails.append(100.0 * len(obs) / len(y))
+
+    # Panel B: MNAR Mortality Rate by Modality Completeness & CT Status
+    groups = [
+        ("2 modalities\n(incomplete)", n_mod == 2),
+        ("3 modalities", n_mod == 3),
+        ("4 modalities\n(complete)", n_mod == 4),
+        ("CT Missing\n(61.9%)", A[:, mod_names.index("ct")] == 0),
+        ("CT Observed\n(38.1%)", A[:, mod_names.index("ct")] == 1),
+    ]
+    g_labels, g_rates, g_counts = [], [], []
+    for lbl, mask in groups:
+        g_labels.append(lbl)
+        g_rates.append(100.0 * y[mask].mean())
+        g_counts.append(int(mask.sum()))
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.0), dpi=300)
+
+    # Plot Panel A
+    x = np.arange(len(mod_names))
+    colors = ["#2B4FD6", "#64748B", "#94A3B8", "#E8A33A"]
+    bars = ax1.bar(x, aucs, color=colors, width=0.55, edgecolor="#1E293B", linewidth=0.7)
+    ax1.axhline(0.5, color="#EF4444", linestyle="--", linewidth=1.0, label="Random chance (0.50)")
+    for b, auc, av in zip(bars, aucs, avails):
+        ax1.text(b.get_x() + b.get_width() / 2, auc + 0.015, f"AUROC {auc:.3f}\n(avail. {av:.0f}%)", ha="center", va="bottom", fontsize=8)
+    ax1.set_xticks(x)
+    ax1.set_xticklabels([m.upper() for m in mod_names], fontsize=9)
+    ax1.set_ylim(0.4, 0.92)
+    ax1.set_ylabel("Unimodal 5-Fold OOF AUROC", fontsize=9.5)
+    ax1.set_title("(a) Predictive Signal per Modality (MMIST-ccRCC)", fontsize=10, fontweight="bold")
+    ax1.legend(loc="upper right", fontsize=8, frameon=False)
+    ax1.grid(axis="y", alpha=0.25)
+
+    # Plot Panel B
+    x2 = np.arange(len(g_labels))
+    c2 = ["#EF4444", "#F59E0B", "#2B4FD6", "#DC2626", "#10B981"]
+    bars2 = ax2.bar(x2, g_rates, color=c2, width=0.55, edgecolor="#1E293B", linewidth=0.7)
+    for b, r, cnt in zip(bars2, g_rates, g_counts):
+        ax2.text(b.get_x() + b.get_width() / 2, r + 0.6, f"{r:.1f}%\n(n={cnt})", ha="center", va="bottom", fontsize=8)
+    ax2.axvline(2.5, color="#94A3B8", linestyle=":", linewidth=1.2)
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels(g_labels, fontsize=8.5)
+    ax2.set_ylim(0, 28)
+    ax2.set_ylabel("12-Month Mortality Rate (%)", fontsize=9.5)
+    ax2.set_title("(b) Missing-Not-At-Random (MNAR) Mortality Skew", fontsize=10, fontweight="bold")
+    ax2.grid(axis="y", alpha=0.25)
+
+    plt.tight_layout()
+    out_path = FIG_DIR / "fig_ct_mnar_diag.pdf"
+    fig.savefig(out_path, bbox_inches="tight")
+    plt.close(fig)
+    print(f"Saved {out_path}")
+
+
+def main():
+    config.USE_ODIR_KEYWORDS = False
+    data = load_task("mmist-ccrcc")
+    ctx = next(iterate_folds(data, seeds=[0]))
+    make_graph_viz(ctx)
+    make_ct_mnar_diag(data, ctx)
+
+
+if __name__ == "__main__":
+    main()

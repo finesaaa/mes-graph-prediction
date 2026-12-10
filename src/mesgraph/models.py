@@ -219,3 +219,24 @@ class ProposedGraphModel(nn.Module):
         z, mask = self.embed(batch)
         g = self.gnn(z, batch["edge_index"], batch["edge_weight"])
         return self.head(torch.cat([z, g, mask], dim=1))
+
+
+# early fusion neural ala MeD-3D: encoder MLP per modality -> concatenation -> classifier MLP
+# use_mask=True menambahkan availability mask ke concatenation (modifikasi)
+class MeD3DFusion(nn.Module):
+    def __init__(self, dims, out_dim, emb=128, hidden=128, dropout=0.5, use_mask=False):
+        super().__init__()
+        self.use_mask = use_mask
+        self.encoders = nn.ModuleList(
+            nn.Sequential(nn.Linear(d, emb), nn.ReLU(), nn.Dropout(dropout)) for d in dims
+        )
+        in_dim = emb * len(dims) + (len(dims) if use_mask else 0)
+        self.head = nn.Sequential(
+            nn.Linear(in_dim, hidden), nn.ReLU(), nn.Dropout(dropout), nn.Linear(hidden, out_dim)
+        )
+
+    def forward(self, batch):
+        parts = [enc(tok) for enc, tok in zip(self.encoders, batch["tokens"])]
+        if self.use_mask:
+            parts.append(batch["mask"].float())
+        return self.head(torch.cat(parts, dim=1))

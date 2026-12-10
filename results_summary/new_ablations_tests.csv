@@ -1,0 +1,430 @@
+family,comparison,metric,diff,wins,n,p,p_holm
+med3d_vs_current,mmist-ccrcc-ct_med3d vs mmist-ccrcc | cat_class_weight,auroc,-0.008138528138528134,6,15,0.5614013671875,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d vs mmist-ccrcc | cat_class_weight,recall_pos,0.06666666666666668,10,15,0.0054178370157564075,0.09752106628361533
+med3d_vs_current,mmist-ccrcc-ct_med3d vs mmist-ccrcc | cat_class_weight,balanced_accuracy,0.033333333333333326,13,15,0.008737499993639066,0.1572749998855032
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc | cat_class_weight,auroc,-0.00900432900432897,7,15,0.45428466796875,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc | cat_class_weight,recall_pos,0.018181818181818184,6,15,0.27656495842622175,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc | cat_class_weight,balanced_accuracy,0.008138528138528134,7,15,0.5053124930276905,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d vs mmist-ccrcc | cat_graph_correction,auroc,-0.0034632034632034792,7,15,0.8646775535945274,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d vs mmist-ccrcc | cat_graph_correction,recall_pos,0.03030303030303031,6,15,0.22095972608332015,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d vs mmist-ccrcc | cat_graph_correction,balanced_accuracy,0.013881673881673894,9,15,0.36233102381540794,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc | cat_graph_correction,auroc,-0.011890331890331906,6,15,0.27685546875,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc | cat_graph_correction,recall_pos,0.03636363636363638,6,15,0.10045611308640223,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc | cat_graph_correction,balanced_accuracy,0.01818181818181822,8,15,0.20917434878385344,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d vs mmist-ccrcc | lgbm_class_weight,auroc,-5.7720057720038e-05,7,15,0.93408203125,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d vs mmist-ccrcc | lgbm_class_weight,recall_pos,-0.006060606060606062,3,15,0.4568210578719689,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d vs mmist-ccrcc | lgbm_class_weight,balanced_accuracy,-0.0014430014430014423,7,15,0.7527870616145951,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc | lgbm_class_weight,auroc,0.006868686868686905,10,15,0.1876220703125,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc | lgbm_class_weight,recall_pos,-0.02424242424242424,2,15,0.1677043036032393,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc | lgbm_class_weight,balanced_accuracy,-0.012438672438672426,4,15,0.3051182175373093,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d vs mmist-ccrcc | lgbm_graph_correction,auroc,-0.007272727272727282,7,15,0.3341793830599731,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d vs mmist-ccrcc | lgbm_graph_correction,recall_pos,0.012121212121212121,5,15,0.8871157967199846,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d vs mmist-ccrcc | lgbm_graph_correction,balanced_accuracy,0.005425685425685445,8,15,0.6599533652744293,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc | lgbm_graph_correction,auroc,0.0024819624819625075,8,15,0.909488229399474,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc | lgbm_graph_correction,recall_pos,0.0303030303030303,6,15,0.5094231585898558,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc | lgbm_graph_correction,balanced_accuracy,0.020230880230880252,9,15,0.21138429779617696,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d vs mmist-ccrcc | xgb_class_weight,auroc,-0.005945165945165935,7,15,0.42120361328125,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d vs mmist-ccrcc | xgb_class_weight,recall_pos,0.024242424242424242,6,15,0.25730340930148465,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d vs mmist-ccrcc | xgb_class_weight,balanced_accuracy,0.011803751803751813,8,15,0.24727039866238731,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc | xgb_class_weight,auroc,0.0038095238095238403,8,15,0.5092754371240835,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc | xgb_class_weight,recall_pos,0.04848484848484848,8,15,0.041431618336698894,0.6629058933871823
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc | xgb_class_weight,balanced_accuracy,0.02233766233766234,10,15,0.04099886565732011,0.6969807161744419
+med3d_vs_current,mmist-ccrcc-ct_med3d vs mmist-ccrcc | xgb_graph_correction,auroc,-0.0007503607503607383,8,15,0.890380859375,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d vs mmist-ccrcc | xgb_graph_correction,recall_pos,-0.030303030303030307,4,15,0.3212990366593863,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d vs mmist-ccrcc | xgb_graph_correction,balanced_accuracy,-0.013564213564213563,6,15,0.4843748132460898,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc | xgb_graph_correction,auroc,0.011024531024531032,10,15,0.10544346013099623,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc | xgb_graph_correction,recall_pos,-0.0303030303030303,1,15,0.216367480257598,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d vs mmist-ccrcc | xgb_graph_correction,balanced_accuracy,-0.012294372294372292,5,15,0.3144582007953379,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618 | cat_class_weight,auroc,0.0003152489900705972,7,15,0.890380859375,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618 | cat_class_weight,recall_pos,-0.004444444444444444,5,15,0.9517392945782024,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618 | cat_class_weight,balanced_accuracy,-0.0034369690791709187,8,15,0.93207961526114,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618 | cat_graph_correction,auroc,0.00235511760486277,7,15,0.97796630859375,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618 | cat_graph_correction,recall_pos,0.017777777777777767,4,15,0.9519148949033647,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618 | cat_graph_correction,balanced_accuracy,0.014738928530977476,7,15,0.5097974849608639,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618 | lgbm_class_weight,auroc,0.01006153962321137,10,15,0.072998046875,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618 | lgbm_class_weight,recall_pos,0.013333333333333334,7,15,0.5042835180720096,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618 | lgbm_class_weight,balanced_accuracy,0.00605504587155965,9,15,0.25825139497654537,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618 | lgbm_graph_correction,auroc,0.009250198210442854,10,15,0.06908791715591993,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618 | lgbm_graph_correction,recall_pos,0.00888888888888888,5,15,0.763024600552995,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618 | lgbm_graph_correction,balanced_accuracy,0.008476611167742669,8,15,0.3793539434940021,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618 | xgb_class_weight,auroc,0.0032895382640540927,8,15,0.5508544798435477,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618 | xgb_class_weight,recall_pos,0.026666666666666675,7,15,0.023477390148988007,0.39911563253279614
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618 | xgb_class_weight,balanced_accuracy,0.013019028202514445,8,15,0.06827930049395582,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618 | xgb_graph_correction,auroc,0.009520141956431465,10,15,0.15142822265625,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618 | xgb_graph_correction,recall_pos,0.01333333333333333,5,15,0.7172451837847029,1.0
+med3d_vs_current,mmist-ccrcc-ct_med3d-mri_med3d-full618 vs mmist-ccrcc-full618 | xgb_graph_correction,balanced_accuracy,0.01345112696794654,9,15,0.42120361328125,1.0
+graph_vs_base,mmist-ccrcc | xgb,auroc,0.012987012987012991,11,15,0.06084060818276913,1.0
+graph_vs_base,mmist-ccrcc | xgb,recall_pos,0.5393939393939392,15,15,0.0006209573643267209,0.030039239080535532
+graph_vs_base,mmist-ccrcc | xgb,balanced_accuracy,0.1573160173160173,15,15,6.103515625e-05,0.00299072265625
+graph_vs_base,mmist-ccrcc | lgbm,auroc,0.01950937950937953,13,15,0.004505955590264732,0.1982620459716482
+graph_vs_base,mmist-ccrcc | lgbm,recall_pos,0.4666666666666667,15,15,0.0006434854148379289,0.030039239080535532
+graph_vs_base,mmist-ccrcc | lgbm,balanced_accuracy,0.11650793650793652,13,15,0.0008544921875,0.022216796875
+graph_vs_base,mmist-ccrcc | cat,auroc,0.012756132756132795,12,15,0.041259765625,1.0
+graph_vs_base,mmist-ccrcc | cat,recall_pos,0.44848484848484843,15,15,0.0006451158437926243,0.030039239080535532
+graph_vs_base,mmist-ccrcc | cat,balanced_accuracy,0.11027417027417027,14,15,0.0009847668593688055,0.022649637765482525
+graph_vs_base,mmist-ccrcc-clingen | xgb,auroc,0.0036363636363636524,11,15,0.10544346013099623,1.0
+graph_vs_base,mmist-ccrcc-clingen | xgb,recall_pos,0.10909090909090909,11,15,0.0032067376594402783,0.030039239080535532
+graph_vs_base,mmist-ccrcc-clingen | xgb,balanced_accuracy,0.0008946608946608888,7,15,0.97796630859375,1.0
+graph_vs_base,mmist-ccrcc-clingen | lgbm,auroc,0.0019624819624819876,12,15,0.13943639367393543,1.0
+graph_vs_base,mmist-ccrcc-clingen | lgbm,recall_pos,0.0909090909090909,9,15,0.00716096819380791,0.030039239080535532
+graph_vs_base,mmist-ccrcc-clingen | lgbm,balanced_accuracy,-0.0043867243867243685,5,15,0.42643498438261274,1.0
+graph_vs_base,mmist-ccrcc-clingen | cat,auroc,0.001673881673881709,8,15,0.5134857817928715,1.0
+graph_vs_base,mmist-ccrcc-clingen | cat,recall_pos,0.12727272727272726,11,15,0.0032989353588360605,0.030039239080535532
+graph_vs_base,mmist-ccrcc-clingen | cat,balanced_accuracy,0.014430014430014423,9,15,0.22930908203125,1.0
+graph_vs_base,mmist-ccrcc-clingen-full618 | xgb,auroc,0.0008672178804696469,8,15,1.0,1.0
+graph_vs_base,mmist-ccrcc-clingen-full618 | xgb,recall_pos,0.09333333333333334,13,15,0.0013677633356993567,0.030039239080535532
+graph_vs_base,mmist-ccrcc-clingen-full618 | xgb,balanced_accuracy,0.007355872692264113,9,15,0.27685546875,1.0
+graph_vs_base,mmist-ccrcc-clingen-full618 | lgbm,auroc,0.00016951712160682142,10,15,0.5507741111556379,1.0
+graph_vs_base,mmist-ccrcc-clingen-full618 | lgbm,recall_pos,0.05777777777777777,11,15,0.01596748112605681,0.030039239080535532
+graph_vs_base,mmist-ccrcc-clingen-full618 | lgbm,balanced_accuracy,-0.011370483633480588,4,15,0.1688232421875,1.0
+graph_vs_base,mmist-ccrcc-clingen-full618 | cat,auroc,0.0015603881149243012,10,15,0.25238037109375,1.0
+graph_vs_base,mmist-ccrcc-clingen-full618 | cat,recall_pos,0.08444444444444445,12,15,0.0019098692900961739,0.030039239080535532
+graph_vs_base,mmist-ccrcc-clingen-full618 | cat,balanced_accuracy,-0.0038645373201948124,7,15,0.4954339467055269,1.0
+graph_vs_base,mmist-ccrcc-clingen-src | xgb,auroc,0.0024242424242424325,9,15,0.3453002405746346,1.0
+graph_vs_base,mmist-ccrcc-clingen-src | xgb,recall_pos,0.1272727272727273,10,15,0.004753229214898704,0.030039239080535532
+graph_vs_base,mmist-ccrcc-clingen-src | xgb,balanced_accuracy,0.005858585858585859,7,15,1.0,1.0
+graph_vs_base,mmist-ccrcc-clingen-src | lgbm,auroc,-0.0035786435786435847,10,15,1.0,1.0
+graph_vs_base,mmist-ccrcc-clingen-src | lgbm,recall_pos,0.10909090909090907,11,15,0.0031612220209069567,0.030039239080535532
+graph_vs_base,mmist-ccrcc-clingen-src | lgbm,balanced_accuracy,0.002164502164502154,5,15,0.7763811150102832,1.0
+graph_vs_base,mmist-ccrcc-clingen-src | cat,auroc,0.0002886002886002714,6,15,0.9249414325548433,1.0
+graph_vs_base,mmist-ccrcc-clingen-src | cat,recall_pos,0.15757575757575756,13,15,0.001405720205753171,0.030039239080535532
+graph_vs_base,mmist-ccrcc-clingen-src | cat,balanced_accuracy,0.031168831168831165,10,15,0.023068064289443583,0.2998848357627666
+graph_vs_base,mmist-ccrcc-clingen-src-full618 | xgb,auroc,0.0009827462528787894,8,15,0.9095427776952096,1.0
+graph_vs_base,mmist-ccrcc-clingen-src-full618 | xgb,recall_pos,0.06666666666666667,9,15,0.007368574626374928,0.030039239080535532
+graph_vs_base,mmist-ccrcc-clingen-src-full618 | xgb,balanced_accuracy,-0.007837807226186417,5,15,0.3633911924921729,1.0
+graph_vs_base,mmist-ccrcc-clingen-src-full618 | lgbm,auroc,0.0021735190848340747,9,15,0.359130859375,1.0
+graph_vs_base,mmist-ccrcc-clingen-src-full618 | lgbm,recall_pos,0.07555555555555554,12,15,0.0015528602863107404,0.030039239080535532
+graph_vs_base,mmist-ccrcc-clingen-src-full618 | lgbm,balanced_accuracy,-0.005522709253596103,6,15,0.48870849609375,1.0
+graph_vs_base,mmist-ccrcc-clingen-src-full618 | cat,auroc,-0.002357005323366194,8,15,0.8067663226228976,1.0
+graph_vs_base,mmist-ccrcc-clingen-src-full618 | cat,recall_pos,0.08444444444444442,10,15,0.004643645257632884,0.030039239080535532
+graph_vs_base,mmist-ccrcc-clingen-src-full618 | cat,balanced_accuracy,-0.0007922754558840062,8,15,0.97796630859375,1.0
+graph_vs_base,mmist-ccrcc-ct_med3d | xgb,auroc,0.018181818181818188,11,15,0.01574334591405324,0.5667604529059167
+graph_vs_base,mmist-ccrcc-ct_med3d | xgb,recall_pos,0.48484848484848475,15,15,0.0006289394206546051,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d | xgb,balanced_accuracy,0.13194805194805195,14,15,0.00030517578125,0.010986328125
+graph_vs_base,mmist-ccrcc-ct_med3d | lgbm,auroc,0.012294372294372283,10,15,0.10699462890625,1.0
+graph_vs_base,mmist-ccrcc-ct_med3d | lgbm,recall_pos,0.4848484848484849,15,15,0.0006500242387180627,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d | lgbm,balanced_accuracy,0.1233766233766234,14,15,0.0001220703125,0.0052490234375
+graph_vs_base,mmist-ccrcc-ct_med3d | cat,auroc,0.01743145743145745,12,15,0.003510363671504141,0.15814800884324745
+graph_vs_base,mmist-ccrcc-ct_med3d | cat,recall_pos,0.4121212121212121,15,15,0.0006337625600278512,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d | cat,balanced_accuracy,0.09082251082251082,14,15,0.00042724609375,0.01409912109375
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | xgb,auroc,0.020202020202020183,13,15,0.00537109375,0.23095703125
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | xgb,recall_pos,0.4606060606060606,15,15,0.0006418578334382445,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | xgb,balanced_accuracy,0.12268398268398267,13,15,0.0017815591405881393,0.032068064530586506
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | lgbm,auroc,0.01512265512265513,11,15,0.04791259765625,1.0
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | lgbm,recall_pos,0.5212121212121211,15,15,0.0006353759378356658,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | lgbm,balanced_accuracy,0.14917748917748916,15,15,0.0006533107814151373,0.018946012661038982
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | cat,auroc,0.009870129870129859,9,15,0.22194815136169888,1.0
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | cat,recall_pos,0.4666666666666667,15,15,0.0006402330973173941,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | cat,balanced_accuracy,0.12031746031746035,15,15,0.0006533107814151373,0.018946012661038982
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | none | xgb,auroc,0.012582972582972562,8,15,0.0946044921875,1.0
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | none | xgb,recall_pos,0.4666666666666666,15,15,0.0006451158437926243,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | none | xgb,balanced_accuracy,0.12285714285714285,13,15,0.00030517578125,0.010986328125
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | none | cat,auroc,0.010620490620490612,9,15,0.06861194191702381,1.0
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | none | cat,recall_pos,0.4666666666666666,15,15,0.0006434854148379289,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | none | cat,balanced_accuracy,0.12476190476190481,14,15,0.00018310546875,0.00714111328125
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | xgb,auroc,0.0014430014430014534,6,15,0.954698429734882,1.0
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | xgb,recall_pos,0.44848484848484843,15,15,0.0006467491225764763,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | xgb,balanced_accuracy,0.12741702741702746,13,15,0.00201416015625,0.03424072265625
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | cat,auroc,0.009639249639249647,11,15,0.07352297257407742,1.0
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | cat,recall_pos,0.44848484848484843,15,15,0.0006321520160876121,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | cat,balanced_accuracy,0.12360750360750362,14,15,0.0006103515625,0.018310546875
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | onehop | xgb,auroc,0.022510822510822495,11,15,0.00836181640625,0.3177490234375
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | onehop | xgb,recall_pos,0.5939393939393939,15,15,0.0006386112041971716,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | onehop | xgb,balanced_accuracy,0.18490620490620494,15,15,6.103515625e-05,0.00299072265625
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | onehop | cat,auroc,0.015584415584415574,9,15,0.083251953125,1.0
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | onehop | cat,recall_pos,0.5575757575757574,15,15,0.0006434854148379289,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | onehop | cat,balanced_accuracy,0.16037518037518037,14,15,0.0001220703125,0.0052490234375
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | xgb,auroc,0.02066378066378068,13,15,0.00343800019224451,0.15814800884324745
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | xgb,recall_pos,0.45454545454545453,15,15,0.0006337625600278512,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | xgb,balanced_accuracy,0.1291774891774892,13,15,0.00042724609375,0.01409912109375
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | cat,auroc,0.00733044733044735,9,15,0.1401460614684125,1.0
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | cat,recall_pos,0.4181818181818181,15,15,0.0006402330973173941,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | cat,balanced_accuracy,0.10115440115440116,14,15,0.0009847668593688055,0.022649637765482525
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | xgb,auroc,0.028432816098463383,11,15,0.00537109375,0.23095703125
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | xgb,recall_pos,0.39111111111111113,15,15,0.0006500242387180627,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | xgb,balanced_accuracy,0.08475025484199793,13,15,0.0008544921875,0.022216796875
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | lgbm,auroc,0.04012270170272211,13,15,0.00030517578125,0.01495361328125
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | lgbm,recall_pos,0.4711111111111111,15,15,0.0006369921517973461,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | lgbm,balanced_accuracy,0.11924283610827952,15,15,6.103515625e-05,0.00299072265625
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | cat,auroc,0.007526711216823364,10,15,0.1876220703125,1.0
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | cat,recall_pos,0.3333333333333333,15,15,0.0006483852534615972,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | cat,balanced_accuracy,0.06137161626458263,13,15,0.00115966796875,0.02435302734375
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | none | xgb,auroc,0.023056216257031713,11,15,0.0076304147392456095,0.29758617483057875
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | none | xgb,recall_pos,0.3777777777777778,15,15,0.0006353759378356658,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | none | xgb,balanced_accuracy,0.0765545361875637,13,15,0.00115966796875,0.02435302734375
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | none | cat,auroc,0.008117567108392806,10,15,0.25238037109375,1.0
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | none | cat,recall_pos,0.32000000000000006,15,15,0.0006434854148379289,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | none | cat,balanced_accuracy,0.054087665647298694,13,15,0.00262451171875,0.039083444211688134
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | xgb,auroc,0.006234001585683517,10,15,0.09619703646278292,1.0
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | xgb,recall_pos,0.3733333333333333,15,15,0.0006483852534615972,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | xgb,balanced_accuracy,0.08106014271151883,14,15,0.0001220703125,0.0052490234375
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | cat,auroc,0.0036870917808736305,8,15,0.52447509765625,1.0
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | cat,recall_pos,0.3377777777777778,15,15,0.0006500242387180627,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | cat,balanced_accuracy,0.06512572205232754,13,15,0.00115966796875,0.02435302734375
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | xgb,auroc,0.01876316683656135,13,15,0.01025390625,0.37939453125
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | xgb,recall_pos,0.4222222222222222,15,15,0.0006418578334382445,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | xgb,balanced_accuracy,0.0941839392909729,15,15,6.103515625e-05,0.00299072265625
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | cat,auroc,0.013273681428625379,11,15,0.12404279309009482,1.0
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | cat,recall_pos,0.3777777777777778,15,15,0.0006467491225764763,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | cat,balanced_accuracy,0.07838373541737456,13,15,0.0008544921875,0.022216796875
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | xgb,auroc,0.008403745233510765,10,15,0.1688232421875,1.0
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | xgb,recall_pos,0.3333333333333333,15,15,0.0006434854148379289,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | xgb,balanced_accuracy,0.06295446822969757,14,15,0.00018310546875,0.00714111328125
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | cat,auroc,0.007686412202212415,8,15,0.1876220703125,1.0
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | cat,recall_pos,0.2755555555555556,15,15,0.0006451158437926243,0.030039239080535532
+graph_vs_base,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | cat,balanced_accuracy,0.025177256767470825,10,15,0.1353759765625,1.0
+graph_vs_base,mmist-ccrcc-full618 | xgb,auroc,0.02220221240608601,12,15,0.00262451171875,0.12335205078125
+graph_vs_base,mmist-ccrcc-full618 | xgb,recall_pos,0.40444444444444444,15,15,0.0006483852534615972,0.030039239080535532
+graph_vs_base,mmist-ccrcc-full618 | xgb,balanced_accuracy,0.08431815607656583,15,15,0.0006533107814151373,0.018946012661038982
+graph_vs_base,mmist-ccrcc-full618 | lgbm,auroc,0.04093404311549063,12,15,0.00115966796875,0.0556640625
+graph_vs_base,mmist-ccrcc-full618 | lgbm,recall_pos,0.47555555555555556,15,15,0.0006305443037266362,0.030039239080535532
+graph_vs_base,mmist-ccrcc-full618 | lgbm,balanced_accuracy,0.1168212708120965,15,15,6.103515625e-05,0.00299072265625
+graph_vs_base,mmist-ccrcc-full618 | cat,auroc,0.005486842602031191,10,15,0.3785785500503219,1.0
+graph_vs_base,mmist-ccrcc-full618 | cat,recall_pos,0.3111111111111111,15,15,0.0006369921517973461,0.030039239080535532
+graph_vs_base,mmist-ccrcc-full618 | cat,balanced_accuracy,0.04319571865443424,12,15,0.00201416015625,0.03424072265625
+graph_vs_base,mmist-ccrcc-src | xgb,auroc,0.013910533910533903,11,15,0.03314797442880762,1.0
+graph_vs_base,mmist-ccrcc-src | xgb,recall_pos,0.496969696969697,15,15,0.0006386112041971716,0.030039239080535532
+graph_vs_base,mmist-ccrcc-src | xgb,balanced_accuracy,0.1288023088023088,13,15,0.00030517578125,0.010986328125
+graph_vs_base,mmist-ccrcc-src | lgbm,auroc,0.010158730158730181,8,15,0.25238037109375,1.0
+graph_vs_base,mmist-ccrcc-src | lgbm,recall_pos,0.4606060606060606,15,15,0.0006130456955211333,0.030039239080535532
+graph_vs_base,mmist-ccrcc-src | lgbm,balanced_accuracy,0.11633477633477633,14,15,0.0001220703125,0.0052490234375
+graph_vs_base,mmist-ccrcc-src | cat,auroc,0.012352092352092373,10,15,0.10544346013099623,1.0
+graph_vs_base,mmist-ccrcc-src | cat,recall_pos,0.484848484848485,15,15,0.0006289394206546051,0.030039239080535532
+graph_vs_base,mmist-ccrcc-src | cat,balanced_accuracy,0.12972582972582977,15,15,6.103515625e-05,0.00299072265625
+graph_vs_base,mmist-ccrcc-src-full618 | xgb,auroc,0.018740891758221037,13,15,0.0067138671875,0.2685546875
+graph_vs_base,mmist-ccrcc-src-full618 | xgb,recall_pos,0.4,15,15,0.0006533107814151373,0.030039239080535532
+graph_vs_base,mmist-ccrcc-src-full618 | xgb,balanced_accuracy,0.08858874164684562,14,15,0.00018310546875,0.00714111328125
+graph_vs_base,mmist-ccrcc-src-full618 | lgbm,auroc,0.029294748367123504,13,15,0.006395825971507906,0.26222886483182417
+graph_vs_base,mmist-ccrcc-src-full618 | lgbm,recall_pos,0.4222222222222223,15,15,0.0006402330973173941,0.030039239080535532
+graph_vs_base,mmist-ccrcc-src-full618 | lgbm,balanced_accuracy,0.0893022992411372,13,15,0.00042724609375,0.01409912109375
+graph_vs_base,mmist-ccrcc-src-full618 | cat,auroc,0.011994940914410845,10,15,0.12054443359375,1.0
+graph_vs_base,mmist-ccrcc-src-full618 | cat,recall_pos,0.33777777777777784,15,15,0.0006289394206546051,0.030039239080535532
+graph_vs_base,mmist-ccrcc-src-full618 | cat,balanced_accuracy,0.05258183259712309,13,15,0.0026055629474458757,0.039083444211688134
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | xgb,auroc,0.019797979797979776,10,15,0.0946044921875,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | xgb,recall_pos,-3.7007434154171884e-18,7,15,0.9055303354286192,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | xgb,balanced_accuracy,0.000952380952380949,9,15,0.8016843787266217,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | onehop | xgb,auroc,-0.0036363636363636598,6,15,0.890380859375,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | onehop | xgb,recall_pos,-0.10909090909090909,1,15,0.0019705734321318388,0.0709406435567462
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | onehop | xgb,balanced_accuracy,-0.04946608946608946,1,15,0.002357552553313917,0.08015678681267317
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | xgb,auroc,-0.013044733044733066,7,15,0.42120361328125,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | xgb,recall_pos,-0.012121212121212114,4,15,0.9591141967383364,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | xgb,balanced_accuracy,-0.007330447330447343,5,15,0.5505307401961128,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | xgb_graph,auroc,0.008658008658008668,9,15,0.389404296875,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | xgb_graph,recall_pos,-0.01818181818181819,5,15,0.5243217489199605,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | xgb_graph,balanced_accuracy,0.0055122655122655205,7,15,0.7298909084206947,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | onehop | xgb_graph,auroc,0.006291486291486274,11,15,0.26797025887867987,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | onehop | xgb_graph,recall_pos,0.018181818181818174,6,15,0.5071224553598251,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | onehop | xgb_graph,balanced_accuracy,0.012582972582972607,10,15,0.24549352944751968,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | xgb_graph,auroc,-0.004963924963924948,9,15,0.8646775535945274,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | xgb_graph,recall_pos,-0.02424242424242425,3,15,0.1956677425436415,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | xgb_graph,balanced_accuracy,-0.0010101010101010019,7,15,0.9773400784168154,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | cat,auroc,0.015007215007215009,11,15,0.22930908203125,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | cat,recall_pos,0.006060606060606061,6,15,0.9642937079289102,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | cat,balanced_accuracy,0.004300144300144327,9,15,0.7331678779667721,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | onehop | cat,auroc,0.015642135642135634,9,15,0.30279541015625,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | onehop | cat,recall_pos,-0.07272727272727272,1,15,0.008890279426192383,0.302269500490541
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | onehop | cat,balanced_accuracy,-0.032236652236652216,6,15,0.028671289715934384,0.8888099811939659
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | cat,auroc,0.008023088023087998,7,15,0.45428466796875,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | cat,recall_pos,0.03636363636363636,7,15,0.23463352854979724,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | cat,balanced_accuracy,0.01691197691197691,9,15,0.2008251226951454,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | cat_graph,auroc,0.014025974025974046,12,15,0.1353759765625,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | cat_graph,recall_pos,-0.012121212121212128,5,15,0.6438669544791675,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | cat_graph,balanced_accuracy,0.003145743145743148,7,15,0.9773400784168154,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | onehop | cat_graph,auroc,0.020606060606060597,10,15,0.088338288719777,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | onehop | cat_graph,recall_pos,0.01818181818181818,5,15,0.5457624718626392,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | onehop | cat_graph,balanced_accuracy,0.0033766233766233666,8,15,0.803955078125,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | cat_graph,auroc,0.004733044733044737,8,15,0.5614013671875,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | cat_graph,recall_pos,-0.012121212121212133,6,15,0.33569842675909767,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | cat_graph,balanced_accuracy,-0.006695526695526717,6,15,0.6831652607455685,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | mlp_med3d,auroc,0.08271284271284272,12,15,0.0042724609375,0.1495361328125
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | mlp_med3d,recall_pos,0.14545454545454545,12,15,0.012747797324278302,0.42067731170118394
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | mlp_med3d,balanced_accuracy,0.08129870129870126,13,15,0.00201416015625,0.07049560546875
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | onehop | mlp_med3d,auroc,0.060894660894660904,12,15,0.07354388753800375,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | onehop | mlp_med3d,recall_pos,0.1515151515151515,11,15,0.04760501961344033,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | onehop | mlp_med3d,balanced_accuracy,0.06718614718614715,11,15,0.063720703125,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | mlp_med3d,auroc,0.06562770562770563,12,15,0.04791259765625,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | mlp_med3d,recall_pos,0.0484848484848485,9,15,0.2931774595645116,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | mlp_med3d,balanced_accuracy,0.048686868686868695,11,15,0.05535888671875,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | mlp_med3d_mask,auroc,0.07982683982683986,11,15,0.01507568359375,0.4522705078125
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | mlp_med3d_mask,recall_pos,0.1090909090909091,11,15,0.053886353766437536,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | neighmean | mlp_med3d_mask,balanced_accuracy,0.059307359307359316,11,15,0.03556356145927912,0.9957797208598154
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | onehop | mlp_med3d_mask,auroc,0.05298701298701299,10,15,0.15142822265625,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | onehop | mlp_med3d_mask,recall_pos,0.042424242424242434,9,15,0.4125984236593472,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | onehop | mlp_med3d_mask,balanced_accuracy,0.019942279942279973,8,15,0.48870849609375,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | mlp_med3d_mask,auroc,0.07694083694083695,12,15,0.012451171875,0.385986328125
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | mlp_med3d_mask,recall_pos,0.13333333333333333,11,15,0.032832970815655664,0.9849891244696699
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d | diffusion | mlp_med3d_mask,balanced_accuracy,0.06666666666666668,12,15,0.019853072388466352,0.6551513888193896
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | xgb,auroc,0.02656737267338692,13,15,0.0067138671875,0.2215576171875
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | xgb,recall_pos,-0.013333333333333338,6,15,0.5522970083958543,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | xgb,balanced_accuracy,-0.007272624306263461,7,15,0.5759870294965579,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | xgb,auroc,-0.006692717182013852,7,15,0.48870849609375,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | xgb,recall_pos,-0.03555555555555556,4,15,0.18065249875291167,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | xgb,balanced_accuracy,-0.01746347264695888,5,15,0.24886387493792206,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | xgb,auroc,0.0012130479102956096,6,15,0.93408203125,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | xgb,recall_pos,0.02666666666666666,8,15,0.2529539161920846,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | xgb,balanced_accuracy,0.005382262996941889,9,15,0.3626859408352129,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | xgb_graph,auroc,0.009745158002038724,10,15,0.207763671875,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | xgb_graph,recall_pos,-0.017777777777777795,3,15,0.35422098923500056,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | xgb_graph,balanced_accuracy,-0.002767017782308308,4,15,0.6377666989276032,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | xgb_graph,auroc,-0.010985766602484218,7,15,0.48870849609375,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | xgb_graph,recall_pos,0.008888888888888894,6,15,0.6904447840736186,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | xgb_graph,balanced_accuracy,0.0001659304564503324,7,15,0.9773400784168154,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | xgb_graph,auroc,-0.01343942311322534,8,15,0.42120361328125,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | xgb_graph,recall_pos,-0.01777777777777778,4,15,0.5014474714870738,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | xgb_graph,balanced_accuracy,-0.008217804960924235,7,15,0.5508544798435477,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | cat,auroc,0.010546683278589512,9,15,0.42120361328125,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | cat,recall_pos,-0.022222222222222223,4,15,0.20323293580029966,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | cat,balanced_accuracy,-0.009885037943141906,4,15,0.4260614807692247,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | cat,auroc,-0.017025333182315857,3,15,0.1353759765625,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | cat,recall_pos,-0.05777777777777778,2,15,0.022426036096601796,0.6952071189946557
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | cat,balanced_accuracy,-0.02858591006909049,4,15,0.03314797442880762,0.961291258435421
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | cat,auroc,-0.01604107675463434,4,15,0.13967601763991985,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | cat,recall_pos,0.05777777777777778,8,15,0.020889731442320335,0.6684714061542507
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | cat,balanced_accuracy,0.021229471061275373,9,15,0.10933379705726966,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | cat_graph,auroc,0.0061162079510703364,7,15,0.7063581381512472,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | cat_graph,recall_pos,-0.0044444444444444505,4,15,0.6049349515363479,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | cat_graph,balanced_accuracy,0.001153018461886949,5,15,0.550923682773407,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | cat_graph,auroc,-0.011869218862083282,4,15,0.22930908203125,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | cat_graph,recall_pos,0.0,5,15,0.9016633383536226,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | cat_graph,balanced_accuracy,-0.004289840299014632,5,15,0.5614013671875,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | cat_graph,auroc,-0.01647223166081473,4,15,0.1688232421875,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | cat_graph,recall_pos,0.013333333333333345,7,15,0.686876620223593,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | cat_graph,balanced_accuracy,-0.0076809378185524945,8,15,0.5994873046875,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | mlp_med3d,auroc,0.07044625665420773,14,15,0.00115966796875,0.041748046875
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | mlp_med3d,recall_pos,0.10666666666666667,11,15,0.00403404835234952,0.14119169233223322
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | mlp_med3d,balanced_accuracy,0.0695950843810171,14,15,0.00018310546875,0.006591796875
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | mlp_med3d,auroc,0.021323290670895133,9,15,0.45428466796875,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | mlp_med3d,recall_pos,0.08,9,15,0.036024782624847436,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | mlp_med3d,balanced_accuracy,0.03296352927851398,10,15,0.083251953125,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | mlp_med3d,auroc,0.04671650243515686,12,15,0.041259765625,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | mlp_med3d,recall_pos,0.07555555555555556,10,15,0.05396004023782675,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | mlp_med3d,balanced_accuracy,0.04879261524521465,12,15,0.041259765625,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | mlp_med3d_mask,auroc,0.0820330728281799,12,15,0.0042724609375,0.1495361328125
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | mlp_med3d_mask,recall_pos,0.05777777777777778,7,15,0.21140873361326717,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | neighmean | mlp_med3d_mask,balanced_accuracy,0.055191414656246475,11,15,0.02557373046875,0.818359375
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | mlp_med3d_mask,auroc,0.03377354928833011,8,15,0.30279541015625,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | mlp_med3d_mask,recall_pos,0.057777777777777796,9,15,0.18343061898217816,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | onehop | mlp_med3d_mask,balanced_accuracy,0.033914939404236066,9,15,0.207763671875,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | mlp_med3d_mask,auroc,0.07162041756333296,12,15,0.01025390625,0.328125
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | mlp_med3d_mask,recall_pos,0.04888888888888889,10,15,0.1363226180954496,1.0
+imputation_vs_mask,mmist-ccrcc-ct_med3d-mri_med3d-full618 | diffusion | mlp_med3d_mask,balanced_accuracy,0.04644014044625667,12,15,0.0301513671875,0.904541015625
+mlp_vs_xgb,mmist-ccrcc-ct_med3d-mri_med3d | mlp_med3d,auroc,-0.0896969696969697,3,15,0.0031368689031202137,0.012547475612480855
+mlp_vs_xgb,mmist-ccrcc-ct_med3d-mri_med3d | mlp_med3d,recall_pos,0.2606060606060606,12,15,0.0018415137805759382,0.003649382384784988
+mlp_vs_xgb,mmist-ccrcc-ct_med3d-mri_med3d | mlp_med3d,balanced_accuracy,0.02935064935064938,9,15,0.3341793830599731,0.6683587661199462
+mlp_vs_xgb,mmist-ccrcc-ct_med3d-mri_med3d | mlp_med3d_mask,auroc,-0.08513708513708516,4,15,0.00537109375,0.01611328125
+mlp_vs_xgb,mmist-ccrcc-ct_med3d-mri_med3d | mlp_med3d_mask,recall_pos,0.303030303030303,14,15,0.000912345596196247,0.003649382384784988
+mlp_vs_xgb,mmist-ccrcc-ct_med3d-mri_med3d | mlp_med3d_mask,balanced_accuracy,0.054689754689754684,11,15,0.030874206962359284,0.09262262088707784
+mlp_vs_xgb,mmist-ccrcc-ct_med3d-mri_med3d-full618 | mlp_med3d,auroc,-0.02975459659455583,5,15,0.08428387967828295,0.1107177734375
+mlp_vs_xgb,mmist-ccrcc-ct_med3d-mri_med3d-full618 | mlp_med3d,recall_pos,0.23555555555555555,14,15,0.0009674284502477448,0.003649382384784988
+mlp_vs_xgb,mmist-ccrcc-ct_med3d-mri_med3d-full618 | mlp_med3d,balanced_accuracy,0.03033582512175783,12,15,0.01507568359375,0.060302734375
+mlp_vs_xgb,mmist-ccrcc-ct_med3d-mri_med3d-full618 | mlp_med3d_mask,auroc,-0.05478800921206632,6,15,0.05535888671875,0.1107177734375
+mlp_vs_xgb,mmist-ccrcc-ct_med3d-mri_med3d-full618 | mlp_med3d_mask,recall_pos,0.22666666666666668,14,15,0.0009562379067493085,0.003649382384784988
+mlp_vs_xgb,mmist-ccrcc-ct_med3d-mri_med3d-full618 | mlp_med3d_mask,balanced_accuracy,0.011841091856382343,9,15,0.389404296875,0.6683587661199462
+features,clingen vs all | xgb_class_weight,auroc,0.044184704184704195,10,15,0.10699462890625,1.0
+features,clingen vs all | xgb_class_weight,recall_pos,0.43030303030303024,15,15,0.0006337625600278512,0.02281545216100264
+features,clingen vs all | xgb_class_weight,balanced_accuracy,0.1722943722943723,15,15,6.103515625e-05,0.002197265625
+features,clingen+src vs clingen | xgb_class_weight,auroc,-0.0020202020202020185,7,15,0.6700661059135956,1.0
+features,clingen+src vs clingen | xgb_class_weight,recall_pos,-0.006060606060606055,2,15,0.8875370839817152,1.0
+features,clingen+src vs clingen | xgb_class_weight,balanced_accuracy,-0.0017604617604617698,6,15,0.6943277935069702,1.0
+features,all+src vs all | xgb_class_weight,auroc,-0.010735930735930717,3,15,0.041259765625,1.0
+features,all+src vs all | xgb_class_weight,recall_pos,0.01212121212121212,6,15,0.7596084293708727,1.0
+features,all+src vs all | xgb_class_weight,balanced_accuracy,0.006378066378066368,8,15,0.47581455261653727,1.0
+features,clingen vs all | xgb_graph_correction,auroc,0.034834054834054856,9,15,0.1876220703125,1.0
+features,clingen vs all | xgb_graph_correction,recall_pos,0.0,4,15,0.9039173098429746,1.0
+features,clingen vs all | xgb_graph_correction,balanced_accuracy,0.01587301587301589,9,15,0.52447509765625,1.0
+features,clingen+src vs clingen | xgb_graph_correction,auroc,-0.0032323232323232384,7,15,0.5614013671875,1.0
+features,clingen+src vs clingen | xgb_graph_correction,recall_pos,0.012121212121212128,2,15,0.28504940740261275,1.0
+features,clingen+src vs clingen | xgb_graph_correction,balanced_accuracy,0.003203463203463201,6,15,0.972125329731665,1.0
+features,all+src vs all | xgb_graph_correction,auroc,-0.009812409812409805,5,15,0.13967601763991985,1.0
+features,all+src vs all | xgb_graph_correction,recall_pos,-0.030303030303030297,2,15,0.23420128325876366,1.0
+features,all+src vs all | xgb_graph_correction,balanced_accuracy,-0.022135642135642127,4,15,0.11666446478102341,1.0
+features,clingen vs all | lgbm_class_weight,auroc,0.06329004329004329,13,15,0.0012035589524892632,0.039717445432145684
+features,clingen vs all | lgbm_class_weight,recall_pos,0.43030303030303024,15,15,0.0006451158437926243,0.02281545216100264
+features,clingen vs all | lgbm_class_weight,balanced_accuracy,0.16658008658008658,15,15,0.0006533107814151373,0.02221256656811467
+features,clingen+src vs clingen | lgbm_class_weight,auroc,-0.0028282828282828023,6,15,0.7546567300568573,1.0
+features,clingen+src vs clingen | lgbm_class_weight,recall_pos,-0.012121212121212118,1,15,0.4142161782425251,1.0
+features,clingen+src vs clingen | lgbm_class_weight,balanced_accuracy,-0.004473304473304474,4,15,0.6778684441068372,1.0
+features,all+src vs all | lgbm_class_weight,auroc,-0.005252525252525257,7,15,0.5614013671875,1.0
+features,all+src vs all | lgbm_class_weight,recall_pos,-0.018181818181818184,3,15,0.20309178757716806,1.0
+features,all+src vs all | lgbm_class_weight,balanced_accuracy,-0.010678210678210683,5,15,0.32418034240636395,1.0
+features,clingen vs all | lgbm_graph_correction,auroc,0.045743145743145745,12,15,0.016969598128661736,0.5260575419885138
+features,clingen vs all | lgbm_graph_correction,recall_pos,0.05454545454545454,7,15,0.3804551252503885,1.0
+features,clingen vs all | lgbm_graph_correction,balanced_accuracy,0.04568542568542571,10,15,0.1639868700552145,1.0
+features,clingen+src vs clingen | lgbm_graph_correction,auroc,-0.008369408369408375,5,15,0.17276173970412612,1.0
+features,clingen+src vs clingen | lgbm_graph_correction,recall_pos,0.006060606060606059,2,15,0.7854947471183542,1.0
+features,clingen+src vs clingen | lgbm_graph_correction,balanced_accuracy,0.002077922077922049,6,15,0.9062216215832091,1.0
+features,all+src vs all | lgbm_graph_correction,auroc,-0.014603174603174602,5,15,0.0946044921875,1.0
+features,all+src vs all | lgbm_graph_correction,recall_pos,-0.024242424242424256,5,15,0.47380469819364224,1.0
+features,all+src vs all | lgbm_graph_correction,balanced_accuracy,-0.01085137085137086,6,15,0.7263666018839938,1.0
+features,clingen vs all | cat_class_weight,auroc,0.04401154401154403,9,15,0.06397378298732984,1.0
+features,clingen vs all | cat_class_weight,recall_pos,0.3575757575757575,15,15,0.0006418578334382445,0.02281545216100264
+features,clingen vs all | cat_class_weight,balanced_accuracy,0.13370851370851372,15,15,0.0006533107814151373,0.02221256656811467
+features,clingen+src vs clingen | cat_class_weight,auroc,0.003290043290043306,10,15,0.29328555139466594,1.0
+features,clingen+src vs clingen | cat_class_weight,recall_pos,0.006060606060606062,3,15,0.6547208460185769,1.0
+features,clingen+src vs clingen | cat_class_weight,balanced_accuracy,0.0023953823953823876,6,15,0.7876157667022055,1.0
+features,all+src vs all | cat_class_weight,auroc,0.009235209235209256,9,15,0.30028987962532405,1.0
+features,all+src vs all | cat_class_weight,recall_pos,0.030303030303030307,5,15,0.13655892030625813,1.0
+features,all+src vs all | cat_class_weight,balanced_accuracy,0.0161038961038961,8,15,0.22021579924138068,1.0
+features,clingen vs all | cat_graph_correction,auroc,0.03292929292929294,8,15,0.27685546875,1.0
+features,clingen vs all | cat_graph_correction,recall_pos,0.03636363636363637,6,15,0.2811980995641792,1.0
+features,clingen vs all | cat_graph_correction,balanced_accuracy,0.037864357864357885,12,15,0.05535888671875,1.0
+features,clingen+src vs clingen | cat_graph_correction,auroc,0.0019047619047618683,8,15,0.3785785500503219,1.0
+features,clingen+src vs clingen | cat_graph_correction,recall_pos,0.036363636363636355,4,15,0.10247043485974941,1.0
+features,clingen+src vs clingen | cat_graph_correction,balanced_accuracy,0.01913419913419913,10,15,0.07288457432286673,1.0
+features,all+src vs all | cat_graph_correction,auroc,0.008831168831168834,8,15,0.4431391248234646,1.0
+features,all+src vs all | cat_graph_correction,recall_pos,0.06666666666666668,7,15,0.03747657640525826,1.0
+features,all+src vs all | cat_graph_correction,balanced_accuracy,0.03555555555555559,11,15,0.04793475101893146,1.0
+features,clingen vs all | xgb_class_weight-full618,auroc,0.0617174462944086,12,15,0.00115966796875,0.0394287109375
+features,clingen vs all | xgb_class_weight-full618,recall_pos,0.3111111111111111,15,15,0.0006434854148379289,0.02281545216100264
+features,clingen vs all | xgb_class_weight-full618,balanced_accuracy,0.11563880394155626,14,15,0.0008033132570914438,0.0257060242269262
+features,clingen+src vs clingen | xgb_class_weight-full618,auroc,0.0008574017442518622,9,15,0.6090906738709916,1.0
+features,clingen+src vs clingen | xgb_class_weight-full618,recall_pos,0.008888888888888887,4,15,0.5886881339518899,1.0
+features,clingen+src vs clingen | xgb_class_weight-full618,balanced_accuracy,0.005984822743232517,8,15,0.2787073832496024,1.0
+features,all+src vs all | xgb_class_weight-full618,auroc,-0.007967304715520821,5,15,0.1688232421875,1.0
+features,all+src vs all | xgb_class_weight-full618,recall_pos,-0.02222222222222221,3,15,0.3937686346429927,1.0
+features,all+src vs all | xgb_class_weight-full618,balanced_accuracy,-0.01296296296296296,4,15,0.19495706342620622,1.0
+features,clingen vs all | xgb_graph_correction-full618,auroc,0.04038245176879223,11,15,0.01025390625,0.328125
+features,clingen vs all | xgb_graph_correction-full618,recall_pos,0.0,4,15,0.5515150900118735,1.0
+features,clingen vs all | xgb_graph_correction-full618,balanced_accuracy,0.03867652055725449,10,15,0.06908791715591993,1.0
+features,clingen+src vs clingen | xgb_graph_correction-full618,auroc,0.0009729301166610045,10,15,0.5508544798435477,1.0
+features,clingen+src vs clingen | xgb_graph_correction-full618,recall_pos,-0.01777777777777778,1,15,0.25683925795785656,1.0
+features,clingen+src vs clingen | xgb_graph_correction-full618,balanced_accuracy,-0.009208857175218015,3,15,0.15095472425010387,1.0
+features,all+src vs all | xgb_graph_correction-full618,auroc,-0.011428625363385795,6,15,0.083251953125,1.0
+features,all+src vs all | xgb_graph_correction-full618,recall_pos,-0.026666666666666672,2,15,0.26758390747028615,1.0
+features,all+src vs all | xgb_graph_correction-full618,balanced_accuracy,-0.00869237739268319,5,15,0.5508255431498549,1.0
+features,clingen vs all | lgbm_class_weight-full618,auroc,0.10091176803715032,15,15,6.103515625e-05,0.002197265625
+features,clingen vs all | lgbm_class_weight-full618,recall_pos,0.4444444444444445,15,15,0.0006500242387180627,0.02281545216100264
+features,clingen vs all | lgbm_class_weight-full618,balanced_accuracy,0.1731141692150867,15,15,6.103515625e-05,0.002197265625
+features,clingen+src vs clingen | lgbm_class_weight-full618,auroc,-0.0005266734624532903,7,15,0.7763811150102832,1.0
+features,clingen+src vs clingen | lgbm_class_weight-full618,recall_pos,-1.1102230246251566e-17,4,15,0.7962534147376392,1.0
+features,clingen+src vs clingen | lgbm_class_weight-full618,balanced_accuracy,0.0009145996149054092,9,15,0.5935272605600672,1.0
+features,all+src vs all | lgbm_class_weight-full618,auroc,0.00266734624532791,10,15,0.44304712931479207,1.0
+features,all+src vs all | lgbm_class_weight-full618,recall_pos,0.017777777777777774,5,15,0.3400846081830642,1.0
+features,all+src vs all | lgbm_class_weight-full618,balanced_accuracy,0.006119605844376474,7,15,0.28552683477830154,1.0
+features,clingen vs all | lgbm_graph_correction-full618,auroc,0.06014724204326651,12,15,0.0008544921875,0.0299072265625
+features,clingen vs all | lgbm_graph_correction-full618,recall_pos,0.02666666666666667,8,15,0.49533973556259436,1.0
+features,clingen vs all | lgbm_graph_correction-full618,balanced_accuracy,0.04492241476950957,10,15,0.0301513671875,0.904541015625
+features,clingen+src vs clingen | lgbm_graph_correction-full618,auroc,0.001477328500773963,7,15,0.67877197265625,1.0
+features,clingen+src vs clingen | lgbm_graph_correction-full618,recall_pos,0.017777777777777774,5,15,0.10247043485974945,1.0
+features,clingen+src vs clingen | lgbm_graph_correction-full618,balanced_accuracy,0.006762373994789894,9,15,0.20917434878385344,1.0
+features,all+src vs all | lgbm_graph_correction-full618,auroc,-0.00897194850303921,5,15,0.072998046875,1.0
+features,all+src vs all | lgbm_graph_correction-full618,recall_pos,-0.035555555555555556,1,15,0.031032519500144923,0.9309755850043477
+features,all+src vs all | lgbm_graph_correction-full618,balanced_accuracy,-0.02139936572658284,5,15,0.15555209959634383,1.0
+features,clingen vs all | cat_class_weight-full618,auroc,0.0348333144561483,10,15,0.207763671875,1.0
+features,clingen vs all | cat_class_weight-full618,recall_pos,0.20888888888888893,13,15,0.001486719614061865,0.04608830803591781
+features,clingen vs all | cat_class_weight-full618,balanced_accuracy,0.06946313285762827,12,15,0.0067138671875,0.2081298828125
+features,clingen+src vs clingen | cat_class_weight-full618,auroc,2.4162796843755588e-05,7,15,0.8752911852109797,1.0
+features,clingen+src vs clingen | cat_class_weight-full618,recall_pos,-0.004444444444444444,2,15,0.7388826803635273,1.0
+features,clingen+src vs clingen | cat_class_weight-full618,balanced_accuracy,-0.0013189489183372963,6,15,0.8612203651582346,1.0
+features,all+src vs all | cat_class_weight-full618,auroc,-0.010908370143844123,5,15,0.1876220703125,1.0
+features,all+src vs all | cat_class_weight-full618,recall_pos,-0.013333333333333329,4,15,0.7172451837847029,1.0
+features,all+src vs all | cat_class_weight-full618,balanced_accuracy,-0.0048176463925699185,7,15,0.9721168205477996,1.0
+features,clingen vs all | cat_graph_correction-full618,auroc,0.030906859969041404,10,15,0.1401460614684125,1.0
+features,clingen vs all | cat_graph_correction-full618,recall_pos,-0.017777777777777785,5,15,0.4826301492275523,1.0
+features,clingen vs all | cat_graph_correction-full618,balanced_accuracy,0.022402876882999214,8,15,0.5614013671875,1.0
+features,clingen+src vs clingen | cat_graph_correction-full618,auroc,-0.0038932306414467396,6,15,0.45428466796875,1.0
+features,clingen+src vs clingen | cat_graph_correction-full618,recall_pos,-0.004444444444444447,2,15,0.6662276454096188,1.0
+features,clingen+src vs clingen | cat_graph_correction-full618,balanced_accuracy,0.0017533129459735102,6,15,0.9441825132504833,1.0
+features,all+src vs all | cat_graph_correction-full618,auroc,-0.0044002718314644675,5,15,0.33053567270784123,1.0
+features,all+src vs all | cat_graph_correction-full618,recall_pos,0.013333333333333334,6,15,0.5592124629216277,1.0
+features,all+src vs all | cat_graph_correction-full618,balanced_accuracy,0.004568467550118934,7,15,0.7762492904374707,1.0

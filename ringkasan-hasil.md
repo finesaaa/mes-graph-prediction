@@ -616,6 +616,82 @@ Class weight bisa dijadikan inti metode, dengan bingkai yang tepat:
 
 ---
 
+## hasil tambahan 4-9 Des: sweep, med3d, imputasi, set fitur
+
+Angka = rata-rata 3 seed × 5 fold, uji Wilcoxon n = 15 tanpa koreksi multiple testing. M3Care dan MUSE adalah versi `_style` buatan sendiri, bukan kode asli.
+
+### sweep missing rate dan baseline literatur (`results_sweep/`, 4 Des)
+
+Cohort apa adanya, AUROC (belum ada uji berpasangan untuk tabel ini):
+
+| model | mmist | upenn | odir |
+|---|---|---|---|
+| MES-Graph | 0.775 | 0.710 | 0.704 |
+| XGBoost | 0.756 | 0.710 | 0.704 |
+| M3Care-style | 0.700 | 0.678 | 0.717 |
+| MUSE-style | 0.630 | 0.662 | 0.710 |
+| ModDrop | 0.636 | 0.655 | 0.693 |
+| transformer + masking | 0.631 | 0.629 | 0.690 |
+
+Recall MES-Graph vs XGBoost: pada threshold 0.5, mmist 0.661 vs 0.170, upenn 0.640 vs 0.576, odir 0.693 vs 0.579. Dengan threshold di-tune di validation, mmist 0.346 vs 0.339, upenn 0.624 vs 0.561, odir 0.584 vs 0.554. Keunggulan recall mmist hampir hilang setelah threshold keduanya di-tune.
+
+Missing rate buatan 0 sampai 60% (MCAR, hanya pasien lengkap), AUROC MES-Graph hybrid:
+
+| dataset | 0% | 20% | 40% | 60% |
+|---|---|---|---|---|
+| upenn | 0.692 | 0.685 | 0.682 | 0.666 |
+| odir | 0.710 | 0.682 | 0.662 | 0.612 |
+
+- upenn: lebih tinggi dari XGBoost di 0-40% (+0.005 sampai +0.015, p < 0.05), tidak beda di 60%. Menang signifikan atas transformer dan ModDrop di semua rate.
+- odir: MUSE-style dan M3Care-style punya AUROC lebih tinggi di semua rate. Selisih signifikan di 0%, 20%, dan 60%.
+- Edge hybrid vs naive: tidak beda di AUROC upenn. Di odir 40% dan 60% hybrid sedikit lebih rendah (-0.004 dan -0.007, p ≤ 0.01). Sweep ini tidak mendukung klaim edge availability-aware lebih baik saat missing bertambah.
+
+### embedding Med3D CT dan MRI (`results_med3d/`, 9 Des)
+
+Base xgb, lgbm, cat, masing-masing tanpa dan dengan koreksi graph, pada mmist.
+
+- Label: `os12` = label dari `survival_os.csv` (censored dibuang). `full618` = `vital_status_12` bawaan, 618 pasien. Dua label ini **tidak sebanding**, jadi kenaikan AUROC di `full618` (graph 0.805-0.807) tidak boleh dibaca sebagai efek Med3D.
+- Menambah fitur Med3D tidak menaikkan AUROC (selisih -0.01 sampai +0.01, p > 0.05). Recall naik hanya pada base tanpa graph: `cat` +0.067 (p = 0.005), `xgb` +0.048 (ct+mri, p = 0.04) dan +0.027 (full618, p = 0.02).
+- Koreksi graph vs base di semua varian cohort: recall +0.31 sampai +0.54 (15/15, p ≈ 0.0006); AUROC +0.005 sampai +0.041, signifikan di 13 dari 18 kombinasi (tidak signifikan untuk `cat` di ct+mri dan full618, dan `lgbm` di ct saja).
+- Contoh mmist tanpa Med3D: xgb recall 0.152 → graph 0.691, BAcc 0.565 → 0.722.
+
+### imputasi fitur Med3D (`results_impute/`, 9 Des)
+
+- Metode `none`, `neighmean`, `onehop`, `diffusion` hampir tidak beda untuk model graph (recall 0.64-0.72, BAcc 0.71-0.73).
+- `onehop` menurunkan base tanpa graph (xgb recall 0.200 → 0.091 pada ct+mri). Imputasi neighbor tetap netral, sama dengan temuan sebelumnya.
+- AUROC belum dibaca.
+
+### set fitur clinical+genomic (`results_features/`, 9 Des)
+
+- `clingen` = hanya modality clinical dan genomic. `src` = kolom klinis ke-15 (asal cohort TCGA/CPTAC dari prefix `case_id`). Kolom ini **asumsi**, bukan definisi dari data.
+- Pada `clingen` base sudah kuat (BAcc xgb 0.737, lgbm 0.749, cat 0.717). Gain graph kecil: BAcc +0.001 sampai +0.014, recall naik sedikit, dan turun untuk lgbm di `clingen-full618`.
+- Pada fitur `src` tanpa clingen, gain graph besar (xgb BAcc 0.571 → 0.700, recall 0.164 → 0.661).
+- Belum diuji signifikan, dan AUROC belum dibaca. Waspada: asal cohort bisa jadi jalan pintas (shortcut) yang tidak bermakna klinis.
+
+### perbandingan adil: threshold kedua model di-tune (10 Des, `scripts/run_fair_threshold.py` → `results_fair/`)
+
+Graph correction vs XGBoost class weight, hanya xgb (lightgbm dan catboost belum terpasang di `.venv` lokal), Wilcoxon n = 15, belum dikoreksi multiple testing. `recall_tuned` dan `f1_macro_tuned` memakai threshold dari validation.
+
+| cohort | AUROC | AUPRC | recall tuned | F1 macro tuned |
+|---|---|---|---|---|
+| mmist fitur penuh | +0.023 (13/15, p = 0.003) | +0.034 (p = 0.010) | +0.085 (p = 0.031) | +0.016 (ns) |
+| mmist clingen | +0.001 (ns) | +0.001 (ns) | +0.061 (p = 0.17) | +0.008 (ns) |
+
+Dari run `natural` 4 Des (MES-Graph vs XGBoost, uji baru dihitung 10 Des):
+
+| cohort | AUROC | AUPRC | recall tuned |
+|---|---|---|---|
+| mmist | +0.019 (p = 0.013) | +0.023 (p = 0.018) | +0.006 (ns) |
+| upenn | 0.000 (ns) | +0.004 (ns) | +0.063 (p = 0.032) |
+| odir | 0.000 (ns) | -0.001 (ns) | +0.030 (p = 0.028) |
+
+- Dengan threshold adil, F1 macro tidak beda di semua cohort. Keunggulan yang bertahan: AUROC dan AUPRC mmist fitur penuh, recall tuned upenn dan odir (p ≈ 0.03, tidak lolos Holm).
+- Pada mmist, set `clingen` (clinical + genomic saja) mengalahkan fitur penuh untuk base: BAcc +0.12 sampai +0.17, Holm p < 0.05. Baseline paling kuat adalah xgb pada `clingen`, dan melawan baseline itu graph tidak menambah AUROC.
+
+Kesimpulan: koreksi graph menaikkan recall secara konsisten di semua varian. Fitur Med3D tidak menambah AUROC. Jika base sudah memakai clinical dan genomic saja, keunggulan graph hampir hilang.
+
+---
+
 ## batasan yang perlu disebut
 
 1. Fold dari seed yang sama tidak independen, p-value dipakai sebagai indikator konsistensi (`wins` 15/15 lebih bermakna dari p).

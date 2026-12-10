@@ -169,23 +169,24 @@ def muse_style():
 
 
 # ------------------------------------------------------------------ mes-graph (koreksi graph)
-def _base_xgb_logit(ctx, n_inner=5):
-    if "base_logit" in ctx.cache:
-        return ctx.cache["base_logit"]
+def _base_xgb_logit(ctx, n_inner=5, base="xgb"):
+    key = "base_logit" if base == "xgb" else f"base_logit_{base}"
+    if key in ctx.cache:
+        return ctx.cache[key]
     X, fit = ctx.ff.concat(with_mask=True), ctx.fit_idx
-    prob = np.asarray(fit_predict_sklearn("xgb", X[fit], ctx.y[fit], X, seed=ctx.seed), dtype=float)
+    prob = np.asarray(fit_predict_sklearn(base, X[fit], ctx.y[fit], X, seed=ctx.seed), dtype=float)
     skf = StratifiedKFold(n_inner, shuffle=True, random_state=ctx.seed)
     for tr, te in skf.split(fit, stratify_key(ctx.y[fit], min_count=n_inner)):
         prob[fit[te]] = fit_predict_sklearn(
-            "xgb", X[fit[tr]], ctx.y[fit[tr]], X[fit[te]], seed=ctx.seed
+            base, X[fit[tr]], ctx.y[fit[tr]], X[fit[te]], seed=ctx.seed
         )
-    ctx.cache["base_logit"] = logit(prob)
-    return ctx.cache["base_logit"]
+    ctx.cache[key] = logit(prob)
+    return ctx.cache[key]
 
 
-def graph_correction(scheme="hybrid"):
+def graph_correction(scheme="hybrid", base="xgb"):
     def method(ctx):
-        batch = to_batch(ctx.ff, ctx.graph(scheme), base_logit=_base_xgb_logit(ctx))
+        batch = to_batch(ctx.ff, ctx.graph(scheme), base_logit=_base_xgb_logit(ctx, base=base))
         net = ResidualGNN(batch["x"].shape[1], ctx.out_dim, "gcn", config.HIDDEN_DIM, config.DROPOUT)
         torch.nn.init.zeros_(net.head.weight)
         torch.nn.init.zeros_(net.head.bias)

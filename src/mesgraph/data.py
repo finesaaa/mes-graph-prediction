@@ -72,7 +72,25 @@ def os12_label(event, time_days):
 # ---------------------------------------------------------------- mmist-ccrcc
 
 
-def load_mmist():
+# rata-rata semua file embedding Med3D (512-d) milik tiap pasien, nan jika pasien tidak punya file
+def _mean_med3d(root, folder, ids):
+    files = {}
+    for f in sorted((root / folder).glob("*.npz")):
+        files.setdefault(f.stem.rsplit("-", 1)[0], []).append(f)
+    x = np.full((len(ids), 512), np.nan, dtype=np.float32)
+    for i, pid in enumerate(ids):
+        if pid in files:
+            x[i] = np.mean([np.load(f)["arr_0"].reshape(-1) for f in files[pid]], axis=0)
+    return x
+
+
+# med3d: tambahkan embedding Med3D CT dan MRI resmi MMIST sebagai modality baru
+# label: "os12" (label dari survival_os.csv, censored dibuang) atau "released"
+# (vital_status_12 bawaan, 618 pasien, death = 0 pada file bawaan)
+# clingen: hanya modality clinical dan genomic (tanpa wsi, ct, mri)
+# clin_source: tambah kolom ke-15 pada clinical, yaitu asal cohort (1 = TCGA, 0 = CPTAC) dari prefix case_id
+# kolom ini asumsi, karena data hanya memuat 14 kolom klinis non-label
+def load_mmist(med3d=(), label="os12", clingen=False, clin_source=False):
     root = DATA_DIR / "mmist-ccrcc"
     clin = pd.read_csv(root / "clinical+genomic_split.csv")
     surv = pd.read_csv(root / "survival" / "survival_os.csv")
@@ -85,6 +103,8 @@ def load_mmist():
         surv[["case_id", "OS_event", "OS_time_days"]], on="case_id", how="left"
     )
     df["os12"] = os12_label(df["OS_event"], df["OS_time_days"])
+    if label == "released":
+        df["os12"] = (df["vital_status_12"] == 0).astype(float)
     n_before = len(df)
     df = df[df["os12"].notna()].reset_index(drop=True)
     ids = df["case_id"].to_numpy()
@@ -135,29 +155,53 @@ def load_mmist():
     x_ct = ct_ok.reindex(ids)[ct_cols].to_numpy(dtype=float)
     ct_avail = np.asarray(pd.Series(ids).isin(ct_ok.index))
 
+    modalities = {"clinical": x_clin, "genomic": x_gen, "wsi": x_wsi, "ct": x_ct}
+    available = {
+        "clinical": np.ones(len(df), bool),
+        "genomic": gen_avail,
+        "wsi": wsi_avail,
+        "ct": ct_avail,
+    }
+    kinds = {"clinical": "tabular", "genomic": "tabular", "wsi": "embedding", "ct": "tabular"}
+    names = {
+        "clinical": clin_cols,
+        "genomic": gen_cols,
+        "wsi": [f"wsi_{k}" for k in range(1024)],
+        "ct": ct_cols,
+    }
+    for m, folder in (("ct_med3d", "ct-features"), ("mri_med3d", "mri-features")):
+        if m in med3d:
+            x = _mean_med3d(root, folder, ids)
+            modalities[m] = x
+            available[m] = ~np.isnan(x).all(axis=1)
+            kinds[m] = "embedding"
+            names[m] = [f"{m}_{k}" for k in range(512)]
+
+    if clin_source:
+        src = np.array([str(i).startswith("TCGA") for i in ids], dtype=float)
+        modalities["clinical"] = np.column_stack([modalities["clinical"], src])
+        names["clinical"] = names["clinical"] + ["source_tcga"]
+    if clingen:
+        keep = ("clinical", "genomic")
+        modalities = {m: modalities[m] for m in keep}
+        available = {m: available[m] for m in keep}
+        kinds = {m: kinds[m] for m in keep}
+        names = {m: names[m] for m in keep}
+
+    suffix = (
+        ("-" + "-".join(med3d) if med3d else "")
+        + ("-clingen" if clingen else "")
+        + ("-src" if clin_source else "")
+        + ("-full618" if label == "released" else "")
+    )
     return PatientData(
-        name="mmist-ccrcc",
+        name="mmist-ccrcc" + suffix,
         task="binary",
         patient_ids=ids,
-        modalities={"clinical": x_clin, "genomic": x_gen, "wsi": x_wsi, "ct": x_ct},
-        available={
-            "clinical": np.ones(len(df), bool),
-            "genomic": gen_avail,
-            "wsi": wsi_avail,
-            "ct": ct_avail,
-        },
-        kinds={
-            "clinical": "tabular",
-            "genomic": "tabular",
-            "wsi": "embedding",
-            "ct": "tabular",
-        },
-        feature_names={
-            "clinical": clin_cols,
-            "genomic": gen_cols,
-            "wsi": [f"wsi_{k}" for k in range(1024)],
-            "ct": ct_cols,
-        },
+        modalities=modalities,
+        available=available,
+        kinds=kinds,
+        feature_names=names,
         y=df["os12"].to_numpy(dtype=int),
         label_names=["os12_death"],
         time=df["OS_time_days"].to_numpy(float),
@@ -345,6 +389,15 @@ def load_odir(task="binary"):
 def load_task(name):
     if name == "mmist-ccrcc":
         return load_mmist()
+    if name.startswith("mmist-ccrcc-"):
+        parts = name.split("-")[2:]
+        med3d = tuple(m for m in ("ct_med3d", "mri_med3d") if m.replace("_med3d", "") in parts)
+        return load_mmist(
+            med3d=med3d,
+            label="released" if "full618" in parts else "os12",
+            clingen="clingen" in parts,
+            clin_source="src" in parts,
+        )
     if name == "upenn-gbm":
         return load_upenn()
     if name == "odir-5k-binary":

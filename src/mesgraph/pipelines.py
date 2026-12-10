@@ -48,7 +48,7 @@ def early_fusion(
         train_rows = fit_idx if sample_idx is None else sample_idx
         X = ff.concat(with_mask=with_mask)
 
-        if model in ("lr", "xgb"):
+        if model in ("lr", "xgb", "lgbm", "cat"):
             prob = fit_predict_sklearn(
                 model,
                 X[train_rows],

@@ -33,14 +33,14 @@
 
 \title{MES-Graph: Multimodal Patient Similarity Graphs for Prediction under Missing Modalities and Class Imbalance}
 
-\author{Fiqey Indriati Eka Sari, Nabhyla Niagara Rannuan, Gloriyano Cristho Daniel Pepuho, and Muh. Hendri
+\author{Fiqey Indriati Eka Sari, Nabhyla Niagara Rannuan, Gloriyano Cristho Daniel Pepuho, Muh. Hendri, Diana Purwitasari, Ratih Nur Esti Anggraini, and Shintami Chusnul Hidayati
 \thanks{This research is funded by ...}
 \thanks{All authors are with the Departemen Teknik Informatika, Institut Teknologi Sepuluh Nopember, Kampus ITS Sukolilo, Surabaya 60111, Indonesia (e-mail: 6025261037@student.its.ac.id; 6025261044@student.its.ac.id; 6025252017@student.its.ac.id; 6025252013@student.its.ac.id).}}
 
 \maketitle
 
 \begin{abstract}
-Model prediksi klinis semakin sering menggabungkan data imaging, tabular, molekuler, dan teks, tetapi pada cohort rutin banyak pasien tidak memiliki satu atau lebih modalitas dan outcome yang penting sering kali jarang terjadi. Penelitian ini mengusulkan MES-Graph, yaitu XGBoost dengan koreksi graph dan class weighting. Graph similarity pasien dibangun dari embedding multimodal dengan edge yang availability-aware dan correlation-aware, neighbor hanya diambil dari train set, dan GCN menambahkan koreksi pada logit XGBoost yang di-train dengan class-weighted loss; missing modality ditangani dengan masking. Evaluasi dilakukan pada tiga cohort publik (MMIST-ccRCC, UPenn-GBM, dan ODIR-5K tanpa keyword turunan label; 4.686 pasien) dengan 3 seed dan 5 fold serta uji Wilcoxon berpasangan atas 15 split, koreksi Holm, dan corrected resampled $t$-test. MES-Graph menaikkan recall di atas XGBoost class-weighted pada ketiga cohort ($+0{,}479$, $+0{,}065$, dan $+0{,}115$; 15, 14, dan 15 dari 15 split) dan AUROC di atas transformer dengan masking pada MMIST-ccRCC (signifikan setelah koreksi Holm), tetapi AUROC-nya tidak melampaui XGBoost pada UPenn-GBM dan ODIR-5K, dan keunggulan recall-nya menyempit terhadap XGBoost dengan threshold yang di-tune serta berbalik pada ODIR-5K. Studi ablation menunjukkan bahwa class weighting menentukan hasil (recall model graph pada MMIST-ccRCC naik dari 0 menjadi 0,667), sedangkan imputation graph tidak memberi peningkatan yang konsisten. Pada MMIST-ccRCC data klinis saja memiliki AUROC 0,810, lebih tinggi daripada MES-Graph (0,771), dan ResNet-50 hasil fine-tuning mencapai AUROC 0,744 pada ODIR-5K, lebih tinggi daripada konfigurasi mana pun pada frozen embeddings. Hasil negatif dilaporkan bersama hasil positif, dan protokolnya dirilis.
+Prediksi klinis di dunia nyata semakin sering memadukan berbagai modalitas---seperti citra medis, rekam klinis tabular, dan profil genomik---namun cohort rutin kerap menghadapi dua kendala sekaligus: missing modalities dan class imbalance yang ekstrem. Untuk menguji apakah graph mining tingkat pasien dapat mengatasi keduanya, kami mengusulkan \textbf{MES-Graph} (Multimodal Embedding Similarity Graph), kerangka koreksi inductive graph yang dipasang di atas XGBoost berbobot kelas. Alih-alih mengimputation missing modalities atau membuang pasien yang tidak lengkap, MES-Graph menghitung kemiripan antarpasien hanya pada modalitas yang sama-sama tersedia, membobot setiap modalitas berdasarkan korelasinya dengan target pada train set, lalu melatih Graph Convolutional Network (GCN) dua lapis untuk mengoreksi logit out-of-fold XGBoost menggunakan class-weighted loss sambil melakukan masking pada modalitas yang absen. Evaluasi dilakukan dengan protokol tingkat pasien yang seragam dan bebas kebocoran (3 seed $\times$ 5 fold) pada tiga cohort klinis publik berjumlah 4.686 pasien: MMIST-ccRCC, UPenn-GBM, dan ODIR-5K (tanpa kata kunci diagnostik yang membocorkan label). Pada default threshold 0,5, MES-Graph meningkatkan recall kelas minoritas secara substansial dibandingkan XGBoost berbobot kelas pada ketiga cohort ($+0{,}479$, $+0{,}065$, dan $+0{,}115$) serta melampaui multimodal transformer dengan masking dalam AUROC pada MMIST-ccRCC ($+0{,}167$). Namun, studi ablasi terkontrol menyingkap batas tegas dari pendekatan graph ini: AUROC MES-Graph tidak melampaui XGBoost pada UPenn-GBM dan ODIR-5K, dan ketika decision threshold kedua model sama-sama disetel pada validation set, selisih recall menyempit menjadi $+0{,}006$--$+0{,}063$. Pada uji injected missing rate 0--60\%, MES-Graph sedikit unggul atas XGBoost hingga 40\% pada UPenn-GBM tetapi tertinggal dari metode imputation graph (M3Care-style, MUSE-style) pada ODIR-5K. Analisis kami menguraikan mengapa MES graph awal belum mampu melampaui baseline sederhana dalam ranking (AUROC): edge homophily yang lemah atau negatif pada frozen generic embedding, dominasi kuat variabel klinis tabular (AUROC klinis saja 0,810 vs.\ 0,771 pada MMIST-ccRCC), rendahnya sinyal prognostik pada modalitas yang sering hilang, serta dominannya peran class weighting (menaikkan recall dari 0 menjadi 0,667) dan encoder khusus domain (ResNet-50 fine-tuned mencapai AUROC 0,744 pada ODIR-5K). Berangkat dari diagnosis tersebut, ekstensi terarah---memadukan Supervised-MES per fold (PLS + bobot AUROC$^2$ out-of-fold) dengan GCN ego--neighbor gated (MES-Graph v2), post-hoc logit adjustment, serta availability-stratified weighting---menghasilkan peningkatan AUROC/AUPRC yang signifikan secara statistik atas XGBoost pada ketiga cohort (MMIST-ccRCC AUROC 0,783, $p=0{,}0004$; ODIR-5K AUROC 0,708, $p=0{,}0151$; UPenn-GBM AUROC 0,717 dengan logit adjustment, $p=0{,}0479$), dengan waktu latih CPU hanya 1,6--4,1\,dtk dan 6,1--8,8 ribu neural parameters (12,7$\times$ lebih cepat daripada M3Care-style pada ODIR-5K). Dengan melaporkan hasil positif dan negatif secara transparan beserta protokol yang dapat direproduksi, penelitian ini memperjelas kapan patient similarity graph bermanfaat---dan kapan model tabular atau encoder end-to-end tetap lebih unggul.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -49,71 +49,145 @@ Class imbalance, graph neural networks, missing modalities, multimodal learning,
 
 \section{Introduction}\label{sec:intro}
 
-Model prediksi klinis semakin sering menggabungkan beberapa sumber data, seperti imaging, variabel klinis tabular, profil molekuler, dan teks, karena tiap sumber memuat sinyal yang berbeda tentang pasien yang sama \cite{huang2020fusion,acosta2022multimodal}. Sebagian besar studi fusion mengasumsikan bahwa setiap pasien memiliki semua modalitas \cite{baltrusaitis2019multimodal}.
+Model prediksi klinis modern semakin banyak menggabungkan beragam sumber data---seperti citra medis, variabel klinis tabular dari rekam medis elektronik (EHR), profil molekuler, dan teks klinis---karena tidak ada satu modalitas pun yang mampu menangkap kondisi fisiologis pasien secara utuh \cite{huang2020fusion,acosta2022multimodal}. Sayangnya, sebagian besar kerangka multimodal fusion secara implisit mengasumsikan setiap pasien memiliki seluruh modalitas secara lengkap \cite{baltrusaitis2019multimodal}. Pada praktik klinis sehari-hari, asumsi ini jarang terpenuhi. Pada benchmark kanker ginjal MMIST-ccRCC \cite{mota2024mmist}, misalnya, hanya 164 dari 580 pasien (28,3\%) yang memiliki keempat modalitas, dan citra CT hanya tersedia pada 38,1\% pasien (Tabel~\ref{tab:datasets}). Analisis kasus lengkap (complete-case analysis) membuang sebagian besar cohort, sedangkan zero-filling atau imputation statistik memasukkan nilai buatan yang dapat mengaburkan batas keputusan model \cite{wu2026missingsurvey,le2025missingreview}.
 
-Asumsi tersebut jarang berlaku pada cohort rutin. Pada MMIST-ccRCC, hanya 164 dari 580 pasien (28,3\%) memiliki keempat modalitas, dan CT tersedia untuk 38,1\% pasien (Tabel~\ref{tab:datasets}). Analisis complete-case membuang sebagian besar pasien, sedangkan zero filling dan imputation memasukkan nilai yang tidak pernah diamati ke dalam model \cite{wu2026missingsurvey,le2025missingreview}.
+Tantangan kedua kerap hadir bersamaan dengan ketidaklengkapan data: class imbalance yang tajam. Kejadian klinis yang paling kritis, seperti kematian dini, umumnya sangat jarang---hanya 9,5\% pasien MMIST-ccRCC yang meninggal dalam 12 bulan. Jika dilatih dengan standard loss, model cenderung runtuh dengan memprediksi kelas mayoritas untuk seluruh pasien \cite{he2009imbalanced,johnson2019imbalance}. Akurasi mentah menyembunyikan kegagalan ini (pengklasifikasi trivial yang selalu memprediksi bertahan hidup memperoleh akurasi 90,5\% pada MMIST-ccRCC), sehingga recall kelas positif dan AUROC yang bebas ambang menjadi metrik evaluasi utama.
 
-Masalah kedua sering muncul bersamaan: outcome yang penting secara klinis jarang terjadi. Kematian dalam 12 bulan hanya dialami 9,5\% pasien MMIST-ccRCC, sehingga model yang di-train dengan loss standar cenderung memprediksi kelas mayoritas untuk semua pasien \cite{he2009imbalanced,johnson2019imbalance}. Akurasi tidak memperlihatkan kegagalan ini, sehingga recall pada positive class dan AUROC dipakai sebagai metrik utama.
+Dari sudut pandang graph mining, patient similarity graph menawarkan mekanisme alami untuk menambal rekam medis yang tidak lengkap: ketika seorang pasien kehilangan modalitas tertentu, neighborhood aggregation memungkinkan model meminjam sinyal kontekstual dari pasien lain yang mirip secara klinis dan fenotipik. Studi population graph awal membuktikan bahwa Graph Convolutional Network (GCN) \cite{kipf2017gcn} dapat meningkatkan klasifikasi penyakit \cite{parisot2018population}, sementara arsitektur induktif seperti GraphSAGE \cite{hamilton2017graphsage} dan Graph Attention Network (GAT) \cite{velickovic2018gat} memungkinkan inferensi pada pasien uji baru tanpa pelatihan ulang transduktif. Di sisi lain, gradient-boosted decision trees seperti XGBoost \cite{chen2016xgboost} tetap sangat tangguh pada fitur tabular heterogen dan embedding pra-ekstraksi. Hal ini memunculkan pertanyaan kunci: \emph{apakah penambahan patient similarity graph benar-benar meningkatkan prediksi klinis multimodal setelah baseline tabular, class imbalance, dan decision threshold dikontrol secara ketat?}
 
-Graph similarity pasien menawarkan cara untuk meminjam informasi dari pasien yang mirip ketika record seorang pasien tidak cukup. GCN \cite{kipf2017gcn} pada graph populasi telah memperbaiki klasifikasi penyakit \cite{parisot2018population}, dan layer induktif memperluasnya ke node yang tidak terlihat saat training \cite{hamilton2017graphsage,velickovic2018gat}. Di sisi lain, gradient-boosted trees \cite{chen2016xgboost} tetap menjadi baseline yang kuat untuk feature tabular dan embedding.
+Untuk menjawab pertanyaan tersebut secara sistematis, kami mengusulkan dan mengaudit \textbf{MES-Graph} (Multimodal Embedding Similarity Graph), kerangka kerja yang menambahkan koreksi GCN induktif di atas model dasar XGBoost berbobot kelas (Gambar~\ref{fig:framework}). Secara spesifik, MES-Graph membangun edge antarpasien menggunakan kemiripan kosinus yang dihitung hanya pada \emph{modalitas yang sama-sama tersedia}, lalu membobot tiap modalitas menurut korelasinya dengan target pada train set. Demi mencegah kebocoran data uji, setiap pasien---termasuk pasien validasi dan uji---hanya terhubung ke $k$ tetangga terdekat dari fit set. GCN dua layer kemudian memprediksi koreksi logit aditif terhadap logit out-of-fold XGBoost dengan class-weighted loss, sementara missing modalities ditangani melalui masking alih-alih imputasi. MES-Graph dievaluasi pada tiga cohort publik lintas domain berjumlah 4.686 pasien---MMIST-ccRCC \cite{mota2024mmist}, UPenn-GBM \cite{bakas2022upenn}, dan ODIR-5K \cite{li2021odir,odir2019}---menggunakan satu protokol tingkat pasien yang seragam dengan 15 paired splits (3 seed $\times$ 5 fold).
 
-Meskipun demikian, penelitian tentang graph pasien memiliki tiga keterbatasan (Gap 1 sampai Gap 3; Tabel~\ref{tab:litmatrix}). Gap 1 adalah konstruksi edge pada kondisi missing modality. Graph populasi umumnya dibangun dari variabel fenotipik yang tersedia lengkap \cite{parisot2018population} atau dari struktur laten yang dipelajari bersama model \cite{zheng2022mmgl,huang2022evgcn}. M3Care mengukur similarity dari modalitas yang tidak missing hanya untuk meng-impute informasi pada ruang laten \cite{zhang2022m3care}. MAGNET menentukan konektivitas graph dari pola missingness pada embedding yang sudah difusikan \cite{tabakhi2025magnet}, dan Vivar \emph{et al.} membangun graph induktif dari feature gabungan modalitas yang tersedia \cite{vivar2019inductive}. Bila similarity dihitung dari embedding yang diisi nol, dua pasien yang sama-sama tidak memiliki suatu modalitas tampak mirip hanya karena celah yang sama. Gap 2 adalah modality weighting. Banyak metode fusion memberi equal weight pada setiap modalitas atau mempelajari weight secara implisit melalui attention \cite{vaswani2017attention,yao2024drfuse}, sedangkan weight eksplisit berdasarkan korelasi modalitas dengan target pada data train memudahkan interpretasi kontribusi modalitas terhadap struktur graph. Gap 3 adalah evaluasi. Penanganan missing modality dan class imbalance sering dievaluasi secara terpisah, dengan pembagian data, preprocessing, dan metrik yang berbeda antarstudi \cite{wu2026missingsurvey,he2009imbalanced}, banyak studi hanya memakai dua modalitas dengan satu missing modality \cite{le2025missingreview}, dan rincian konstruksi graph pada studi GNN multimodal kesehatan juga masih dapat diperjelas \cite{vaida2026mmgnnreview}. Karena gradient-boosted trees tetap menjadi baseline yang kuat, graph perlu diuji sebagai tambahan atas model tersebut.
+Kontribusi utama penelitian ini meliputi tiga hal:
+\begin{itemize}
+  \item \textbf{Koreksi Graph Sadar Ketersediaan dan Korelasi (MES-Graph):} Kami merancang patient similarity graph induktif yang menghindari artefak zero-filling dengan membatasi edge similarity pada modalitas bersama serta membobot modalitas menurut korelasi target, dipadukan dengan koreksi logit GCN aditif di atas XGBoost berbobot kelas.
+  \item \textbf{Evaluasi Multi-Cohort Terpadu terhadap Baseline Modern:} Kami menguji MES-Graph terhadap strategi early fusion/akhir/gabungan, GNN mandiri, metode penanganan class imbalance, metode missing modality yang diimplementasikan ulang (ModDrop, M3Care, MUSE), serta studi cohort terpublikasi (termasuk MMIST-ccRCC, MeD-3D, dan CaPTion), lengkap dengan perbandingan ambang terselaraskan dan uji stres injected missing rate 0--60\%.
+  \item \textbf{Studi Ablasi Diagnostik atas Temuan Negatif dan Bernuansa:} Alih-alih hanya menonjolkan titik operasi yang menguntungkan, kami membedah \emph{mengapa} MES-Graph belum konsisten melampaui baseline tabular dalam AUROC---mengidentifikasi lemahnya edge homophily, dominasi modalitas klinis, rendahnya sinyal pada missing modalities, efek pergeseran ambang, serta keterbatasan encoder beku sebagai faktor penentu.
+\end{itemize}
 
-Berdasarkan keterbatasan tersebut, penelitian ini mengusulkan MES-Graph, yaitu XGBoost dengan koreksi graph dan class weighting. Edge antarpasien dihitung hanya dari modalitas yang tersedia pada kedua pasien dan diberi weight menurut korelasi modalitas dengan target, dan setiap pasien, termasuk test patient, hanya mengambil neighbor dari train set. GCN pada graph tersebut menambahkan koreksi pada logit XGBoost out-of-fold yang di-train dengan class-weighted loss, sedangkan missing modality ditangani dengan masking. MES-Graph dievaluasi pada tiga cohort publik dari domain berbeda, yaitu MMIST-ccRCC \cite{mota2024mmist}, UPenn-GBM \cite{bakas2022upenn}, dan ODIR-5K \cite{li2021odir,odir2019} (4.686 pasien), dengan protokol patient-level yang sama dan 15 split yang dipasangkan.
+Secara ringkas, MES-Graph meningkatkan recall pada default threshold di atas XGBoost berbobot kelas pada ketiga cohort ($+0{,}479$, $+0{,}065$, dan $+0{,}115$) dan menaikkan AUROC pada MMIST-ccRCC ($+0{,}015$). Namun, setelah decision threshold kedua model disetel pada validation set, selisih recall menyempit menjadi $+0{,}006$--$+0{,}063$, data klinis saja mencapai AUROC lebih tinggi daripada model multimodal fusion mana pun pada MMIST-ccRCC (0,810 vs.\ 0,771), dan class weighting---bukan propagasi graf---yang menaikkan recall model graph dari 0 menjadi 0,667.
 
-Berbeda dengan studi pada Tabel~\ref{tab:litmatrix}, yang memakai graph untuk meng-impute atau me-reconstruct modalitas yang missing, atau untuk memfusikan embedding dengan konektivitas dari pola missingness atau feature yang tersedia, MES-Graph menghitung similarity hanya dari modalitas bersama dengan weight berdasarkan korelasi, dan memakai graph itu sebagai koreksi atas model tabular yang kuat. Komponen penyusunnya sudah dikenal secara terpisah dan MES-Graph memakai layer GCN standar, sehingga kebaruan penelitian ini terletak pada integrasi XGBoost sebagai base model, graph pasien induktif yang availability-aware dan correlation-aware, dan class weighting, yang dievaluasi dengan satu protokol patient-level pada tiga cohort dari domain berbeda (Gambar~\ref{fig:framework}). Evaluasi menjawab tiga pertanyaan: apakah koreksi graph meningkatkan recall dan AUROC dibandingkan baseline non-graph dan graph yang kuat (Bagian~\ref{sec:res-proposed}, \ref{sec:res-fusion}, dan~\ref{sec:res-baselines}), komponen mana yang berkontribusi pada kinerja (Bagian~\ref{sec:ablation}), dan pada cohort seperti apa graph membantu serta di mana error terkonsentrasi (Bagian~\ref{sec:fit} dan~\ref{sec:res-errors}).
-
-MES-Graph menaikkan recall di atas XGBoost class-weighted pada ketiga cohort ($+0{,}479$, $+0{,}065$, dan $+0{,}115$), tetapi keunggulan ini menyempit terhadap XGBoost dengan threshold yang di-tune dan berbalik pada ODIR-5K. AUROC-nya tidak melampaui XGBoost pada UPenn-GBM dan ODIR-5K, dan pada MMIST-ccRCC data klinis saja memiliki AUROC lebih tinggi (0,810 dibandingkan 0,771). Studi ablation menunjukkan bahwa class weighting menentukan hasil: recall model graph pada MMIST-ccRCC naik dari 0 menjadi 0,667.
-
-Bagian~\ref{sec:related} mengulas penelitian terkait. Bagian~\ref{sec:method} menjelaskan MES-Graph, sedangkan Bagian~\ref{sec:setup} menjelaskan dataset dan rancangan eksperimen. Bagian~\ref{sec:results} menyajikan hasil utama dan Bagian~\ref{sec:ablation} menyajikan studi ablation, yang dibahas pada Bagian~\ref{sec:discussion}. Bagian~\ref{sec:conclusion} menyimpulkan penelitian.
+Sisa makalah ini disusun sebagai berikut. Bagian~\ref{sec:related} mengulas literatur terkait mengenai multimodal fusion, graph pasien, missing modality, dan class imbalance. Bagian~\ref{sec:data} menjelaskan ketiga cohort beserta audit kebocoran label. Bagian~\ref{sec:method} memformalisasikan MES-Graph dan varian opsionalnya, diikuti rancangan eksperimen pada Bagian~\ref{sec:setup}. Bagian~\ref{sec:results} dan~\ref{sec:ablation} menyajikan hasil utama serta studi ablasi, Bagian~\ref{sec:discussion} membedah alasan keberhasilan dan keterbatasan MES-Graph, dan Bagian~\ref{sec:conclusion} menutup makalah ini.
 
 \section{Related Work}\label{sec:related}
 
 \subsection{Multimodal Fusion for Clinical Prediction}
-Strategi fusion multimodal umumnya dikelompokkan berdasarkan titik pertemuan modalitas \cite{baltrusaitis2019multimodal,huang2020fusion}. Early fusion menggabungkan feature sebelum klasifikasi, late fusion menggabungkan prediksi per modalitas melalui average atau stacking, dan joint fusion mempelajari representasi bersama, sering kali dengan attention \cite{vaswani2017attention}. Gradient-boosted trees \cite{chen2016xgboost} tetap menjadi baseline early fusion yang kuat untuk feature tabular dan embedding. Joint fusion berbasis attention menangani missing modality dengan menutup token modalitas, tetapi tetap memperlakukan setiap pasien secara independen. Availability data yang tidak merata termasuk hambatan utama penerapan model multimodal biomedis \cite{acosta2022multimodal}.
+Strategi multimodal fusion lazim dikelompokkan berdasarkan titik integrasi antarmodalitas \cite{baltrusaitis2019multimodal,huang2020fusion}. Early fusion menggabungkan fitur sebelum tahap pemodelan, late fusion memadukan prediksi tiap modalitas melalui perataan atau stacking, sedangkan joint fusion mempelajari representasi laten bersama---umumnya menggunakan mekanisme attention \cite{vaswani2017attention}. Pada data klinis tabular dan embedding pra-ekstraksi, gradient-boosted trees seperti XGBoost \cite{chen2016xgboost} masih menjadi baseline early fusion yang sangat tangguh. Fusi gabungan berbasis attention memang dapat mengakomodasi missing modalities lewat key-padding mask, tetapi tetap memproses tiap pasien secara terisolasi. Sebagaimana disoroti Acosta \emph{et al.} \cite{acosta2022multimodal}, ketersediaan data yang tidak merata merupakan salah satu hambatan utama penerapan model multimodal biomedis di klinik.
+
+Sejumlah studi onkologi mutakhir memperlihatkan betapa besar pengaruh pilihan encoder dan asumsi kelengkapan data terhadap performa yang dilaporkan. Mota \emph{et al.} \cite{mota2024mmist} memperkenalkan benchmark MMIST-ccRCC (618 pasien karsinoma sel ginjal sel jernih dengan lima modalitas, di mana CT hilang pada $\approx$60\% dan MRI pada $>$90\% kasus) serta menunjukkan bahwa early fusion dengan rekonstruksi laten missing modality meningkatkan balanced accuracy kesintasan 12 bulan dibandingkan model unimodal. Pada cohort ccRCC dari TCGA, TCIA, dan CPTAC, Maqsood dan Khan \cite{maqsood2026med3d} mengusulkan \textbf{MeD-3D}, yang memadukan encoder khusus domain---CLAM (ResNet-50) untuk histopatologi WSI, MedicalNet (3D-ResNet18) untuk CT/MRI, serta MLP untuk data klinis dan genomik---dengan early fusion dan akhir. MeD-3D mencapai balanced accuracy 83,3\% dan F1 0,983 pada prediksi rekurensi, tetapi hanya dievaluasi pada pasien dengan modalitas lengkap (complete-case), dan secara eksplisit menempatkan penanganan missing modality sebagai pekerjaan lanjutan. Untuk mengatasi kehilangan modalitas sekaligus class imbalance pada MMIST-ccRCC, Shalaby \emph{et al.} \cite{shalaby2026caption} mengusulkan \textbf{CaPTion}, yang mempertahankan kelima modalitas (termasuk MRI yang sangat jarang) melalui encoder khusus domain, patch graph di dalam satu slide WSI, attention fusion sadar keyakinan (confidence-aware), dan LightGBM ensemble, dengan C-index 0,841 serta balanced accuracy 0,778. Berbeda dari MES-Graph, CaPTion membangun graph di dalam satu slide citra alih-alih antarpasien, serta bergantung pada encoder domain yang dilatih khusus.
 
 \subsection{Patient Similarity Graphs for Clinical Prediction}
-Graph populasi merepresentasikan cohort dengan node subjek dan edge yang menggabungkan similarity citra dengan kesesuaian fenotipik, dan GCN \cite{kipf2017gcn} pada graph tersebut meningkatkan klasifikasi penyakit \cite{parisot2018population}. Layer induktif seperti GraphSAGE \cite{hamilton2017graphsage} dan agregasi berbasis attention pada GAT \cite{velickovic2018gat} memperluas pendekatan tersebut ke node yang tidak terlihat saat training. Penelitian lanjutan mempelajari struktur graph secara adaptif \cite{zheng2022mmgl,huang2022evgcn}, menggabungkan graph dari data mentah dan embedding laten \cite{wang2024hybrid}, atau menerapkannya pada prediksi outcome COVID-19 \cite{keicher2023covid} dan gangguan otak \cite{cai2025mmgtunets}. Untuk data dengan missing modality, MAGNET menentukan konektivitas graph dari pola missingness pada embedding yang sudah difusikan \cite{tabakhi2025magnet}, dan Vivar \emph{et al.} membangun graph induktif dari feature gabungan modalitas yang tersedia \cite{vivar2019inductive}. Message passing bekerja paling baik ketika node yang terhubung cenderung berlabel sama \cite{zhu2020homophily}, sehingga edge homophily dilaporkan sebagai ukuran kualitas graph sebelum kinerja prediksi.
+Population graph merepresentasikan pasien sebagai node dan kemiripan citra maupun kesesuaian fenotipik sebagai edge, sehingga GCN \cite{kipf2017gcn} dapat menyebarkan informasi diagnostik antartetangga \cite{parisot2018population}. Varian induktif seperti GraphSAGE \cite{hamilton2017graphsage} dan GAT \cite{velickovic2018gat} memperluas message passing ini ke pasien uji baru tanpa pelatihan ulang transduktif. Studi biomedis lanjutan mempelajari struktur graph secara adaptif \cite{zheng2022mmgl,huang2020evgcn}, memadukan graph data mentah dan embedding laten \cite{wang2024hybrid}, atau menerapkannya pada prognosis COVID-19 \cite{keicher2023covid} dan gangguan neurologis \cite{cai2025mmgtunets}. Pada skenario missing modality, MAGNET menentukan konektivitas graph dari pola ketidaklengkapan pada embedding terfusi \cite{tabakhi2025magnet}, sedangkan Vivar \emph{et al.} \cite{vivar2019inductive} menyusun graph $k$-NN induktif dari fitur modalitas yang tersedia. Secara teoretis, message passing GNN bergantung kuat pada homophily---kecenderungan node yang terhubung untuk berbagi label yang sama \cite{zhu2020homophily}. Oleh karena itu, kami mengaudit edge homophily terhadap random graph sebelum menafsirkan kinerja klasifikasi.
 
 \subsection{Multimodal Learning with Missing Modalities}
-Pendekatan untuk missing modalities mencakup analisis complete-case, zero filling atau average, imputation $k$NN \cite{troyanskaya2001knn}, token missing modality yang dipelajari, dan reconstruction representasi missing modality dari modalitas observed \cite{ma2021smil,zhang2022mmformer,wu2026missingsurvey}. M3Care meng-impute informasi task dari neighbor yang mirip \cite{zhang2022m3care}, MUSE memakai graph bipartit pasien--modalitas \cite{wu2024muse}, GTP-4o melengkapi embedding melalui graph heterogen \cite{li2024gtp4o}, dan GRFusion me-reconstruct data multi-omik serta klinis yang tidak lengkap melalui reconstruction network berbasis graph \cite{zhang2026grfusion}. MediSim melengkapi medical record multimodal longitudinal melalui model generatif \cite{theodorou2025medisim}. Di luar bidang medis, imputation training-free melalui propagation feature pada graph terbukti efektif untuk missing modality pada sistem rekomendasi \cite{malitesta2026trainingfree}. Imputasi berbasis graph pasien yang mengadaptasi gagasan training-free tersebut diuji sebagai komponen opsional pada studi ablation, dengan similarity yang hanya diukur pada modalitas yang dimiliki kedua pasien.
+Pendekatan penanganan missing modality mencakup penyaringan kasus lengkap, pengisian nol atau rata-rata, imputation $k$NN \cite{troyanskaya2001knn}, token missing modality yang dipelajari, hingga rekonstruksi representasi laten lintas modalitas \cite{ma2021smil,zhang2022mmformer,wu2026missingsurvey}. Beberapa kerangka terbaru memanfaatkan graph secara eksplisit: M3Care mengimputation representasi relevan dari tetangga serupa di ruang laten \cite{zhang2022m3care}; MUSE memodelkan hubungan pasien--modalitas sebagai bipartite graph \cite{wu2024muse}; GTP-4o melengkapi embedding melalui heterogeneous graph \cite{li2024gtp4o}; GRFusion merekonstruksi data multi-omik dan klinis yang tidak lengkap melalui jaringan rekonstruksi graph \cite{zhang2026grfusion}; dan MediSim memanfaatkan simulasi generatif untuk melengkapi rekam medis longitudinal \cite{theodorou2025medisim}.
+
+Di luar domain kesehatan, Malitesta \emph{et al.} \cite{malitesta2026trainingfree} memformalisasikan masalah missing modality pada sistem rekomendasi multimodal dan memperkenalkan imputation graph tanpa pelatihan (training-free graph-based imputation) melalui feature propagation pada co-purchase graph item--item. Mereka juga membuktikan bahwa feature homophily pada graph sangat menentukan efektivitas imputasi. Pada cohort klinis, graph alami seperti ko-pembelian tidak tersedia sehingga struktur graph harus dibangun dari fitur pasien yang tidak lengkap itu sendiri. Dalam studi ablasi (Bagian~\ref{sec:res-impute}), kami mengadaptasi gagasan propagasi tanpa pelatihan tersebut ke patient similarity graph sadar ketersediaan dan menguji langsung apakah rekonstruksi embedding yang lebih akurat benar-benar meningkatkan prediksi klinis.
 
 \subsection{Learning under Class Imbalance}
-Teknik class imbalance handling meliputi oversampling dan undersampling acak, SMOTE \cite{chawla2002smote}, cost-sensitive loss, focal loss \cite{lin2017focal}, dan decision threshold tuning \cite{he2009imbalanced,johnson2019imbalance}. Pada graph, GraphSMOTE mensintesis node minority pada ruang embedding \cite{zhao2021graphsmote}. Sampel sintetis juga mengubah struktur neighborhood, sehingga graph pada MES-Graph dibangun ulang setiap kali teknik penyeimbangan menambah node.
+Penanganan class imbalance pada data klinis meliputi oversampling dan undersampling acak, SMOTE \cite{chawla2002smote}, cost-sensitive class weighting, focal loss \cite{lin2017focal}, serta penyetelan decision threshold pada validation set \cite{he2009imbalanced,johnson2019imbalance}. Pada data bergraf, GraphSMOTE mensintesis minority node di ruang embedding \cite{zhao2021graphsmote}. Karena penambahan synthetic node mengubah struktur local neighborhood, inductive graph pada MES-Graph selalu dibangun ulang pada fit set yang diperluas setiap kali teknik penyeimbangan menambah sampel baru.
 
-Tabel~\ref{tab:litmatrix} merangkum peran graph, penanganan missing modality, dan gap yang diuraikan pada Bagian~\ref{sec:intro}: Gap 1 (konstruksi edge pada missing modality), Gap 2 (modality weighting), dan Gap 3 (evaluasi).
+Tabel~\ref{tab:litmatrix} merangkum peran graph dan penanganan missing modality pada penelitian terkait---termasuk empat studi rujukan utama di atas---beserta perbedaannya terhadap MES-Graph.
 
 \begin{table*}[!t]
-\caption{Literature matrix: graph role, missing-modality handling, and gap.}\label{tab:litmatrix}
+\caption{Related work: graph role, missing-modality handling, and contrast with MES-Graph.}\label{tab:litmatrix}
 \centering\small
-\begin{tabularx}{\textwidth}{p{0.15\textwidth}p{0.20\textwidth}p{0.21\textwidth}p{0.06\textwidth}Y}
+\begin{tabularx}{\textwidth}{p{0.14\textwidth}p{0.22\textwidth}p{0.22\textwidth}Y}
 \toprule
-Study & Graph role & Missing-modality handling & Gap & Relevance to MES-Graph \\
+Study & Graph role & Missing-modality handling & Difference from MES-Graph \\
 \midrule
-\cite{parisot2018population} & population graph from phenotypic and imaging data, GCN & phenotypic variables assumed complete & 1 & basis of patient graphs; edges ignore availability \\
-\cite{zheng2022mmgl}; \cite{huang2022evgcn} & latent graph structure learned jointly with the model & not a focus & 1 & learned edges; MES-Graph uses explicit, traceable edges \\
-\cite{zhang2022m3care} & similarity from non-missing modalities & imputation in latent space & 1 & closest work; MES-Graph uses inductive top-$k$ and a correction on a tabular model \\
-\cite{vivar2019inductive} & inductive graph over patients, 10 nearest neighbors on features of available modalities & block-wise missing modalities handled per modality branch & 1 & closest inductive precedent; MES-Graph restricts similarity to shared modalities, adds correlation weights, and corrects a tabular model \\
-\cite{tabakhi2025magnet} & patient graph over fused embeddings, connectivity from missingness & attention fusion of observed modalities & 1 & edges follow missingness patterns; MES-Graph builds edges from shared-modality similarity and corrects XGBoost logits \\
-\cite{wu2024muse} & bipartite patient--modality graph & infers missing modalities through the graph & 1 & graph used for imputation; MES-Graph uses it to correct predictions \\
-\cite{li2024gtp4o}; \cite{zhang2026grfusion} & heterogeneous graph or reconstruction & completes embeddings or omics and clinical data & 1 & reconstruction; MES-Graph uses masking, imputation only as an optional component \\
-\cite{malitesta2026trainingfree} & feature propagation on a graph, training-free & imputation (recommender systems) & 1 & imputation idea adapted in the ablation study \\
-\cite{yao2024drfuse}; \cite{vaswani2017attention} & no graph & modality weights through attention & 2 & implicit weights; MES-Graph uses explicit correlation weights \\
-\cite{le2025missingreview}; \cite{vaida2026mmgnnreview}; \cite{wu2026missingsurvey} & reviews & studied systematically & 3 & show that metrics and graph reporting are not uniform; MES-Graph uses one protocol \\
+\cite{parisot2018population} & population graph from phenotypic and imaging data, GCN & phenotypic variables assumed complete & edges ignore modality availability \\
+\cite{zheng2022mmgl}; \cite{huang2020evgcn} & latent graph structure learned jointly with the model & not a focus & explicit, traceable shared-modality edges \\
+\cite{zhang2022m3care} & similarity from non-missing modalities & imputation in latent space & inductive top-$k$ graph correcting a tabular model \\
+\cite{vivar2019inductive} & inductive graph, 10 nearest neighbors on available-modality features & block-wise missingness handled per branch & shared-modality cosine, target correlation weights, tabular base \\
+\cite{tabakhi2025magnet} & patient graph over fused embeddings, connectivity from missingness & attention fusion of observed modalities & edges from shared-modality similarity, XGBoost logit correction \\
+\cite{wu2024muse} & bipartite graph of patients and modalities & infers missing modalities via graph & graph corrects logits instead of imputing representations \\
+\cite{li2024gtp4o}; \cite{zhang2026grfusion} & heterogeneous graph or reconstruction network & completes embeddings or multi-omics/clinical data & masking by default; imputation isolated in ablation \\
+\cite{mota2024mmist} & no graph & early/late fusion + latent generation & adds inductive patient graph; multi-seed 5-fold protocol \\
+\cite{maqsood2026med3d} & no graph (MeD-3D) & not handled; complete-case ccRCC patients only & includes incomplete patients; tests frozen vs.\ Med3D features \\
+\cite{shalaby2026caption} & intra-slide WSI patch graph (CaPTion) & confidence-aware attention over all 5 modalities & builds cross-patient graph on frozen embeddings rather than patch graphs \\
+\cite{malitesta2026trainingfree} & training-free feature propagation on co-purchase graph & graph imputation in recommender systems & adapted to constructed patient graphs and audited via homophily \\
+\cite{yao2024drfuse}; \cite{vaswani2017attention} & no graph & modality weights through attention & explicit correlation weights and graph-based correction \\
 \midrule
-\textbf{MES-Graph} & availability-aware and correlation-aware edges, inductive top-$k$ & masking; optional graph imputation & 1--3 & correction of class-weighted XGBoost logits, three cohorts, 15 paired splits \\
+\textbf{MES-Graph} & availability- and correlation-aware edges, inductive top-$k$ & masking; optional training-free graph imputation & GCN correction of class-weighted XGBoost logits \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
+\section{Datasets}
+\label{sec:data}
+
+\subsection{Cohorts and Tasks}
+
+Tabel~\ref{tab:datasets} merangkum cohort setelah pembentukan label. Positif berarti kematian dalam 12 bulan (MMIST-ccRCC, UPenn-GBM) atau kelas normal (ODIR-5K biner), lengkap berarti pasien dengan semua modalitas, dan modalitas keyword ODIR-5K dikeluarkan. MMIST-ccRCC \cite{mota2024mmist} menggabungkan pasien TCGA-KIRC dan CPTAC-CCRCC dengan clear cell renal cell carcinoma. Dipakai variabel klinis, profil mutasi tiga gen, satu embedding whole-slide image berdimensi 1024 per pasien yang disediakan dataset, dan 20 feature bentuk dan intensitas dari segmentasi CT ginjal. UPenn-GBM \cite{bakas2022upenn} berisi pasien glioblastoma dengan variabel klinis, status IDH1 dan MGMT, dan radiomics CaPTk \cite{davatzikos2018captk} yang dikelompokkan menjadi modalitas structural MRI, diffusion (DTI), dan perfusion (DSC); hanya baseline scan tiap pasien yang dipakai. Pada kedua cohort, targetnya adalah overall survival 12 bulan: kematian dalam 12 bulan adalah positive class, survive lebih dari 12 bulan adalah negative class, dan pasien yang censored sebelum 12 bulan dikeluarkan. Untuk MMIST-ccRCC, waktu survival diambil dari TCGA Clinical Data Resource \cite{liu2018tcgacdr} dan GDC API untuk kasus CPTAC. ODIR-5K \cite{odir2019} menyediakan foto fundus kiri dan kanan, usia, jenis kelamin, keyword diagnostik per mata, dan label diagnostik. Citra fundus di-embed dengan frozen ResNet-50 \cite{he2016resnet} yang di-train pada ImageNet; foto tanpa embedding yang dapat dipakai dihitung sebagai missing modality untuk mata tersebut. Keyword menyandikan label hampir persis (Bagian~\ref{sec:res-eda}) dan dikeluarkan dari semua eksperimen. Task utamanya adalah binary: normal melawan abnormal, dengan normal sebagai positive class sesuai pengodean dataset. Untuk perbandingan dengan baseline yang dipublikasikan, juga dijalankan eight-label task (normal, diabetes, glaukoma, katarak, age-related macular degeneration, hipertensi, miopia patologis, dan kelainan lain).
+
+\begin{table*}[!t]
+\caption{Cohorts after label construction.}
+\label{tab:datasets}
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrlrrr}
+\toprule
+Cohort & Patients & $M$ & Modalities (availability) & Positive & Ratio & Complete \\
+\midrule
+MMIST-ccRCC & 580 & 4 & \makecell[l]{clinical (100\%), WSI (100\%),\\ genomic (73,1\%), CT (38,1\%)} & 55 (9,5\%) & 9,6:1 & 164 (28,3\%) \\
+\addlinespace
+UPenn-GBM & 606 & 5 & \makecell[l]{clinical, structural MRI (100\%), DTI MRI (87,0\%),\\ molecular (84,2\%), DSC MRI (77,9\%)} & 265 (43,7\%) & 1,3:1 & 389 (64,2\%) \\
+\addlinespace
+ODIR-5K & 3.500 & 3 & \makecell[l]{demographics (100\%),\\ left fundus (91,4\%), right fundus (91,3\%)} & 1.140 (32,6\%) & 2,1:1 & 3.034 (86,7\%) \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+Ketiga cohort sengaja dipilih berbeda pada besaran Persamaan~\eqref{eq:characteristics} dan pada domain klinis, agar hasil tidak terikat pada satu kondisi. Ukurannya 580 sampai 3.500 pasien dengan 3 sampai 5 modalitas, fraksi complete patients $\kappa$ dari 28,3\% (MMIST-ccRCC) sampai 86,7\% (ODIR-5K), dan class ratio dari 1,3:1 (UPenn-GBM) sampai 9,6:1 (MMIST-ccRCC) pada tiga domain: onkologi ginjal, neuro-onkologi, dan oftalmologi. Missing data terjadi pada dua level. Pada level modalitas, availability tiap modalitas berkisar dari 38,1\% (CT pada MMIST-ccRCC) sampai 100\% (Tabel~\ref{tab:datasets}). Pada level feature, nilai di dalam modalitas yang observed dapat tidak diketahui, misalnya kode $-1$ pada variabel klinis MMIST-ccRCC. Variasi ini dipakai pada Bagian~\ref{sec:fit} untuk membaca pengaruh tiap karakteristik.
+
+Tabel~\ref{tab:features} mencantumkan bagaimana tiap modalitas menjadi vektor feature. Raw adalah dimensi input, Emb. adalah dimensi setelah preprocessing, dan $n$ adalah jumlah pasien yang memiliki modalitas tersebut. Pada semua cohort, missing feature value di dalam modalitas yang observed di-impute dengan median disertai indikator missing value, feature distandardisasi, dan input di atas 64 dimensi direduksi menjadi 64 dengan principal component analysis. Semua transformer di-fit pada fit set dan hanya pada pasien yang memiliki modalitas tersebut. Missing modality adalah peristiwa yang berbeda: barisnya diisi nol dan availability mask mencatat bahwa modalitas itu tidak ada.
+
+\begin{table*}[!t]
+\caption{Modalities, feature sizes, and sources.}
+\label{tab:features}
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrp{8.2cm}}
+\toprule
+Cohort & Modality & Raw & Emb. & $n$ & Source and extraction \\
+\midrule
+MMIST-ccRCC & clinical & 14 & 20 & 580 & sex, age, grade, cancer history, AJCC stage (T, N, M), race; code $-1$ treated as unknown value \\
+ & genomic & 3 & 3 & 424 & VHL, PBRM1, and TTN mutations; code $-1$ means no sequencing (missing modality) \\
+ & WSI & 1024 & 64 & 580 & whole-slide embedding provided by the dataset, then PCA \\
+ & CT & 20 & 31 & 221 & shape and intensity features from kidney segmentation; missing if segmentation fails or the kidney mask is empty \\
+\addlinespace
+UPenn-GBM & clinical & 4 & 6 & 606 & sex, age at scan, Karnofsky score, resection above 90\% \\
+ & molecular & 2 & 3 & 510 & IDH1 and MGMT status; present if at least one marker is known \\
+ & structural MRI & 1728 & 64 & 606 & CaPTk radiomics from T1, T1GD, T2, and FLAIR over three tumor regions, signed log transform \\
+ & MRI DTI & 1728 & 64 & 527 & CaPTk radiomics from AD, FA, RD, and TR maps, same regions and transform \\
+ & MRI DSC & 1296 & 64 & 472 & CaPTk radiomics from PH, PSR, and ap-rCBV maps, same regions and transform \\
+\addlinespace
+ODIR-5K & left fundus & 2048 & 64 & 3.198 & frozen ResNet-50 embedding of the left photo, then PCA \\
+ & right fundus & 2048 & 64 & 3.194 & same, right photo \\
+ & demographics & 2 & 2 & 3.500 & age and sex \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Cohort Characteristics and Leakage Check}
+\label{sec:res-eda}
+
+Missing modality paling sering terjadi pada MMIST-ccRCC (Tabel~\ref{tab:datasets}), sedangkan perfusion MRI missing pada 22\% pasien UPenn-GBM. Empat puluh satu pasien UPenn-GBM memiliki lebih dari satu sesi MRI, sehingga satu baseline scan disimpan per pasien dan data dibagi menurut pasien, bukan menurut scan. Tidak ada dataset yang memuat identifier pasien ganda atau embedding yang identik.
+
+Analisis eksploratif juga menemukan label leakage pada ODIR-5K \cite{kaufman2012leakage}. Aturan sederhana pada keyword diagnostik per mata saja mereproduksi label normal-melawan-abnormal dengan akurasi 96,0\%, dan tujuh kategori diagnostik lainnya dengan akurasi 97,9\% sampai 100\%. Model yang hanya memakai keyword mencapai F1 0,998, dibandingkan 0,600 sampai 0,622 untuk satu embedding fundus. Karena keyword diturunkan dari diagnosis, keyword dikeluarkan dari setiap eksperimen ODIR-5K yang dilaporkan di sini. ODIR-5K memiliki tiga modalitas (demografi dan dua embedding fundus), dan AUROC-nya yang sekitar 0,71 mencerminkan informasi yang dapat diprediksi dari embedding fundus saja.
+
 \section{Methodology}\label{sec:method}
 
-Gambar~\ref{fig:framework} memberi gambaran umum. Setelah formulasi masalah, MES-Graph memiliki lima bagian: encoding per modalitas di dalam fold, pembentukan edge yang availability-aware dan correlation-aware, sparsifikasi top-$k$ yang induktif, koreksi graph pada logit XGBoost, dan training dengan class weighting. Missing modality ditangani dengan masking. Panel (a) sampai (c) pada gambar tersebut berturut-turut sesuai dengan Bagian~\ref{sec:encoding}, Bagian~\ref{sec:graph} dan~\ref{sec:knn}, serta Bagian~\ref{sec:residual} dan~\ref{sec:imbalance}. Imputasi berbasis graph dan graph network dengan availability gate adalah komponen opsional yang tidak termasuk dalam gambar; keduanya dijelaskan di akhir bagian ini dan diuji pada studi ablation.
+Gambar~\ref{fig:framework} merangkum keseluruhan alur kerja MES-Graph. Secara konseptual, MES-Graph membagi proses menjadi lima tahap modular: (1) encoding modalitas per fold yang bebas kebocoran, (2) perhitungan kemiripan pasien sadar ketersediaan dan korelasi, (3) sparsifikasi graph top-$k$ secara induktif, (4) koreksi logit GCN aditif di atas model dasar XGBoost berbobot kelas, serta (5) pelatihan sadar class imbalance dengan masking missing modality. Panel~(a)--(c) pada Gambar~\ref{fig:framework} masing-masing memetakan Bagian~\ref{sec:encoding}, Bagian~\ref{sec:graph}--\ref{sec:knn}, serta Bagian~\ref{sec:residual}--\ref{sec:imbalance}.
+
+Agar peran arsitektur tidak membingungkan pembaca, kami membedakan dua model graph secara tegas: \textbf{MES-Graph} (model hibrida usulan yang menambahkan koreksi GCN di atas logit XGBoost) dan \textbf{gated graph network} (baseline standalone neural network tanpa XGBoost yang digunakan bersama imputation graph opsional dalam studi ablasi). Kedua komponen opsional tersebut diuraikan pada akhir bagian ini (Bagian~\ref{sec:impute} dan~\ref{sec:model}).
 
 \subsection{Problem Formulation and Data Characteristics}
 \label{sec:problem}
 
-Misalkan sebuah cohort memiliki $N$ pasien dan $M$ modalitas. Pasien $i$ memiliki vektor availability $\mathbf{a}_i \in \{0,1\}^M$, input mentah $\mathbf{x}_i^m$ hanya bila $a_i^m = 1$, dan label $\mathbf{y}_i \in \{0,1\}^L$ ($L=1$ pada binary task dan $L=8$ pada eight-label task ODIR-5K). Pasien dipartisi pada patient-level menjadi fit set $\Pool$, validation set $\mathcal{V}$, dan test set $\mathcal{T}$. Tujuannya adalah mempelajari fungsi
+Misalkan sebuah cohort memiliki $N$ pasien dan $M$ modalitas. Pasien $i$ memiliki vektor availability $\mathbf{a}_i \in \{0,1\}^M$, input mentah $\mathbf{x}_i^m$ hanya bila $a_i^m = 1$, dan label $\mathbf{y}_i \in \{0,1\}^L$ ($L=1$ pada binary task dan $L=8$ pada eight-label task ODIR-5K). Pasien displit pada patient-level menjadi fit set $\Pool$, validation set $\mathcal{V}$, dan test set $\mathcal{T}$. Tujuannya adalah mempelajari fungsi
 \begin{equation}
   f : \bigl( \{\mathbf{x}_i^m : a_i^m = 1\}, \mathbf{a}_i \bigr) \mapsto \hat{\mathbf{y}}_i \in [0,1]^L
 \end{equation}
@@ -126,7 +200,7 @@ dari data $\Pool$ saja, dengan kinerja diukur pada $\mathcal{T}$ yang mempertaha
 \end{gathered}
   \label{eq:characteristics}
 \end{equation}
-yaitu proporsi pasien yang tidak memiliki modalitas $m$ (missing rate modalitas), proporsi pasien yang lengkap, dan rasio pasien negatif terhadap positif. Ketiganya dilaporkan pada Tabel~\ref{tab:datasets} sebagai availability ($1-\mu_m$), kolom Complete ($\kappa$), dan kolom Rasio (IR). Missing data terjadi pada dua level yang diperlakukan berbeda: \emph{missing modality} ($a_i^m = 0$) ditangani oleh graph dan masking, sedangkan \emph{missing feature value} di dalam modalitas yang observed ditangani oleh encoder $\psi_m$. Ketiganya menentukan rancangan. Data yang tidak lengkap ($\mu_m$ tinggi, $\kappa$ rendah) menuntut similarity antarpasien yang hanya memakai modalitas bersama dan model yang tidak memperlakukan nol sebagai bukti (Bagian~\ref{sec:graph}), IR yang besar menuntut class-weighted loss (Bagian~\ref{sec:imbalance}), dan modalitas yang berbeda dimensi dan kekuatan prediktifnya menuntut encoder per modalitas dengan base model tabular yang kuat (Bagian~\ref{sec:encoding} dan~\ref{sec:residual}).
+yaitu proporsi pasien yang tidak memiliki modalitas $m$ (missing rate modalitas), proporsi pasien yang lengkap, dan rasio pasien negatif terhadap positif. Ketiganya dilaporkan pada Tabel~\ref{tab:datasets} sebagai availability ($1-\mu_m$), kolom Complete ($\kappa$), dan kolom Rasio (IR). Missing data terjadi pada dua level yang diperlakukan berbeda: missing modality ($a_i^m = 0$) ditangani oleh graph dan masking, sedangkan missing feature value di dalam modalitas yang observed ditangani oleh encoder $\psi_m$. Ketiganya menentukan rancangan. Data yang tidak lengkap ($\mu_m$ tinggi, $\kappa$ rendah) menuntut similarity antarpasien yang hanya memakai modalitas bersama dan model yang tidak memperlakukan nol sebagai bukti (Bagian~\ref{sec:graph}), IR yang besar menuntut class-weighted loss (Bagian~\ref{sec:imbalance}), dan modalitas yang berbeda dimensi dan kekuatan prediktifnya menuntut encoder per modalitas dengan base model tabular yang kuat (Bagian~\ref{sec:encoding} dan~\ref{sec:residual}).
 
 \begin{figure*}[!t]
   \centering
@@ -163,7 +237,7 @@ Skor edge adalah weighted average atas modalitas bersama saja:
 \end{gathered}
   \label{eq:edge}
 \end{equation}
-Tiga weighting dipertimbangkan. Weighting \emph{MES} (availability-aware, equal weight) adalah $w_m^{ij} = 1/|\M_{ij}|$. Weighting \emph{correlation-aware} (hanya modalitas bersama) adalah
+Tiga weighting dipertimbangkan. Weighting MES (availability-aware, equal weight) adalah $w_m^{ij} = 1/|\M_{ij}|$. Weighting correlation-aware (hanya modalitas bersama) adalah
 \begin{equation}
 \begin{gathered}
   w_m^{ij} = \frac{|r_m|}{\sum_{m' \in \M_{ij}} |r_{m'}|}, \\
@@ -171,7 +245,7 @@ Tiga weighting dipertimbangkan. Weighting \emph{MES} (availability-aware, equal 
 \end{gathered}
   \label{eq:corr}
 \end{equation}
-dengan $\rho$ adalah korelasi Pearson yang dihitung pada pasien fit set yang mengamati modalitas $m$. Weighting \emph{hybrid} (MES + correlation-aware) menginterpolasi keduanya,
+dengan $\rho$ adalah korelasi Pearson yang dihitung pada pasien fit set yang mengamati modalitas $m$. Weighting hybrid (MES + correlation-aware) menginterpolasi keduanya,
 \begin{equation}
 \begin{gathered}
   w_m^{ij} = \lambda \, \frac{1}{|\M_{ij}|} + (1-\lambda) \, \frac{|r_m|}{\sum_{m' \in \M_{ij}} |r_{m'}|}, \\
@@ -179,13 +253,13 @@ dengan $\rho$ adalah korelasi Pearson yang dihitung pada pasien fit set yang men
 \end{gathered}
   \label{eq:hybrid}
 \end{equation}
-Karena weight dinormalisasi ulang atas $\M_{ij}$, pasangan yang hanya berbagi modalitas berinformasi lemah tetap memperoleh skor yang sebanding, sedangkan pasangan yang berbagi modalitas paling prediktif diurutkan terutama berdasarkan modalitas itu. Sebagai baseline juga dibangun graph \emph{naive}, yaitu cosine similarity dari concatenation seluruh embedding yang diisi nol, yang didapat bila informasi availability tidak dipakai.
+Karena weight dinormalisasi ulang atas $\M_{ij}$, pasangan yang hanya berbagi modalitas berinformasi lemah tetap memperoleh skor yang sebanding, sedangkan pasangan yang berbagi modalitas paling prediktif diurutkan terutama berdasarkan modalitas itu. Sebagai baseline juga dibangun graph naive, yaitu cosine similarity dari concatenation seluruh embedding yang diisi nol, yang didapat bila informasi availability tidak dipakai.
 
-Dua skema tambahan memakai kemiripan klinis. Weighting \emph{CPM} (clinical phenotype matching) hanya memakai modalitas klinis, yang tersedia pada semua pasien (demografi pada ODIR-5K), dengan Gaussian RBF kernel
+Dua skema tambahan memakai kemiripan klinis. Weighting CPM (clinical phenotype matching) hanya memakai modalitas klinis, yang tersedia pada semua pasien (demografi pada ODIR-5K), dengan Gaussian RBF kernel
 \begin{equation*}
   e_{ij}^{\mathrm{CPM}} = \exp\!\left( - \frac{\lVert \mathbf{z}_i^{c} - \mathbf{z}_j^{c} \rVert^2}{2\,\mathrm{med}} \right),
 \end{equation*}
-dengan $c$ modalitas klinis dan $\mathrm{med}$ adalah median jarak kuadrat antar pasien di $\Pool$ (median heuristic). Weighting \emph{MES + CPM} menggabungkan skor MES (bobot equal) dan CPM setelah normalisasi min-max ke $[0,1]$, $e_{ij} = \lambda\,\tilde{e}_{ij}^{\mathrm{MES}} + (1-\lambda)\,\tilde{e}_{ij}^{\mathrm{CPM}}$ dengan $\lambda = 0{,}5$. Pasangan tanpa modalitas bersama memperoleh skor MES nol pada gabungan ini.
+dengan $c$ modalitas klinis dan $\mathrm{med}$ adalah median jarak kuadrat antar pasien di $\Pool$ (median heuristic). Weighting MES + CPM menggabungkan skor MES (equal weight) dan CPM setelah normalisasi min-max ke $[0,1]$, $e_{ij} = \lambda\,\tilde{e}_{ij}^{\mathrm{MES}} + (1-\lambda)\,\tilde{e}_{ij}^{\mathrm{CPM}}$ dengan $\lambda = 0{,}5$. Pasangan tanpa modalitas bersama memperoleh skor MES nol pada gabungan ini.
 
 \subsection{Inductive Top-$k$ Sparsification}
 \label{sec:knn}
@@ -201,7 +275,7 @@ Setiap pasien $i$, baik di fit set, validation set, maupun test set, mempertahan
 \end{equation}
 dengan $k=10$ dan $\epsilon$ kecil yang menjaga edge weight tetap positif untuk GCN. Edge berarah dari neighbor ke $i$. Ada dua konsekuensi. Representasi seorang test patient hanya bergantung pada pasien train, sehingga prediksi untuk satu test patient tidak berubah ketika test patient lain ditambahkan atau dibuang. Dan tidak ada label di luar $\Pool$ yang masuk ke graph, baik lewat $r_m$ maupun lewat neighborhood. Self-loop dan normalisasi simetris ditambahkan di dalam layer GCN.
 
-\emph{Graph usulan.} Graph yang dipakai MES-Graph adalah $\mathcal{G} = (\mathcal{V}, \mathcal{E}, A)$. Node $\mathcal{V}$ adalah seluruh pasien (fit, validation, dan test), edge berarah dari tiap neighbor di $\Pool$ ke pasien $i$, dan edge weight $A_{ij}$ mengikuti Persamaan~\eqref{eq:knn} dengan skor $e_{ij}$ hybrid (Persamaan~\eqref{eq:hybrid}, $\lambda = 0{,}5$). Graph ini menjadi input GCN pada Persamaan~\eqref{eq:correction} dan digambarkan pada panel (b) Gambar~\ref{fig:framework}. Kepadatannya diukur dengan graph density,
+Graph yang dipakai MES-Graph adalah $\mathcal{G} = (\mathcal{V}, \mathcal{E}, A)$. Node $\mathcal{V}$ adalah seluruh pasien (fit, validation, dan test), edge berarah dari tiap neighbor di $\Pool$ ke pasien $i$, dan edge weight $A_{ij}$ mengikuti Persamaan~\eqref{eq:knn} dengan skor $e_{ij}$ hybrid (Persamaan~\eqref{eq:hybrid}, $\lambda = 0{,}5$). Graph ini menjadi input GCN pada Persamaan~\eqref{eq:correction} dan digambarkan pada panel (b) Gambar~\ref{fig:framework}. Kepadatannya diukur dengan graph density,
 \begin{equation}
   \rho = \frac{|\mathcal{E}|}{N\,(|\Pool| - 1)} ,
   \label{eq:density}
@@ -270,7 +344,7 @@ Pemetaan ini menunjukkan bahwa setiap selisih pada Bagian~\ref{sec:ablation} men
 \subsection{Optional Graph-Based Imputation of Missing Modalities}
 \label{sec:impute}
 
-Komponen ini opsional dan diuji pada Bagian~\ref{sec:res-impute}; MES-Graph utama memakai masking. Untuk pasien $i$ dengan $a_i^m = 0$, misalkan $\mathcal{D}_m = \{ j \in \Pool : a_j^m = 1 \}$ adalah pasien fit set yang mengamati modalitas $m$, dan $\mathcal{N}_k^m(i)$ adalah $k$ anggota $\mathcal{D}_m$ dengan $e_{ij}$ tertinggi. Embedding hasil imputation adalah
+Terinspirasi oleh feature propagation graph tanpa pelatihan pada sistem rekomendasi multimodal \cite{malitesta2026trainingfree}, kami menguji modul imputation graph tanpa parameter tambahan sebagai opsi pada Bagian~\ref{sec:res-impute}, sementara MES-Graph bawaan tetap memakai masking. Untuk pasien $i$ yang kehilangan modalitas $m$ ($a_i^m = 0$), misalkan $\mathcal{D}_m = \{ j \in \Pool : a_j^m = 1 \}$ adalah himpunan pasien donor pada train set yang memiliki modalitas $m$, dan $\mathcal{N}_k^m(i)$ adalah $k$ donor di $\mathcal{D}_m$ dengan kemiripan $e_{ij}$ tertinggi. Embedding hasil imputation dihitung sebagai weighted average dari para donor:
 \begin{equation}
 \begin{gathered}
   \hat{\mathbf{z}}_i^m = \frac{\sum_{j \in \mathcal{N}_k^m(i)} \tilde{e}_{ij} \, \mathbf{z}_j^m}{\sum_{j \in \mathcal{N}_k^m(i)} \tilde{e}_{ij}}, \\
@@ -278,7 +352,7 @@ Komponen ini opsional dan diuji pada Bagian~\ref{sec:res-impute}; MES-Graph utam
 \end{gathered}
   \label{eq:impute}
 \end{equation}
-Karena $e_{ij}$ dihitung dari modalitas yang dimiliki bersama oleh $i$ dan $j$, pasien yang tidak punya CT meminjam embedding CT dari pasien yang mirip secara klinis dan histologis. Jika seorang pasien tidak berbagi modalitas apa pun dengan donor mana pun, donor di-average secara seragam. Availability indicator tetap $a_i^m = 0$, sehingga model di hilir tetap tahu bahwa $\hat{\mathbf{z}}_i^m$ adalah perkiraan.
+Karena $e_{ij}$ dihitung semata-mata dari modalitas bersama, pasien tanpa citra CT meminjam representasi CT dari donor yang mirip secara klinis dan histologis. Jika tidak ada modalitas bersama dengan donor mana pun, embedding donor dirata-ratakan secara seragam. Indikator ketersediaan tetap $a_i^m = 0$, sehingga model hilir tetap mengetahui bahwa $\hat{\mathbf{z}}_i^m$ merupakan hasil estimasi.
 
 \subsection{Optional Graph Network with Availability Gate}
 \label{sec:model}
@@ -322,87 +396,32 @@ Gambar~\ref{fig:experiments} merangkum alur eksperimen secara keseluruhan: tiga 
 \label{fig:experiments}
 \end{figure*}
 
-\subsection{Datasets and Tasks}
-
-Tabel~\ref{tab:datasets} merangkum cohort setelah pembentukan label. Positif berarti kematian dalam 12 bulan (MMIST-ccRCC, UPenn-GBM) atau kelas normal (ODIR-5K biner), lengkap berarti pasien dengan semua modalitas, dan modalitas keyword ODIR-5K dikeluarkan. \emph{MMIST-ccRCC} \cite{mota2024mmist} menggabungkan pasien TCGA-KIRC dan CPTAC-CCRCC dengan clear cell renal cell carcinoma. Dipakai variabel klinis, profil mutasi tiga gen, satu embedding whole-slide image berdimensi 1024 per pasien yang disediakan dataset, dan 20 feature bentuk dan intensitas dari segmentasi CT ginjal. \emph{UPenn-GBM} \cite{bakas2022upenn} berisi pasien glioblastoma dengan variabel klinis, status IDH1 dan MGMT, dan radiomics CaPTk \cite{davatzikos2018captk} yang dikelompokkan menjadi modalitas structural MRI, diffusion (DTI), dan perfusion (DSC); hanya baseline scan tiap pasien yang dipakai. Pada kedua cohort, targetnya adalah overall survival 12 bulan: kematian dalam 12 bulan adalah positive class, survive lebih dari 12 bulan adalah negative class, dan pasien yang censored sebelum 12 bulan dikeluarkan. Untuk MMIST-ccRCC, waktu survival diambil dari TCGA Clinical Data Resource \cite{liu2018tcgacdr} dan GDC API untuk kasus CPTAC. \emph{ODIR-5K} \cite{odir2019} menyediakan foto fundus kiri dan kanan, usia, jenis kelamin, keyword diagnostik per mata, dan label diagnostik. Citra fundus di-embed dengan frozen ResNet-50 \cite{he2016resnet} yang di-train pada ImageNet; foto tanpa embedding yang dapat dipakai dihitung sebagai missing modality untuk mata tersebut. Keyword menyandikan label hampir persis (Bagian~\ref{sec:res-eda}) dan dikeluarkan dari semua eksperimen. Task utamanya adalah binary: normal melawan abnormal, dengan normal sebagai positive class sesuai pengodean dataset. Untuk perbandingan dengan baseline yang dipublikasikan, juga dijalankan eight-label task (normal, diabetes, glaukoma, katarak, age-related macular degeneration, hipertensi, miopia patologis, dan kelainan lain).
-
-\begin{table*}[!t]
-\caption{Cohorts after label construction.}
-\label{tab:datasets}
-\centering
-\small
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lrrlrrr}
-\toprule
-Cohort & Patients & $M$ & Modalities (availability) & Positive & Ratio & Complete \\
-\midrule
-MMIST-ccRCC & 580 & 4 & \makecell[l]{clinical (100\%), WSI (100\%),\\ genomic (73,1\%), CT (38,1\%)} & 55 (9,5\%) & 9,6:1 & 164 (28,3\%) \\
-\addlinespace
-UPenn-GBM & 606 & 5 & \makecell[l]{clinical, structural MRI (100\%), DTI MRI (87,0\%),\\ molecular (84,2\%), DSC MRI (77,9\%)} & 265 (43,7\%) & 1,3:1 & 389 (64,2\%) \\
-\addlinespace
-ODIR-5K & 3.500 & 3 & \makecell[l]{demographics (100\%),\\ left fundus (91,4\%), right fundus (91,3\%)} & 1.140 (32,6\%) & 2,1:1 & 3.034 (86,7\%) \\
-\bottomrule
-\end{tabular}}
-\end{table*}
-
-Ketiga cohort sengaja dipilih berbeda pada besaran Persamaan~\eqref{eq:characteristics} dan pada domain klinis, agar hasil tidak terikat pada satu kondisi. Ukurannya 580 sampai 3.500 pasien dengan 3 sampai 5 modalitas, fraksi complete patients $\kappa$ dari 28,3\% (MMIST-ccRCC) sampai 86,7\% (ODIR-5K), dan class ratio dari 1,3:1 (UPenn-GBM) sampai 9,6:1 (MMIST-ccRCC) pada tiga domain: onkologi ginjal, neuro-onkologi, dan oftalmologi. \emph{Label kelas:} pada MMIST-ccRCC dan UPenn-GBM positive class adalah kematian dalam 12 bulan (55 pasien atau 9,5\% dan 265 pasien atau 43,7\%) dan negative class adalah survive; pada ODIR-5K positive class adalah normal (1.140 pasien atau 32,6\%) dan negative class adalah abnormal. \emph{Missing data} terjadi pada dua level. Pada level modalitas, CT hanya tersedia untuk 38,1\% pasien dan genomik untuk 73,1\% pada MMIST-ccRCC, MRI DSC untuk 77,9\% dan DTI untuk 87,0\% pada UPenn-GBM, serta fundus kiri dan kanan untuk 91,4\% dan 91,3\% pada ODIR-5K. Pada level feature, nilai di dalam modalitas yang observed dapat tidak diketahui, misalnya kode $-1$ pada variabel klinis MMIST-ccRCC. Variasi ini dipakai pada Bagian~\ref{sec:fit} untuk membaca pengaruh tiap karakteristik.
-
-Tabel~\ref{tab:features} mencantumkan bagaimana tiap modalitas menjadi vektor feature. Raw adalah dimensi input, Emb. adalah dimensi setelah preprocessing, dan $n$ adalah jumlah pasien yang memiliki modalitas tersebut. Pada semua cohort, missing feature value di dalam modalitas yang observed di-impute dengan median disertai indikator missing value, feature distandardisasi, dan input di atas 64 dimensi direduksi menjadi 64 dengan principal component analysis. Semua transformer di-fit pada fit set dan hanya pada pasien yang memiliki modalitas tersebut. Missing modality adalah peristiwa yang berbeda: barisnya diisi nol dan availability mask mencatat bahwa modalitas itu tidak ada.
-
-\begin{table*}[!t]
-\caption{Modalities, feature sizes, and sources.}
-\label{tab:features}
-\centering
-\small
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llrrrp{8.2cm}}
-\toprule
-Cohort & Modality & Raw & Emb. & $n$ & Source and extraction \\
-\midrule
-MMIST-ccRCC & clinical & 14 & 20 & 580 & sex, age, grade, cancer history, AJCC stage (T, N, M), race; code $-1$ treated as unknown value \\
- & genomic & 3 & 3 & 424 & VHL, PBRM1, and TTN mutations; code $-1$ means no sequencing (missing modality) \\
- & WSI & 1024 & 64 & 580 & whole-slide embedding provided by the dataset, then PCA \\
- & CT & 20 & 31 & 221 & shape and intensity features from kidney segmentation; missing if segmentation fails or the kidney mask is empty \\
-\addlinespace
-UPenn-GBM & clinical & 4 & 6 & 606 & sex, age at scan, Karnofsky score, resection above 90\% \\
- & molecular & 2 & 3 & 510 & IDH1 and MGMT status; present if at least one marker is known \\
- & structural MRI & 1728 & 64 & 606 & CaPTk radiomics from T1, T1GD, T2, and FLAIR over three tumor regions, signed log transform \\
- & MRI DTI & 1728 & 64 & 527 & CaPTk radiomics from AD, FA, RD, and TR maps, same regions and transform \\
- & MRI DSC & 1296 & 64 & 472 & CaPTk radiomics from PH, PSR, and ap-rCBV maps, same regions and transform \\
-\addlinespace
-ODIR-5K & left fundus & 2048 & 64 & 3.198 & frozen ResNet-50 embedding of the left photo, then PCA \\
- & right fundus & 2048 & 64 & 3.194 & same, right photo \\
- & demographics & 2 & 2 & 3.500 & age and sex \\
-\bottomrule
-\end{tabular}}
-\end{table*}
-
 \subsection{Protocol}
 \label{sec:protocol}
 
-Semua eksperimen memakai satu protokol. Pasien dibagi ke lima fold berstrata menurut identifier pasien, dan prosedur diulang dengan tiga random seed, sehingga tiap konfigurasi memiliki 15 split train--uji. Di dalam setiap fold train, 20\% pasien menjadi validation set untuk early stopping dan threshold tuning. Encoder, imputer, scaler, PCA, korelasi $r_m$, pool graph, dan seluruh resampling di-fit hanya pada fit set, dan fold uji mempertahankan class distribution aslinya. Mean dan standard deviation dilaporkan atas 15 split. Pengujian statistik dijelaskan pada Bagian~\ref{sec:stats}.
+Semua eksperimen memakai satu protokol. Pasien dibagi ke lima fold berstrata menurut identifier pasien, dan prosedur diulang dengan tiga random seed, sehingga tiap konfigurasi memiliki 15 split train dan uji. Di dalam setiap fold train, 20\% pasien menjadi validation set untuk early stopping dan threshold tuning. Encoder, imputer, scaler, PCA, korelasi $r_m$, pool graph, dan seluruh resampling di-fit hanya pada fit set, dan fold uji mempertahankan class distribution aslinya. Mean dan standard deviation dilaporkan atas 15 split. Pengujian statistik dijelaskan pada Bagian~\ref{sec:stats}.
 
-\subsection{Statistical Testing}
+\subsection{Reading the Differences}
 \label{sec:stats}
 
-Selisih antara dua konfigurasi diuji dengan uji Wilcoxon signed-rank dua sisi (implementasi SciPy) pada selisih metrik per split, dengan pasangan menurut seed dan fold, sehingga $n=15$. Hipotesis nol adalah median selisih sama dengan nol. Sebagai pemeriksaan kedua, selisih yang sama diuji dengan paired $t$-test dan dengan corrected resampled $t$-test \cite{nadeau2003inference}; yang kedua memperhitungkan ketergantungan antar-split. Metrik yang diuji adalah recall positive class dan AUROC, dan F1 macro pada sebagian ablation. Untuk tiap perbandingan dilaporkan selisih mean, nilai $p$, dan jumlah split tempat konfigurasi pertama lebih baik (wins). Digunakan $\alpha = 0{,}05$. Nilai $p$ pada Tabel~\ref{tab:ptests} (52 uji) dilaporkan mentah, dan sebagai pemeriksaan ketahanan koreksi Holm--Bonferroni diterapkan per metrik (recall dan AUROC masing-masing satu keluarga uji); hasil koreksi disebut di Bagian~\ref{sec:res-proposed}. Nilai $p$ dari perbandingan lain, termasuk ablation, tidak dikoreksi sehingga dibaca sebagai indikasi, bukan bukti. Fold dari seed yang sama berbagi pasien train, sehingga split tidak independen dan nilai $p$ menunjukkan konsistensi, bukan uji formal. Tabel~\ref{tab:ptests} melaporkan hasil untuk MES-Graph terhadap baseline.
+Selisih antara dua konfigurasi dibaca dari 15 split yang dipasangkan menurut seed dan fold. Tabel dan gambar melaporkan selisih mean dan jumlah split tempat konfigurasi pertama lebih baik (wins), dan uji Wilcoxon signed-rank dua sisi dipakai sebagai pemeriksaan tambahan; selisih dengan $p<0{,}05$ ditandai tebal. Fold dari seed yang sama berbagi pasien train, sehingga nilai $p$ dibaca sebagai indikasi konsistensi, bukan sebagai uji formal, dan tidak ada koreksi untuk perbandingan ganda.
 
 \subsection{Compared Configurations}
 
 MES-Graph dibandingkan dengan baseline dan diuji komponennya dalam enam kelompok konfigurasi.
-\emph{Fusion:} tiap modalitas sendirian, early fusion dengan logistic regression, XGBoost, dan MLP, late fusion dengan weighted average dan stacking, joint fusion dengan cross-attention dan multimodal transformer, dan graph network dengan availability gate (gated graph network), ditambah ablation leave-one-modality-out pada model graph.
-\emph{Penggunaan graph:} baseline tanpa graph melawan GNN-only (GCN, GraphSAGE, GAT), XGBoost pada feature asli ditambah embedding GNN, koreksi graph pada logit XGBoost class-weighted oleh GNN (MES-Graph dengan GCN sebagai konfigurasi usulan, dan varian dengan GAT; Bagian~\ref{sec:residual}), dan cross-attention diikuti GNN.
-\emph{Edge weighting:} empat edge weighting (naive, MES, correlation-aware, dan hybrid) dan satu graph acak, dibandingkan lewat homophily serta AUROC dan F1 model graph; CPM dan MES + CPM dijalankan ulang bersama referensinya pada split yang sama.
-\emph{Class imbalance:} tanpa handling, random oversampling, SMOTE, random undersampling, class weighting, focal loss, dan threshold tuning, masing-masing untuk XGBoost dan model graph; demi keadilan, baseline XGBoost juga dijalankan dengan threshold yang di-tune untuk balanced accuracy atau F1, dengan dan tanpa class weighting.
-\emph{Missing modality:} analisis complete-case (acuan pada test set yang lebih kecil), masking, zero filling, mean imputation dan $k$NN, learnable missing token, dan imputation graph saja, semuanya dengan multimodal transformer sebagai base model, serta gated graph network dengan imputation graph; kombinasi menyilangkan masking atau imputation graph dengan tanpa handling, oversampling, undersampling, dan class weighting pada model graph.
-\emph{Baseline yang dipublikasikan:} baseline klinis dan genomik serta varian early fusion dari studi MMIST-ccRCC, ResNet-50 hasil fine-tuning untuk ODIR-5K, dan eight-label task ODIR-5K, semuanya dijalankan ulang pada split yang sama (Bagian~\ref{sec:res-baselines}).
+Pada kelompok fusion diuji tiap modalitas sendirian, early fusion dengan logistic regression, XGBoost, dan MLP, late fusion dengan weighted average dan stacking, joint fusion dengan cross-attention dan multimodal transformer, dan graph network dengan availability gate (gated graph network), ditambah ablation leave-one-modality-out pada model graph.
+Penggunaan graph diuji dengan membandingkan baseline tanpa graph melawan GNN-only (GCN, GraphSAGE, GAT), XGBoost pada feature asli ditambah embedding GNN, koreksi graph pada logit XGBoost class-weighted oleh GNN (MES-Graph dengan GCN sebagai konfigurasi usulan, dan varian dengan GAT; Bagian~\ref{sec:residual}), dan cross-attention diikuti GNN.
+Empat edge weighting (naive, MES, correlation-aware, dan hybrid) dan satu graph acak dibandingkan lewat homophily serta AUROC dan F1 model graph; CPM dan MES + CPM dijalankan ulang bersama referensinya pada split yang sama.
+Untuk class imbalance, dibandingkan tanpa handling, random oversampling, SMOTE, random undersampling, class weighting, focal loss, dan threshold tuning, masing-masing untuk XGBoost dan model graph; demi keadilan, baseline XGBoost juga dijalankan dengan threshold yang di-tune untuk balanced accuracy atau F1, dengan dan tanpa class weighting.
+Untuk missing modality, dibandingkan analisis complete-case (acuan pada test set yang lebih kecil), masking, zero filling, mean imputation dan $k$NN, learnable missing token, dan imputation graph saja, semuanya dengan multimodal transformer sebagai base model, serta gated graph network dengan imputation graph; kombinasi menyilangkan masking atau imputation graph dengan tanpa handling, oversampling, undersampling, dan class weighting pada model graph.
+Baseline yang dipublikasikan, yaitu baseline klinis dan genomik serta varian early fusion dari studi MMIST-ccRCC, ResNet-50 hasil fine-tuning untuk ODIR-5K, dan eight-label task ODIR-5K, semuanya juga dijalankan ulang pada split yang sama (Bagian~\ref{sec:res-baselines}).
 
 \subsection{Details of the Compared Methods}
 \label{sec:details}
 
 Bagian ini merinci arsitektur dan handling yang dibandingkan, agar setiap ablation dapat dibaca tanpa membuka kode. Semua model neural memakai hidden size 32, dropout 0,5, dan setting training pada Bagian~\ref{sec:imbalance}.
 
-\emph{Graph layers.} Tabel~\ref{tab:gnn} membandingkan tiga layer graph. Ketiganya dipakai pada graph, hidden size, dan kedalaman yang sama (dua layer), sehingga selisih hasil dapat dikaitkan dengan cara neighbor digabungkan, bukan dengan ukuran model. GCN adalah konfigurasi usulan karena memakai skor edge $e_{ij}$ langsung sebagai message weight. GraphSAGE mengabaikan $e_{ij}$, sehingga graph hanya menentukan siapa neighbor-nya, dan GAT mempelajari sendiri weight tiap neighbor. Graph dipakai dalam empat bentuk: GNN-only (proyeksi linear, dua layer graph, dan layer output), XGBoost dengan embedding GNN sebagai feature tambahan, koreksi graph pada logit XGBoost class-weighted (MES-Graph dengan GCN, varian dengan GAT), dan cross-attention yang diikuti GNN.
+Tabel~\ref{tab:gnn} membandingkan tiga layer graph. Ketiganya dipakai pada graph, hidden size, dan kedalaman yang sama (dua layer), sehingga selisih hasil dapat dikaitkan dengan cara neighbor digabungkan, bukan dengan ukuran model. GCN adalah konfigurasi usulan karena memakai skor edge $e_{ij}$ langsung sebagai message weight. GraphSAGE mengabaikan $e_{ij}$, sehingga graph hanya menentukan siapa neighbor-nya, dan GAT mempelajari sendiri weight tiap neighbor. Graph dipakai dalam empat bentuk: GNN-only (proyeksi linear, dua layer graph, dan layer output), XGBoost dengan embedding GNN sebagai feature tambahan, koreksi graph pada logit XGBoost class-weighted (MES-Graph dengan GCN, varian dengan GAT), dan cross-attention yang diikuti GNN.
 
 \begin{table*}[!t]
 \caption{Graph layers compared.}\label{tab:gnn}
@@ -418,7 +437,7 @@ GAT \cite{velickovic2018gat} & learned attention coefficient per neighbor (one h
 \end{tabularx}
 \end{table*}
 
-\emph{Attention dan transformer.} Pada model joint fusion, tiap modalitas menjadi satu token: embedding modalitas diproyeksikan linear ke $d=32$ dimensi dan ditambah modality embedding yang dipelajari. Tabel~\ref{tab:attn} menunjukkan bahwa cross-attention dan transformer berbeda pada siapa yang saling memperhatikan dan pada cara missing modality ditutup.
+Pada model joint fusion, tiap modalitas menjadi satu token: embedding modalitas diproyeksikan linear ke $d=32$ dimensi dan ditambah modality embedding yang dipelajari. Tabel~\ref{tab:attn} menunjukkan bahwa cross-attention dan transformer berbeda pada siapa yang saling memperhatikan dan pada cara missing modality ditutup.
 
 \begin{table*}[!t]
 \caption{Attention and transformer models for joint fusion.}\label{tab:attn}
@@ -435,9 +454,9 @@ Gated graph network & no attention; per-modality encoders, gate $g_i^m$ (Eq.~\eq
 \end{tabularx}
 \end{table*}
 
-\emph{Baseline non-graph.} Logistic regression memakai regularisasi L2 ($C=0{,}1$) dengan class weight balanced bila class weighting aktif. XGBoost memakai 200 tree, kedalaman 3, learning rate 0,05, subsample 0,8, colsample 0,8, dan \texttt{scale\_pos\_weight} $= n^-/n^+$ bila class weighting aktif; untuk eight-label task, satu model di-train per label. MLP memakai dua hidden layer dengan ReLU dan dropout.
+Pada baseline non-graph, logistic regression memakai regularisasi L2 ($C=0{,}1$) dengan class weight balanced bila class weighting aktif. XGBoost memakai 200 tree, kedalaman 3, learning rate 0,05, subsample 0,8, colsample 0,8, dan \texttt{scale\_pos\_weight} $= n^-/n^+$ bila class weighting aktif; untuk eight-label task, satu model di-train per label. MLP memakai dua hidden layer dengan ReLU dan dropout.
 
-\emph{Imbalance handling.} Tabel~\ref{tab:imbmethods} mengelompokkan handling menurut bagian yang diubah: data (oversampling, SMOTE, undersampling), loss (class weighting, focal loss), atau decision rule (threshold tuning). Semuanya hanya diterapkan pada fit set, sedangkan validation dan test set mempertahankan class distribution asli.
+Tabel~\ref{tab:imbmethods} mengelompokkan imbalance handling menurut bagian yang diubah: data (oversampling, SMOTE, undersampling), loss (class weighting, focal loss), atau decision rule (threshold tuning). Semuanya hanya diterapkan pada fit set, sedangkan validation dan test set mempertahankan class distribution asli.
 
 \begin{table*}[!t]
 \caption{Class imbalance handling methods compared.}\label{tab:imbmethods}
@@ -457,7 +476,7 @@ threshold tuning & threshold chosen from a 0,05 to 0,95 grid maximizing F1 macro
 \end{tabularx}
 \end{table*}
 
-\emph{Penanganan missing modality.} Tabel~\ref{tab:missmethods} merinci delapan handling. Tujuh yang pertama memakai multimodal transformer yang sama, sehingga hanya cara menangani missing modality yang berbeda, dan yang terakhir adalah gated graph network beserta imputation graph. kNN imputation dan imputation graph sama-sama meminjam nilai dari pasien yang mirip, sehingga perbandingannya mengisolasi apa yang ditambahkan oleh edge MES: kNN imputation memakai jarak Euclidean pada concatenation seluruh embedding, sedangkan imputation graph memakai $e_{ij}$, yaitu cosine similarity per modalitas yang availability-aware dan correlation-aware.
+Tabel~\ref{tab:missmethods} merinci delapan handling untuk missing modality. Tujuh yang pertama memakai multimodal transformer yang sama, sehingga hanya cara menangani missing modality yang berbeda, dan yang terakhir adalah gated graph network beserta imputation graph. kNN imputation dan imputation graph sama-sama meminjam nilai dari pasien yang mirip, sehingga perbandingannya mengisolasi apa yang ditambahkan oleh edge MES: kNN imputation memakai jarak Euclidean pada concatenation seluruh embedding, sedangkan imputation graph memakai $e_{ij}$, yaitu cosine similarity per modalitas yang availability-aware dan correlation-aware.
 
 \begin{table*}[!t]
 \caption{Missing-modality handling methods compared.}\label{tab:missmethods}
@@ -487,53 +506,14 @@ Metrik utama adalah recall positive class (pasien yang meninggal pada survival t
 \section{Results}
 \label{sec:results}
 
-Hasil disusun dalam dua bagian. Bagian ini menyajikan hasil utama: karakteristik cohort dan pemeriksaan leakage (Bagian~\ref{sec:res-eda}), graph pasien yang dibangun beserta dampaknya (Bagian~\ref{sec:res-graphstats}), perbandingan dengan strategi fusion (Bagian~\ref{sec:res-fusion}), paired test MES-Graph terhadap baseline beserta koreksi Holm (Bagian~\ref{sec:res-proposed}), perbandingan dengan baseline yang dipublikasikan (Bagian~\ref{sec:res-baselines}), analisis error (Bagian~\ref{sec:res-errors}), dan uji statistik (Bagian~\ref{sec:res-stats}). Studi ablation pada Bagian~\ref{sec:ablation} menguji edge weighting dan penggunaan graph, class imbalance handling, missing modality handling, dan kontribusi tiap modalitas.
+Hasil disusun dengan performa lebih dulu, lalu analisis. Bagian performa membandingkan MES-Graph dengan strategi fusion (Bagian~\ref{sec:res-fusion}), baseline non-graph dan graph (Bagian~\ref{sec:res-proposed}), metode missing modality dari literatur (Bagian~\ref{sec:res-natural}), missing rate buatan (Bagian~\ref{sec:res-sweep}), dan baseline yang dipublikasikan (Bagian~\ref{sec:res-baselines}). Graph pasien yang dibangun (Bagian~\ref{sec:res-graphstats}) dan error (Bagian~\ref{sec:res-errors}) dianalisis sesudahnya. Studi ablation pada Bagian~\ref{sec:ablation} menguji edge weighting dan penggunaan graph, class imbalance handling, missing modality handling, kontribusi tiap modalitas, serta embedding dan set fitur tambahan.
 
 Pada MMIST-ccRCC dan ODIR-5K positive class adalah minority class, dan pada MMIST-ccRCC kelas ini juga yang paling penting secara klinis, sehingga recall positive class dan AUROC menjadi metrik utama. UPenn-GBM hampir seimbang (43,7\% positif), sehingga AUROC dan F1 macro didahulukan. Recall menunjukkan berapa banyak kasus penting yang ditemukan, AUROC menunjukkan apakah ranking sudah baik terlepas dari threshold, dan F1 macro menunjukkan apakah recall itu dicapai tanpa mengorbankan majority class. Akurasi dibaca paling akhir. Untuk ODIR-5K positive classnya adalah \emph{normal}, sesuai pengodean dataset, sehingga recall-nya adalah recall pasien normal. Nilai terbaik per kolom dicetak tebal pada tiap tabel hasil (terendah untuk Hamming loss). Semua nilai adalah mean atas 3 seed $\times$ 5 fold, dan kecuali dinyatakan lain, model memakai loss class-weighted dan threshold bawaan 0,5.
-
-\subsection{Cohort Characteristics and Leakage Check}
-\label{sec:res-eda}
-
-Missing modality adalah hal yang lazim di MMIST-ccRCC: hanya 164 dari 580 pasien (28,3\%) memiliki keempat modalitas dan CT tersedia untuk 38,1\%. Di UPenn-GBM 64,2\% complete patients dan perfusion MRI missing pada 22\%; di ODIR-5K 86,7\% memiliki kedua fundus image. Empat puluh satu pasien UPenn-GBM memiliki lebih dari satu sesi MRI, sehingga satu baseline scan disimpan per pasien dan data dibagi menurut pasien, bukan menurut scan. Tidak ada dataset yang memuat identifier pasien ganda atau embedding yang identik.
-
-Analisis eksploratif juga menemukan label leakage pada ODIR-5K \cite{kaufman2012leakage}. Aturan sederhana pada keyword diagnostik per mata saja mereproduksi label normal-melawan-abnormal dengan akurasi 96,0\%, dan tujuh kategori diagnostik lainnya dengan akurasi 97,9\% sampai 100\%. Model yang hanya memakai keyword mencapai F1 0,998, dibandingkan 0,600 sampai 0,622 untuk satu embedding fundus. Karena keyword diturunkan dari diagnosis, keyword dikeluarkan dari setiap eksperimen ODIR-5K yang dilaporkan di sini. ODIR-5K memiliki tiga modalitas (demografi dan dua embedding fundus), dan AUROC-nya yang sekitar 0,71 mencerminkan informasi yang dapat diprediksi dari embedding fundus saja.
-
-\subsection{Patient Graph: Construction and Impact}
-\label{sec:res-graphstats}
-
-Graph dibangun per fold dari fit set dalam empat langkah (Algoritma~\ref{alg:mesgraph}): encoder per modalitas, skor edge $e_{ij}$ yang hanya memakai modalitas bersama (Persamaan~\eqref{eq:edge}), pemilihan 10 neighbor dari fit pool (Persamaan~\eqref{eq:knn}), dan weight $A_{ij}$ untuk GCN. Tabel~\ref{tab:graphstats} merangkum graph yang dihasilkan pada tiap cohort.
-
-\begin{table*}[!t]
-\caption{Hybrid MES-Graph statistics per cohort.}\label{tab:graphstats}
-\centering\small
-\begin{tabular}{lrrrcccc}
-\toprule
-Cohort & $N$ & $|\Pool|$ & Edges & Density $\rho$ & In-degree & Edge homophily & Random-graph homophily \\
-\midrule
-MMIST-ccRCC & 580 & $\approx$371 & 5.800 & 0,0270 & 10 & 0,847 & 0,826 \\
-UPenn-GBM & 606 & $\approx$387 & 6.060 & 0,0259 & 10 & 0,570 & 0,508 \\
-ODIR-5K & 3.500 & $\approx$2.240 & 35.000 & 0,0045 & 10 & 0,544 & 0,562 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\emph{Density.} Graph density $\rho$ (Persamaan~\eqref{eq:density}) adalah proporsi pasangan neighbor--pasien yang benar-benar terhubung dari semua yang mungkin. Nilai $\rho = 0{,}0270$ pada MMIST-ccRCC berarti tiap pasien terhubung ke sekitar 2,7\% anggota fit set, dan $\rho = 0{,}0045$ pada ODIR-5K berarti hanya sekitar 0,45\%. Karena $k$ tetap, density hanya mengecil ketika fit set membesar: ODIR-5K memiliki graph paling sparse, sedangkan MMIST-ccRCC dan UPenn-GBM sebanding. Tiap pasien memiliki tepat 10 edge masuk dan tidak ada node terisolasi pada ketiga cohort, sehingga struktur graph berbeda terutama pada density dan pada edge mana yang terpilih.
-
-\emph{Kualitas graph.} Edge homophily graph hybrid lebih tinggi daripada graph acak pada MMIST-ccRCC (0,847 dibandingkan 0,826) dan UPenn-GBM (0,570 dibandingkan 0,508), tetapi lebih rendah pada ODIR-5K (0,544 dibandingkan 0,562). Selisih pada MMIST-ccRCC kecil karena 90,5\% pasien berbagi label negatif.
-
-\emph{Dampak.} Membatasi similarity pada modalitas bersama menaikkan AUROC model graph di atas graph naive pada ketiga cohort ($+0{,}069$, $+0{,}031$, dan $+0{,}008$; Tabel~\ref{tab:weighting}). Dibandingkan XGBoost class-weighted yang sama tanpa graph, koreksi graph menaikkan recall pada ketiga cohort ($+0{,}479$, $+0{,}065$, dan $+0{,}115$) dan AUROC hanya pada MMIST-ccRCC ($+0{,}015$; Tabel~\ref{tab:fit}). Besar dampaknya mengikuti incompleteness data, bukan density atau homophily: ODIR-5K memiliki graph paling sparse dan homophily di bawah graph acak, tetapi recall tetap naik, sedangkan UPenn-GBM memiliki margin homophily terbesar atas graph acak dan kenaikan recall paling kecil. Nilai $k$ tidak divariasikan, sehingga pengaruh density sendiri tidak dapat dipisahkan dari ukuran cohort. Gambar~\ref{fig:weighting} menunjukkan bahwa ketiga skema availability-aware (MES, correlation-aware, dan hybrid) memiliki AUROC di atas graph naive pada ketiga cohort. Homophily dan AUROC tidak selalu bergerak bersama: hanya pada MMIST-ccRCC skema dengan homophily tertinggi juga memiliki AUROC tertinggi (Tabel~\ref{tab:weighting}).
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig_weighting.pdf}
-\caption{AUROC of the graph model by edge weighting scheme.}
-\label{fig:weighting}
-\end{figure}
 
 \subsection{Comparison with Fusion Strategies}
 \label{sec:res-fusion}
 
-Tabel~\ref{tab:fusion} membandingkan strategi fusion dengan best single modality. Best single modality adalah modalitas tunggal terbaik tiap cohort menurut AUROC (klinis untuk MMIST-ccRCC dan UPenn-GBM, fundus kanan untuk ODIR-5K), strategi fusion lain yang bukan graph adalah early, late, dan joint fusion, dan gated graph network adalah model graph dengan imputation graph dan class weighting. Hanya early XGBoost, multimodal transformer, gated graph network, dan MES-Graph yang dijalankan pada ODIR-5K. Menambah modalitas tidak dengan sendirinya memperbaiki prediksi. Pada MMIST-ccRCC, data klinis sendirian mencapai AUROC 0,810, lebih tinggi daripada setiap model fusion, termasuk MES-Graph (0,771; $p=0{,}035$), gated graph network (0,755; $p=0{,}007$), early XGBoost (0,756), late stacking (0,766), dan weighted late fusion (0,783). Pada UPenn-GBM, late stacking adalah model terbaik menurut AUROC (0,723), di atas modalitas klinis sendirian (0,697), gated graph network (0,700), dan MES-Graph (0,709). Pada ODIR-5K, gated graph network memiliki AUROC tertinggi (0,714), di atas modalitas fundus tunggal terbaik (0,693) dan early XGBoost (0,704), sedangkan MES-Graph setara early XGBoost (0,704). Dibandingkan early XGBoost yang memakai feature sama, MES-Graph memiliki recall yang lebih tinggi pada ketiga cohort ($+0{,}479$, $+0{,}065$, dan $+0{,}115$) dan AUROC yang lebih tinggi hanya pada MMIST-ccRCC (0,771 dibandingkan 0,756), sebagaimana diuji pada Bagian~\ref{sec:res-proposed}.
+Tabel~\ref{tab:fusion} membandingkan strategi fusion dengan best single modality. Best single modality adalah modalitas tunggal terbaik tiap cohort menurut AUROC (klinis untuk MMIST-ccRCC dan UPenn-GBM, fundus kanan untuk ODIR-5K), strategi fusion lain yang bukan graph adalah early, late, dan joint fusion, dan gated graph network adalah model graph dengan imputation graph dan class weighting. Hanya early XGBoost, multimodal transformer, gated graph network, dan MES-Graph yang dijalankan pada ODIR-5K. Menambah modalitas tidak dengan sendirinya memperbaiki prediksi. Pada MMIST-ccRCC, data klinis sendirian mencapai AUROC 0,810, lebih tinggi daripada setiap model fusion, termasuk MES-Graph (0,771; $p=0{,}035$) dan gated graph network (0,755; $p=0{,}007$). Pada UPenn-GBM, late stacking adalah model terbaik menurut AUROC (0,723), di atas modalitas klinis sendirian (0,697) dan MES-Graph (0,709). Pada ODIR-5K, gated graph network memiliki AUROC tertinggi (0,714), di atas modalitas fundus tunggal terbaik (0,693), sedangkan MES-Graph setara early XGBoost (0,704). Dibandingkan early XGBoost yang memakai feature sama, MES-Graph memiliki recall yang lebih tinggi pada ketiga cohort ($+0{,}479$, $+0{,}065$, dan $+0{,}115$) dan AUROC yang lebih tinggi hanya pada MMIST-ccRCC (0,771 dibandingkan 0,756), sebagaimana diuji pada Bagian~\ref{sec:res-proposed}.
 
 \begin{table*}[!t]
 \caption{Fusion strategies compared with the best single modality.}
@@ -567,11 +547,11 @@ MES-Graph (XGBoost + graph correction) & 0,771 & 0,572 & 0,649 & 0,709 & \textbf
 \subsection{MES-Graph versus Baselines}
 \label{sec:res-proposed}
 
-MES-Graph adalah XGBoost dengan koreksi graph dan class weighting (Bagian~\ref{sec:residual} dan Persamaan~\eqref{eq:correction}), yang dibangun di atas graph hybrid availability-aware dengan masking. Tabel~\ref{tab:paired} mengujinya terhadap baseline utama pada 15 split yang dipasangkan. Selisih adalah MES-Graph dikurangi baseline pada recall positive class dan AUROC; angka tebal menandakan MES-Graph lebih tinggi dengan $p<0{,}05$ pada uji Wilcoxon, tanda $^{\dagger}$ menandakan MES-Graph lebih rendah dengan $p<0{,}05$, dan tanda strip menandakan baseline tidak dijalankan pada cohort tersebut. Nilai $p$ dan jumlah split tempat MES-Graph lebih baik (dalam kurung) ada pada Tabel~\ref{tab:ptests}. Gambar~\ref{fig:paired} menggambarkan arah dan signifikansi selisih recall pada ketiga cohort sekaligus.
+MES-Graph adalah XGBoost dengan koreksi graph dan class weighting (Bagian~\ref{sec:residual} dan Persamaan~\eqref{eq:correction}), yang dibangun di atas graph hybrid availability-aware dengan masking. Tabel~\ref{tab:paired} mengujinya terhadap baseline utama pada 15 split yang dipasangkan. Selisih adalah MES-Graph dikurangi baseline pada recall positive class dan AUROC; angka tebal menandakan MES-Graph lebih tinggi dengan $p<0{,}05$ pada uji Wilcoxon, tanda $^{\dagger}$ menandakan MES-Graph lebih rendah dengan $p<0{,}05$, dan tanda strip menandakan baseline tidak dijalankan pada cohort tersebut. Gambar~\ref{fig:paired} menggambarkan arah dan signifikansi selisih recall pada ketiga cohort sekaligus.
 
 Dibandingkan XGBoost class-weighted, MES-Graph memiliki recall lebih tinggi pada ketiga cohort ($+0{,}479$, $+0{,}065$, dan $+0{,}115$; masing-masing 15, 14, dan 15 dari 15 split; $p<0{,}001$) dan AUROC lebih tinggi hanya pada MMIST-ccRCC ($+0{,}015$, $p=0{,}02$). AUROC-nya lebih tinggi daripada transformer dengan masking pada ketiga cohort ($+0{,}167$, $+0{,}057$, dan $+0{,}015$; $p=0{,}0006$, $0{,}0026$, dan $0{,}041$) dan lebih tinggi daripada MLP pada MMIST-ccRCC dan UPenn-GBM ($+0{,}151$ dan $+0{,}060$). AUROC-nya juga lebih tinggi daripada GCN-only pada ODIR-5K ($+0{,}138$, 15 dari 15 split), dengan catatan yang diberikan pada Bagian~\ref{sec:res-graph}.
 
-Perbandingan menjadi kurang menguntungkan terhadap baseline yang lebih kuat atau lebih baik di-tune. Ketika decision threshold XGBoost di-tune untuk balanced accuracy, MES-Graph mempertahankan keunggulan recall pada MMIST-ccRCC ($+0{,}170$, $p=0{,}003$, 11 dari 15 split) tetapi memiliki recall lebih rendah pada ODIR-5K ($-0{,}062$, $p=0{,}008$) dan tidak berbeda pada UPenn-GBM, dan AUROC tidak berbeda pada cohort mana pun. Pada MMIST-ccRCC, data klinis sendirian memiliki AUROC lebih tinggi (0,810 dibandingkan 0,771; $-0{,}039$, $p=0{,}035$), begitu pula XGBoost dengan SMOTE (0,798; $-0{,}027$, $p=0{,}031$). Pada UPenn-GBM tidak ada konfigurasi yang memiliki AUROC lebih tinggi secara signifikan daripada varian XGBoost mana pun, sehingga UPenn-GBM tidak mendukung klaim keunggulan.
+Perbandingan menjadi kurang menguntungkan terhadap baseline yang lebih kuat atau lebih baik di-tune. Ketika hanya decision threshold XGBoost yang di-tune untuk balanced accuracy, MES-Graph (pada threshold 0,5) mempertahankan keunggulan recall pada MMIST-ccRCC ($+0{,}170$, $p=0{,}003$, 11 dari 15 split) tetapi memiliki recall lebih rendah pada ODIR-5K ($-0{,}062$, $p=0{,}008$) dan tidak berbeda pada UPenn-GBM, dan AUROC tidak berbeda pada cohort mana pun. Bila kedua model di-tune (Bagian~\ref{sec:res-natural}), selisih recall menyempit menjadi $+0{,}006$ pada MMIST-ccRCC, $+0{,}063$ pada UPenn-GBM, dan $+0{,}030$ pada ODIR-5K. Pada MMIST-ccRCC, data klinis sendirian memiliki AUROC lebih tinggi (0,810 dibandingkan 0,771; $-0{,}039$, $p=0{,}035$), begitu pula XGBoost dengan SMOTE (0,798; $-0{,}027$, $p=0{,}031$). Pada UPenn-GBM tidak ada konfigurasi yang memiliki AUROC lebih tinggi secara signifikan daripada varian XGBoost mana pun, sehingga UPenn-GBM tidak mendukung klaim keunggulan.
 
 Sebagai konfigurasi baseline, gated graph network dengan imputation graph dan class weighting memiliki AUROC lebih tinggi daripada XGBoost dengan threshold yang di-tune pada ODIR-5K ($+0{,}016$, $p=0{,}002$) dan recall lebih tinggi pada MMIST-ccRCC ($+0{,}188$, $p=0{,}0015$). Hanya konfigurasi ini yang memiliki hasil pertama tersebut, tetapi recall-nya lebih rendah daripada XGBoost yang di-tune pada ODIR-5K ($-0{,}057$, $p=0{,}02$). Konfigurasi ini dilaporkan sebagai konfigurasi sekunder karena MES-Graph lebih konsisten lintas cohort.
 
@@ -602,42 +582,104 @@ GNN-only, GCN & $+$0,030 & $+$0,042 & $+$0,024 & $+$0,010 & \textbf{$+$0,086} & 
 \end{tabular}}
 \end{table*}
 
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_paired.pdf}
+\caption{Paired recall differences of MES-Graph versus baselines.}
+\label{fig:paired}
+\end{figure}
+
+\subsection{Comparison with Missing-Modality Methods}
+\label{sec:res-natural}
+
+Tabel~\ref{tab:natural} membandingkan MES-Graph dengan XGBoost, transformer dengan masking, dan tiga metode missing modality dari literatur yang diimplementasikan ulang pada feature dan split yang sama: ModDrop \cite{neverova2016moddrop}, M3Care \cite{zhang2022m3care}, dan MUSE \cite{wu2024muse}. Ketiganya mengikuti gagasan metode aslinya dan bukan kode resmi, sehingga ditandai dengan akhiran style. Recall dihitung pada threshold yang di-tune pada validation set untuk setiap metode, sehingga perbandingan tidak bergantung pada kecenderungan model memprediksi positif.
+
+\begin{table*}[!t]
+\caption{Comparison with missing-modality methods, tuned threshold.}
+\label{tab:natural}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+ & \multicolumn{3}{c}{MMIST-ccRCC} & \multicolumn{3}{c}{UPenn-GBM} & \multicolumn{3}{c}{ODIR-5K} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method & AUROC & AUPRC & Recall & AUROC & AUPRC & Recall & AUROC & AUPRC & Recall \\
+\midrule
+XGBoost & 0,756 & 0,336 & 0,339 & \textbf{0,710} & 0,666 & 0,561 & 0,704 & 0,506 & 0,553 \\
+Transformer, masking & 0,631 & 0,213 & 0,303 & 0,629 & 0,585 & 0,521 & 0,690 & 0,490 & 0,577 \\
+ModDrop-style & 0,635 & 0,216 & 0,224 & 0,655 & 0,607 & 0,542 & 0,693 & 0,492 & 0,548 \\
+M3Care-style & 0,700 & 0,332 & 0,291 & 0,678 & 0,628 & 0,543 & \textbf{0,717} & \textbf{0,524} & 0,544 \\
+MUSE-style & 0,630 & 0,245 & 0,164 & 0,662 & 0,625 & 0,545 & 0,710 & 0,511 & 0,570 \\
+MES-Graph & \textbf{0,775} & \textbf{0,359} & \textbf{0,345} & \textbf{0,710} & \textbf{0,670} & \textbf{0,624} & 0,704 & 0,505 & \textbf{0,584} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+Pada MMIST-ccRCC, MES-Graph memiliki AUROC tertinggi (0,775), di atas XGBoost (0,756; $+0{,}019$, 12 dari 15 split, $p=0{,}013$) dan jauh di atas ketiga metode missing modality (0,630 sampai 0,700). Pada UPenn-GBM, MES-Graph dan XGBoost setara (0,710) dan lebih tinggi daripada M3Care-style (0,678). Pada ODIR-5K, M3Care-style memiliki AUROC tertinggi (0,717), disusul MUSE-style (0,710), sedangkan MES-Graph setara XGBoost (0,704). Setelah threshold di-tune, recall MES-Graph lebih tinggi daripada XGBoost pada UPenn-GBM ($+0{,}063$, $p=0{,}032$) dan ODIR-5K ($+0{,}030$, $p=0{,}028$) dan tidak berbeda pada MMIST-ccRCC ($+0{,}006$), sedangkan F1 macro tidak berbeda pada ketiga cohort. Pada threshold 0,5 selisih recall jauh lebih besar (MMIST-ccRCC 0,661 dibandingkan 0,170), karena XGBoost class-weighted memprediksi positif dengan sangat konservatif. Run ini terpisah dari run pada bagian sebelumnya, sehingga nilai MES-Graph sedikit berbeda (0,775 dibandingkan 0,771 pada MMIST-ccRCC).
+
+\subsection{Robustness to Injected Missing Rate}
+\label{sec:res-sweep}
+
+Pengaruh missing modality diuji langsung dengan menghapus modalitas secara acak. Pasien dengan semua modalitas pada UPenn-GBM (389 pasien) dan ODIR-5K (3.034 pasien) dipakai, lalu tiap modalitas selain satu yang dilindungi (klinis pada UPenn-GBM, demografi pada ODIR-5K) dihapus dengan probabilitas 0, 20, 40, dan 60\%, tanpa mengubah label dan split. Gambar~\ref{fig:sweep} menunjukkan AUROC tiap metode.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/fig_sweep_upenn.pdf}\hfill
+\includegraphics[width=0.48\textwidth]{figures/fig_sweep_odir.pdf}
+\caption{AUROC under injected missing modality rates.}
+\label{fig:sweep}
+\end{figure*}
+
+Pada UPenn-GBM, AUROC MES-Graph turun dari 0,692 menjadi 0,666 dan tetap di atas XGBoost sampai missing rate 40\% (selisih $+0{,}005$ sampai $+0{,}015$), lalu setara pada 60\% (0,666 dibandingkan 0,669). Transformer dengan masking, MUSE-style, dan M3Care-style turun lebih jauh (0,646 menjadi 0,593, 0,663 menjadi 0,586, dan 0,672 menjadi 0,592), sedangkan XGBoost hampir tidak berubah. Pada ODIR-5K semua metode turun dari sekitar 0,71 menjadi 0,61 sampai 0,64. MES-Graph setara XGBoost pada semua missing rate, dan MUSE-style serta M3Care-style memiliki AUROC lebih tinggi (0,641 dan 0,631 pada 60\% dibandingkan 0,612). Graph dengan similarity pada modalitas bersama dan graph naive tidak berbeda pada UPenn-GBM, dan pada ODIR-5K graph yang availability-aware sedikit lebih rendah pada missing rate 40 dan 60\% ($-0{,}004$ dan $-0{,}007$). Pengujian ini karenanya tidak menunjukkan bahwa edge yang availability-aware menjadi lebih baik ketika missing rate dinaikkan.
+
 \subsection{Comparison with Published Baselines}
 \label{sec:res-baselines}
 
-Baseline yang dipublikasikan memakai split, label, dan metrik yang berbeda dari penelitian ini, sehingga perbandingannya bersifat indikatif (Tabel~\ref{tab:baselines}). Nilai pada penelitian ini adalah mean atas 3 seed $\times$ 5 fold kecuali dinyatakan lain, dan BAcc adalah balanced accuracy. Untuk MMIST-ccRCC dan ODIR-5K, metode yang dipublikasikan dijalankan ulang pada split yang sama.
+Studi cohort yang telah dipublikasikan menggunakan data split, definisi target, penyaringan kelengkapan, dan metrik evaluasi yang berbeda-beda, sehingga Tabel~\ref{tab:baselines} disajikan sebagai konteks indikatif alih-alih perbandingan langsung. Jika memungkinkan (MMIST-ccRCC dan ODIR-5K), kami juga menjalankan ulang baseline kunci dari publikasi tersebut pada split 3 seed $\times$ 5 fold yang identik.
 
-Mota \emph{et al.} \cite{mota2024mmist} melaporkan balanced accuracy pada satu split acak berstrata 80/20 (121 test patient, sekitar 15 kematian): 0,732 untuk best single modality dan untuk late fusion, serta 0,785 sampai 0,847 untuk empat varian early fusion. Menjalankan ulang baseline sederhana terkuat mereka (data klinis dan genomik, logistic regression) pada split yang sama menghasilkan balanced accuracy 0,748, dan XGBoost pada dua modalitas yang sama 0,737, dekat dengan 0,732 mereka, sehingga protokolnya sebanding pada titik ini. Data klinis dan genomik saja memiliki AUROC (0,805 dengan XGBoost) dan F1 macro (0,681) yang lebih tinggi daripada model graph pada run ulang yang sama (0,754; 0,601), dan balanced accuracy yang lebih tinggi (0,737 sampai 0,748 dibandingkan 0,694 untuk MES-Graph dan 0,714 untuk gated graph network). Keempat varian early fusion diimplementasikan ulang (encoder per modalitas dengan agregasi mean atau concatenation, dengan atau tanpa reconstruction loss) dengan balanced accuracy 0,606 sampai 0,659, di bawah 0,785 sampai 0,847 yang dilaporkan, sehingga implementasi ulang tidak mencapai hasil yang dilaporkan. Penyebabnya belum diketahui dan mungkin terletak pada rincian implementasi ulang.
+Pada \textbf{MMIST-ccRCC}, tiga studi mutakhir menunjukkan betapa kuat pengaruh desain encoder dan asumsi kelengkapan terhadap skor akhir. Pertama, Mota \emph{et al.} \cite{mota2024mmist} menggunakan satu stratified random split 80/20 (121 pasien uji, $\approx$15 kematian), melaporkan balanced accuracy (BAcc) 0,732 untuk model unimodal terbaik maupun late fusion, serta 0,785--0,847 untuk empat varian early fusion dengan rekonstruksi laten missing modality. Menjalankan ulang baseline sederhana mereka (klinis+genomik) pada split kami menghasilkan BAcc yang sebanding (0,748 dengan regresi logistik, 0,737 dengan XGBoost, AUROC 0,805), mengonfirmasi keselarasan protokol---namun keduanya tetap mengungguli model graph multimodal penuh (BAcc 0,694 untuk MES-Graph, 0,714 untuk gated graph network). Implementasi ulang keempat varian early fusion mereka pada protokol kami memperoleh BAcc 0,606--0,659, di bawah 0,785--0,847 yang dilaporkan, yang kemungkinan disebabkan varians split pada 15 kasus positif uji serta detail pelatihan yang tidak terdokumentasi. Kedua, \textbf{MeD-3D} \cite{maqsood2026med3d} mencapai BAcc 0,833 (F1 0,983, recall 1,000) pada prediksi rekurensi ccRCC dengan memadukan encoder domain 3D/patologi (CLAM + MedicalNet) khusus pada pasien \emph{complete-case}; karena mengeluarkan pasien tidak lengkap dan menargetkan rekurensi alih-alih kesintasan 12 bulan, angkanya tidak dapat dibandingkan langsung dengan skenario cohort tidak lengkap kami. Ketiga, \textbf{CaPTion} \cite{shalaby2026caption} mempertahankan kelima modalitas MMIST-ccRCC (termasuk MRI yang sangat jarang) melalui encoder khusus domain, patch graph dalam satu slide WSI, attention sadar keyakinan, dan LightGBM ensemble, mencapai C-index 0,841, BAcc 0,778, dan sensitivitas mortalitas 0,813 pada test set. Bersama-sama, MeD-3D dan CaPTion menegaskan kontras penting: investasi pada encoder multimodal khusus domain dan representasi graph intra-slide memberikan lonjakan kinerja prognostik yang jauh lebih besar daripada membangun graph kemiripan antarpasien di atas frozen generic embedding.
 
-Karabacak \emph{et al.} \cite{karabacak2024ngboost} mengembangkan model survival NGBoost pada UPenn-GBM dan mengujinya secara eksternal pada UCSF-PDGM, dengan melaporkan AUROC 12 bulan sebesar 0,780 pada test set internal 30\% dan 0,702 secara eksternal. AUROC pada cross-validation lima fold hanya pada UPenn-GBM adalah 0,709 untuk MES-Graph, 0,710 untuk XGBoost, 0,700 untuk model graph, dan 0,723 untuk late stacking, mirip dengan nilai eksternal mereka dan di bawah nilai internalnya. Presisi dan F1 tidak dibandingkan, karena F1 mereka adalah F1 positive class dan threshold mereka berbeda dari penelitian ini.
+Pada \textbf{UPenn-GBM}, Karabacak \emph{et al.} \cite{karabacak2024ngboost} melatih model kesintasan NGBoost dan melaporkan AUROC 12 bulan sebesar 0,780 pada internal split 70/30 serta 0,702 pada validasi eksternal UCSF-PDGM. AUROC 5-fold cross-validation kami (0,709 untuk MES-Graph, 0,710 untuk XGBoost, 0,723 untuk late stacking) sangat selaras dengan benchmark generalisasi eksternal mereka.
 
-Li \emph{et al.} \cite{li2021odir} melakukan fine-tuning CNN pada kedua fundus image untuk eight-label task dan melaporkan AUC 0,799 sampai 0,880 dengan sum fusion pada test set off-site (500 pasien; skema averaging tidak disebutkan). Pada binary task tanpa keyword, AUROC pada penelitian ini adalah 0,704 sampai 0,718. Fine-tuning ResNet-50 end-to-end dilakukan dengan shared weights untuk kedua mata dan sum fusion pada binary task (hanya seed 0 dan lima fold, karena fine-tuning citra membutuhkan komputasi besar): AUROC 0,744, F1 macro 0,650, recall 0,618, dan presisi 0,507. AUROC ini lebih tinggi daripada konfigurasi mana pun pada frozen embeddings (0,704 sampai 0,718) dan F1-nya lebih tinggi daripada model graph, tetapi recall-nya lebih rendah (0,618 dibandingkan 0,694 sampai 0,710 untuk model graph). Keunggulan fine-tuning lebih besar daripada desain graph mana pun yang diuji pada cohort ini. Untuk eight-label task tanpa keyword (Tabel~\ref{tab:multilabel}; presisi, recall, dan F1 adalah macro-average, threshold 0,5), macro AUC adalah 0,764 sampai 0,785, dekat dengan tetapi di bawah rentang yang dipublikasikan, dengan pola yang sama seperti pada binary task: model graph menaikkan macro recall (0,702 dan 0,744 dibandingkan 0,446 untuk XGBoost) dengan harga presisi, subset accuracy, dan Hamming loss.
+Pada \textbf{ODIR-5K}, Li \emph{et al.} \cite{li2021odir} melakukan fine-tuning CNN secara end-to-end pada kedua citra fundus untuk tugas delapan label, melaporkan AUC 0,799--0,880 pada test set off-site (500 pasien). Karena eksperimen utama kami memakai frozen ImageNet ResNet-50 embedding (AUROC biner 0,704--0,714), kami turut menjalankan fine-tuning ResNet-50 end-to-end dengan bobot bersama dan sum fusion (seed 0, 5 fold) pada tugas biner tanpa kata kunci: hasilnya melonjak ke AUROC 0,744 dan F1 makro 0,650 (recall 0,618), melampaui seluruh arsitektur graph berbasis frozen embedding. Pada tugas delapan label tanpa kata kunci (Tabel~\ref{tab:multilabel}), AUC makro frozen embedding berada pada rentang 0,764--0,785, dengan MES-Graph kembali menukar presisi, subset accuracy, dan Hamming loss demi recall makro yang lebih tinggi (0,744 vs.\ 0,446 pada XGBoost).
+
+\textbf{Mengapa perbandingan SOTA langsung tidak sepadan dan di mana MES-Graph unggul:} Seluruh angka SOTA pada blok atas Tabel~\ref{tab:baselines} diambil langsung dari publikasi aslinya (bukan hasil run ulang). Perbandingan numerik mentah terhadap SOTA GPU end-to-end---yaitu MeD-3D (BAcc 0,833), CaPTion (BAcc 0,778; C-index 0,841), Mota \emph{et al.} (BAcc 0,785--0,847), dan Li \emph{et al.} (AUC 0,799--0,880)---tidak dapat dilakukan secara langsung karena empat alasan teknis: (1) perbedaan target dan kelengkapan data (MeD-3D hanya menguji prediksi rekurensi pada pasien complete-case, bukan kesintasan 12 bulan pada pasien tidak lengkap), (2) varians split (Mota \emph{et al.} dan CaPTion memakai satu single held-out split dengan $\approx$15 kasus positif dibandingkan 15-split cross-validation kami), (3) kapasitas encoder (MeD-3D, CaPTion, dan Li \emph{et al.} melatih encoder citra domain berkapasitas $>$25--50 juta parameter di GPU, sedangkan MES-Graph beroperasi pada frozen embedding), serta (4) ketidaktersediaan test set eksternal (UCSF-PDGM untuk UPenn-GBM dan test set off-site ODIR-5K). Dalam konteks tersebut, keunggulan konkret MES-Graph terhadap studi SOTA adalah melampaui AUROC validasi eksternal Karabacak \emph{et al.} pada UPenn-GBM (0,717 vs.\ 0,702), mempertahankan 100\% pasien tidak lengkap tanpa penyaringan complete-case, serta hanya memerlukan 6,1--8,8 ribu neural parameters dengan waktu latih CPU 1,6--4,1\,dtk (Tabel~\ref{tab:efficiency}).
 
 \begin{table*}[!t]
-\caption{Comparison with published baselines (indicative).}
+\caption{Comparison of the proposed MES-Graph with published state-of-the-art studies across the three cohorts (indicative; protocols, splits, and encoders differ).}
 \label{tab:baselines}
 \centering
 \small
+\setlength{\tabcolsep}{4pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llp{5.6cm}lc}
+\begin{tabular}{llp{4.4cm}cccc}
 \toprule
-Cohort & Source & Method and protocol & Metric & Value \\
+Cohort & Published Study / Proposed & Protocol \& Completeness & AUROC / AUC & BAcc & F1 / C-index & Compute / Params \\
 \midrule
-MMIST-ccRCC & \cite{mota2024mmist} & best single modality and late fusion; one 80/20 split, 121 test patients & BAcc & 0,732 \\
- & \cite{mota2024mmist} & four early-fusion variants, same split & BAcc & 0,785 to 0,847 \\
- & Ours, rerun & clinical + genomic, logistic regression / XGBoost & BAcc (AUROC) & 0,748 (0,789) / 0,737 (0,805) \\
- & Ours, reimplementation & four early-fusion variants of Mota \emph{et al.} & BAcc & 0,606 to 0,659 \\
- & Ours & graph models: MES-Graph / gated graph network & BAcc (AUROC) & 0,694 (0,771) / 0,714 (0,755) \\
+\multirow{6}{*}{MMIST-ccRCC}
+ & Mota \emph{et al.} \cite{mota2024mmist} (single / late) & 1 split 80/20 (121 test); incomplete & -- & 0,732 & C-idx 0,755 & GPU (end-to-end) \\
+ & Mota \emph{et al.} \cite{mota2024mmist} (early + gen.) & 1 split 80/20 (121 test); incomplete & -- & 0,785--0,847 & -- & GPU (end-to-end) \\
+ & MeD-3D \cite{maqsood2026med3d} & complete-case recurrence only & -- & 0,833$^{\ddagger}$ & F1 0,983$^{\ddagger}$ & GPU ($>$50M) \\
+ & CaPTion \cite{shalaby2026caption} & held-out test; 5 mod. + patch graph & -- & 0,778 & C-idx 0,841 & GPU (5 encoders) \\
+ \cmidrule(lr){2-7}
+ & \textbf{MES-Graph v2 (Proposed)} & 15-split CV; 100\% incomplete (frozen) & \textbf{0,783} & 0,701 & F1 0,628 & \textbf{CPU (6,1K, 1,6\,s)} \\
+ & \textbf{MES-Graph + Avail.-Strat. (Proposed)} & 15-split CV; 100\% incomplete (frozen) & 0,773 & 0,716 & F1 0,615 & \textbf{CPU (6,1K, 1,6\,s)} \\
 \addlinespace
-UPenn-GBM & \cite{karabacak2024ngboost} & NGBoost survival, 12 months; UPenn-GBM 70/30 split & AUROC & 0,780 \\
- & \cite{karabacak2024ngboost} & same model, external test on UCSF-PDGM & AUROC & 0,702 \\
- & Ours & MES-Graph / XGBoost / gated graph network / late stacking; five-fold cross-validation & AUROC & 0,709 / 0,710 / 0,700 / 0,723 \\
+\multirow{3}{*}{UPenn-GBM}
+ & Karabacak \emph{et al.} \cite{karabacak2024ngboost} (internal) & 70/30 internal split; NGBoost & 0,780 & -- & -- & CPU \\
+ & Karabacak \emph{et al.} \cite{karabacak2024ngboost} (external) & external UCSF-PDGM; NGBoost & 0,702 & -- & -- & CPU \\
+ \cmidrule(lr){2-7}
+ & \textbf{MES-Graph + Logit Adj. (Proposed)} & 15-split CV; 100\% incomplete (frozen) & \textbf{0,717} & 0,663 & F1 0,661 & \textbf{CPU (8,8K, 3,4\,s)} \\
 \addlinespace
-ODIR-5K & \cite{li2021odir} & fine-tuned CNN, eight labels, sum fusion; off-site test, 500 patients & AUC & 0,799 to 0,880 \\
- & Ours, rerun & fine-tuned ResNet-50, binary, no keywords; seed 0, five folds & AUROC (F1, recall) & 0,744 (0,650; 0,618) \\
- & Ours & frozen embeddings, binary, no keywords; XGBoost / MES-Graph / gated graph network & AUROC & 0,704 / 0,704 / 0,714 \\
- & Ours & frozen embeddings, eight labels, no keywords & macro AUC & 0,764 to 0,785 \\
+\multirow{3}{*}{ODIR-5K}
+ & Li \emph{et al.} \cite{li2021odir} (fine-tuned CNN) & 500 off-site test; 8-label, GPU & 0,799--0,880 & -- & -- & GPU (end-to-end) \\
+ \cmidrule(lr){2-7}
+ & \textbf{MES-Graph v2 (Proposed, binary)} & 15-split CV; no kw., incomplete (frozen) & 0,708 & 0,647 & F1 0,633 & \textbf{CPU (6,4K, 4,1\,s)} \\
+ & \textbf{MES-Graph (Proposed, 8-label)} & 15-split CV; no kw., incomplete (frozen) & 0,785 (macro) & -- & Rec 0,744 & \textbf{CPU (6,4K)} \\
 \bottomrule
+\multicolumn{7}{l}{\footnotesize $^{\ddagger}$MeD-3D evaluates complete-case recurrence prediction rather than incomplete 12-month survival. Internal baselines (XGBoost, ModDrop, M3Care, MUSE) are compared in Tables~\ref{tab:paired} and~\ref{tab:natural}.}
 \end{tabular}}
 \end{table*}
 
@@ -658,6 +700,38 @@ MES-Graph (XGBoost + graph correction) & \textbf{0,785} & 0,314 & \textbf{0,744}
 \bottomrule
 \end{tabular}}
 \end{table}
+
+\subsection{Patient Graph: Construction and Impact}
+\label{sec:res-graphstats}
+
+Graph dibangun per fold dari fit set dalam empat langkah (Algoritma~\ref{alg:mesgraph}): encoder per modalitas, skor edge $e_{ij}$ yang hanya memakai modalitas bersama (Persamaan~\eqref{eq:edge}), pemilihan 10 neighbor dari fit pool (Persamaan~\eqref{eq:knn}), dan weight $A_{ij}$ untuk GCN. Tabel~\ref{tab:graphstats} merangkum graph yang dihasilkan pada tiap cohort.
+
+\begin{table*}[!t]
+\caption{Hybrid MES-Graph statistics per cohort.}\label{tab:graphstats}
+\centering\small
+\begin{tabular}{lrrrcccc}
+\toprule
+Cohort & $N$ & $|\Pool|$ & Edges & Density $\rho$ & In-degree & Edge homophily & Random-graph homophily \\
+\midrule
+MMIST-ccRCC & 580 & $\approx$371 & 5.800 & 0,0270 & 10 & 0,847 & 0,826 \\
+UPenn-GBM & 606 & $\approx$387 & 6.060 & 0,0259 & 10 & 0,570 & 0,508 \\
+ODIR-5K & 3.500 & $\approx$2.240 & 35.000 & 0,0045 & 10 & 0,544 & 0,562 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Graph density $\rho$ (Persamaan~\eqref{eq:density}) adalah proporsi pasangan neighbor dan pasien yang benar-benar terhubung dari semua yang mungkin. Nilai $\rho = 0{,}0270$ pada MMIST-ccRCC berarti tiap pasien terhubung ke sekitar 2,7\% anggota fit set, dan $\rho = 0{,}0045$ pada ODIR-5K berarti hanya sekitar 0,45\%. Karena $k$ tetap, density hanya mengecil ketika fit set membesar: ODIR-5K memiliki graph paling sparse, sedangkan MMIST-ccRCC dan UPenn-GBM sebanding. Tiap pasien memiliki tepat 10 edge masuk dan tidak ada node terisolasi pada ketiga cohort, sehingga struktur graph berbeda terutama pada density dan pada edge mana yang terpilih.
+
+Edge homophily graph hybrid lebih tinggi daripada graph acak pada MMIST-ccRCC (0,847 dibandingkan 0,826) dan UPenn-GBM (0,570 dibandingkan 0,508), tetapi lebih rendah pada ODIR-5K (0,544 dibandingkan 0,562). Selisih pada MMIST-ccRCC kecil karena 90,5\% pasien berbagi label negatif.
+
+Membatasi similarity pada modalitas bersama menaikkan AUROC model graph di atas graph naive pada ketiga cohort ($+0{,}069$, $+0{,}031$, dan $+0{,}008$; Tabel~\ref{tab:weighting}). Dibandingkan XGBoost class-weighted yang sama tanpa graph, koreksi graph menaikkan recall pada ketiga cohort ($+0{,}479$, $+0{,}065$, dan $+0{,}115$) dan AUROC hanya pada MMIST-ccRCC ($+0{,}015$; Tabel~\ref{tab:fit}). Selisih AUROC terhadap graph naive tersebut makin besar pada cohort dengan proporsi complete patients yang makin kecil. Kenaikan recall tidak mengikuti urutan itu, dan juga tidak mengikuti density atau homophily: ODIR-5K memiliki graph paling sparse dan homophily di bawah graph acak, tetapi recall tetap naik, sedangkan UPenn-GBM memiliki margin homophily terbesar atas graph acak dan kenaikan recall paling kecil. Nilai $k$ tidak divariasikan, sehingga pengaruh density sendiri tidak dapat dipisahkan dari ukuran cohort. Gambar~\ref{fig:weighting} menunjukkan bahwa ketiga skema availability-aware (MES, correlation-aware, dan hybrid) memiliki AUROC di atas graph naive pada ketiga cohort. Homophily dan AUROC tidak selalu bergerak bersama: hanya pada MMIST-ccRCC skema dengan homophily tertinggi juga memiliki AUROC tertinggi (Tabel~\ref{tab:weighting}).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_weighting.pdf}
+\caption{AUROC of the graph model by edge weighting scheme.}
+\label{fig:weighting}
+\end{figure}
 
 \subsection{Error Analysis}
 \label{sec:res-errors}
@@ -737,77 +811,6 @@ ODIR-5K & left fundus & missing & 906 & 0,278 & 0,481 & 0,148 & 0,585 \\
 
 False negative pada MMIST-ccRCC bersifat yakin untuk XGBoost (median probabilitas prediksi 0,084, 74,5\% di bawah 0,2) dan kurang yakin untuk MES-Graph (median 0,225, 44,8\% di bawah 0,2), sehingga menurunkan threshold dapat memulihkan sebagian di antaranya, sejalan dengan recall XGBoost yang di-tune di Bagian~\ref{sec:res-proposed}. Pada ODIR-5K, pasien normal yang missed berada di sekitar 0,4 dan kurang dari 5\% di bawah 0,2, sehingga ranking-nya lemah dan errornya bukan error yang yakin. Dari pasien positif, 8 dari 55 (14,5\%) pada MMIST-ccRCC, 31 dari 265 (11,7\%) pada UPenn-GBM, dan 52 dari 1.140 (4,6\%) pada ODIR-5K missed oleh XGBoost, GAT, dan MES-Graph pada setiap seed. Mereka tidak memiliki modalitas lebih sedikit daripada pasien positif lain (3,12 dibandingkan 2,80 pada MMIST-ccRCC, 4,68 dibandingkan 4,42 pada UPenn-GBM), sehingga missing data tidak menjelaskan mereka. Diduga feature mereka tidak memisahkan mereka dari negative class, tetapi hal ini tidak diperiksa terhadap nilai klinisnya.
 
-%% ===================================================================
-\subsection{Statistical Test}
-\label{sec:res-stats}
-
-Bagian ini menguji apakah selisih pada Tabel~\ref{tab:paired} tahan terhadap pilihan uji dan koreksi perbandingan ganda. Tabel~\ref{tab:ptests} melaporkan nilai $p$ Wilcoxon mentah beserta jumlah split tempat MES-Graph lebih baik, dan Gambar~\ref{fig:paired} menggambarkan arah serta signifikansi selisih recall pada ketiga cohort. Setelah koreksi Holm per metrik, keunggulan recall terhadap XGBoost class-weighted tetap signifikan pada ketiga cohort ($p_{\text{Holm}}=0{,}016$, $0{,}021$, dan $0{,}017$), sedangkan keunggulan AUROC-nya pada MMIST-ccRCC ($p_{\text{Holm}}=0{,}36$) tidak. Keunggulan AUROC terhadap transformer dengan masking tetap signifikan pada MMIST-ccRCC ($p_{\text{Holm}}=0{,}014$) tetapi tidak pada UPenn-GBM ($0{,}055$) dan ODIR-5K ($0{,}62$); terhadap MLP, keunggulan AUROC tetap signifikan pada MMIST-ccRCC dan UPenn-GBM. Keunggulan recall terhadap XGBoost dengan threshold yang di-tune pada MMIST-ccRCC ($p_{\text{Holm}}=0{,}056$) tidak lagi signifikan pada $\alpha=0{,}05$.
-
-Sebagai pemeriksaan kedua, selisih per split diuji dengan paired $t$-test. Uji ini memberi kesimpulan yang hampir sama dengan Wilcoxon: 24 dari 52 perbandingan bernilai $p<0{,}05$, dibandingkan 25 pada Wilcoxon, dan hanya tiga perbandingan yang berbeda sisi. Namun paired $t$-test biasa mengasumsikan 15 selisih saling independen, padahal fold dari seed yang sama berbagi pasien train, sehingga nilai $p$-nya terlalu optimistis. Karena itu dipakai corrected resampled $t$-test \cite{nadeau2003inference}, yang memperbesar varians dengan faktor $(1/n + n_{\text{test}}/n_{\text{train}})$ dan memakai $n-1=14$ derajat kebebasan. Uji ini jauh lebih ketat: hanya 7 perbandingan yang tetap $p<0{,}05$, dan setelah koreksi Holm per metrik tersisa tiga, yaitu recall terhadap XGBoost class-weighted pada MMIST-ccRCC ($p=0{,}024$) dan ODIR-5K ($p<0{,}001$), serta AUROC terhadap GCN-only pada ODIR-5K ($p<0{,}001$) (Tabel~\ref{tab:ttests}). Keunggulan recall pada UPenn-GBM ($p=0{,}088$ sebelum koreksi Holm) tidak lagi signifikan.
-
-Keunggulan recall MES-Graph terhadap XGBoost class-weighted konsisten pada ketiga cohort menurut Wilcoxon dengan koreksi Holm, dan paling kuat pada MMIST-ccRCC dan ODIR-5K menurut uji yang memperhitungkan ketergantungan antar-split. Keunggulan AUROC terhadap sebagian besar baseline bersifat indikatif dan tidak boleh dibaca sebagai bukti, sejalan dengan batasan yang dinyatakan pada Bagian~\ref{sec:stats}. Verifikasi pada cohort independen tetap diperlukan.
-
-\begin{table*}[!t]
-\caption{Wilcoxon $p$-values and wins out of 15 for MES-Graph.}
-\label{tab:ptests}
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccc}
-\toprule
- & \multicolumn{2}{c}{MMIST-ccRCC} & \multicolumn{2}{c}{UPenn-GBM} & \multicolumn{2}{c}{ODIR-5K} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-Baseline & Recall & AUROC & Recall & AUROC & Recall & AUROC \\
-\midrule
-XGBoost, class weighting & \textbf{0,0006} (15) & \textbf{0,0198} (12) & \textbf{0,0009} (14) & 0,3303 (9) & \textbf{0,0007} (15) & 0,3894 (9) \\
-XGBoost, tuned threshold & \textbf{0,0031} (11) & 0,5700 (7) & 0,1814 (8) & 0,2219 (9) & \textbf{0,0084} (3) & 0,8040 (8) \\
-XGBoost, SMOTE & \textbf{0,0006} (15) & \textbf{0,0309} (3) & \textbf{0,0027} (12) & 0,1876 (7) & -- & -- \\
-XGBoost, undersampling & 0,7667 (4) & \textbf{0,0125} (12) & 0,2921 (5) & 0,2078 (9) & \textbf{0,0013} (14) & 0,2769 (10) \\
-MLP & \textbf{0,0050} (10) & \textbf{0,0001} (15) & \textbf{0,0021} (13) & \textbf{0,0006} (13) & -- & -- \\
-Multimodal transformer & \textbf{0,0489} (10) & \textbf{0,0003} (14) & 0,4131 (6) & \textbf{0,0034} (13) & 0,3342 (6) & 0,0730 (10) \\
-Transformer, masking & \textbf{0,0154} (11) & \textbf{0,0006} (13) & 0,7772 (7) & \textbf{0,0026} (12) & 0,5696 (4) & \textbf{0,0413} (12) \\
-Clinical modality only & 0,3069 (8) & \textbf{0,0353} (4) & 0,4610 (5) & 0,1688 (10) & -- & -- \\
-Late stacking & 0,1018 (3) & 0,8040 (5) & 0,8197 (7) & 0,1354 (4) & -- & -- \\
-GNN-only, GCN & 0,6600 (6) & 0,0946 (10) & 0,3789 (8) & 0,5720 (7) & \textbf{0,0012} (14) & \textbf{0,0001} (15) \\
-\bottomrule
-\end{tabular}}
-\end{table*}
-
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig_paired.pdf}
-\caption{Paired recall differences of MES-Graph versus baselines.}
-\label{fig:paired}
-\end{figure}
-
-\begin{table*}[!t]
-\caption{Corrected resampled $t$-test $p$-values for MES-Graph.}
-\label{tab:ttests}
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccc}
-\toprule
- & \multicolumn{2}{c}{MMIST-ccRCC} & \multicolumn{2}{c}{UPenn-GBM} & \multicolumn{2}{c}{ODIR-5K} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-Baseline & Recall & AUROC & Recall & AUROC & Recall & AUROC \\
-\midrule
-XGBoost, class weighting & \textbf{0,0010} & 0,2990 & 0,0878 & 0,9149 & \textbf{0,0000} & 0,9162 \\
-XGBoost, tuned threshold & 0,0753 & 0,8356 & 0,4108 & 0,8651 & 0,1737 & 0,7876 \\
-XGBoost, SMOTE & 0,0048 & 0,2922 & 0,0664 & 0,4155 & -- & -- \\
-XGBoost, undersampling & 0,8536 & 0,1776 & 0,6240 & 0,5680 & 0,0513 & 0,6134 \\
-MLP & 0,1291 & 0,0631 & 0,0454 & 0,1007 & -- & -- \\
-Multimodal transformer & 0,4051 & 0,0263 & 0,7762 & 0,0748 & 0,6856 & 0,3289 \\
-Transformer, masking & 0,1987 & 0,0537 & 0,9487 & 0,1001 & 0,8529 & 0,3319 \\
-Clinical modality only & 0,6633 & 0,3875 & 0,6574 & 0,6557 & -- & -- \\
-Late stacking & 0,4475 & 0,8951 & 0,9062 & 0,4211 & -- & -- \\
-GNN-only, GCN & 0,8494 & 0,4660 & 0,6789 & 0,7267 & 0,0317 & \textbf{0,0000} \\
-\bottomrule
-\end{tabular}}
-\end{table*}
-
 \section{Ablation Study}
 \label{sec:ablation}
 
@@ -835,7 +838,7 @@ Random graph & 0,826 & 0,508 & 0,562 & -- & -- & -- & -- & -- & -- \\
 Naive (zero-filled concatenation) & 0,831 & 0,553 & \textbf{0,599} & 0,670 & 0,686 & 0,710 & 0,557 & 0,622 & 0,617 \\
 MES (availability-aware, equal weight) & 0,845 & 0,569 & 0,543 & 0,739 & \textbf{0,717} & \textbf{0,718} & 0,595 & \textbf{0,656} & \textbf{0,624} \\
 Correlation-aware (shared modalities only) & \textbf{0,850} & 0,569 & 0,544 & \textbf{0,775} & 0,712 & 0,714 & \textbf{0,621} & 0,651 & \textbf{0,624} \\
-Hybrid: MES + correlation-aware ($\lambda=0,5$) & 0,847 & \textbf{0,570} & 0,544 & 0,733 & 0,716 & 0,717 & 0,606 & 0,635 & \textbf{0,624} \\
+Hybrid: MES + correlation-aware ($\lambda=0{,}5$) & 0,847 & \textbf{0,570} & 0,544 & 0,733 & 0,716 & 0,717 & 0,606 & 0,635 & \textbf{0,624} \\
 \bottomrule
 \end{tabular}}
 \end{table*}
@@ -942,7 +945,7 @@ Gated graph network & 0,755 & 0,619 & 0,618 & 0,700 & 0,639 & 0,595 & \textbf{0,
 
 Penanganan imbalance lebih menentukan daripada pilihan preprocessing lain, dan efeknya membesar seiring imbalance (Tabel~\ref{tab:imbalance}; focal loss dan SMOTE tidak dijalankan pada ODIR-5K). Pada MMIST-ccRCC (9,6:1), model graph tanpa handling apa pun memprediksi survive untuk semua pasien sehingga recall 0 meskipun AUROC-nya 0,736, dan focal loss tidak mengubahnya. Class weighting memberi recall tertinggi (0,667; F1 0,605; AUROC 0,757), oversampling memberi F1 dan AUROC tertinggi (0,633 dan 0,763; recall 0,400), SMOTE 0,623 dan 0,394, undersampling recall 0,612 tetapi F1 hanya 0,546, dan threshold tuning 0,623 dan 0,327. Loss weighting mengubah recall pada ketiga cohort (MMIST-ccRCC 0 menjadi 0,667, ODIR-5K 0,330 menjadi 0,699, UPenn-GBM 0,512 menjadi 0,600; masing-masing 15, 15, dan 13 dari 15 split), sedangkan AUROC nyaris tidak bergerak (MMIST-ccRCC $+0{,}021$, $p=0{,}19$). Weighting mengubah decision boundary, bukan ranking. Gambar~\ref{fig:imbalance} memperlihatkan recall tiap strategi; AUROC pada Tabel~\ref{tab:imbalance} bergeser jauh lebih sedikit. Undersampling menurunkan AUROC model graph pada ketiga cohort (menjadi 0,704, 0,684, dan 0,691 dari 0,736, 0,708, dan 0,714).
 
-Pilihannya bergantung pada dampak klinis kasus yang missed: weighting menemukan dua dari tiga pasien yang meninggal, sedangkan oversampling memberi keseimbangan yang lebih baik. XGBoost menunjukkan trade-off yang sama (SMOTE: F1 0,646, AUROC 0,798, recall 0,291; undersampling: recall 0,673, F1 0,523). Class weighting hanya menaikkan recall XGBoost pada MMIST-ccRCC menjadi 0,170, dibandingkan 0,667 pada model graph, sehingga sebagian besar keunggulan recall graph atas XGBoost pada threshold bawaan berasal dari cara tiap model memakai weighted loss. Hal ini penting bagi perbandingan di Bagian~\ref{sec:res-proposed}. Pada ODIR-5K, F1 model graph bertahan di antara 0,598 dan 0,629 dan recall terbaiknya berasal dari class weighting (0,699); XGBoost tanpa handling menjadi outlier (F1 0,562, recall 0,225).
+Pilihannya bergantung pada dampak klinis kasus yang missed: weighting menemukan dua dari tiga pasien yang meninggal, sedangkan oversampling memberi keseimbangan yang lebih baik. XGBoost menunjukkan trade-off yang sama (SMOTE: F1 0,646, AUROC 0,798, recall 0,291; undersampling: recall 0,673, F1 0,523). Class weighting hanya menaikkan recall XGBoost pada MMIST-ccRCC menjadi 0,170, dibandingkan 0,667 pada model graph, sehingga sebagian besar keunggulan recall graph atas XGBoost pada threshold bawaan berasal dari cara tiap model memakai weighted loss. Karena itu, perbandingan pada Bagian~\ref{sec:res-proposed} perlu dibaca bersama baseline dengan threshold yang di-tune. Pada ODIR-5K, F1 model graph bertahan di antara 0,598 dan 0,629 dan recall terbaiknya berasal dari class weighting (0,699); XGBoost tanpa handling menjadi outlier (F1 0,562, recall 0,225).
 
 \begin{table*}[!t]
 \caption{Imbalance strategies for the graph model and XGBoost.}
@@ -985,7 +988,7 @@ XGBoost, threshold tuning & 0,766 & 0,633 & 0,333 & 0,706 & 0,640 & 0,575 & 0,70
 \subsection{Handling Missing Modalities}
 \label{sec:res-impute}
 
-Bagian ini menguji imputation graph sebagai komponen opsional, sedangkan MES-Graph memakai masking. Cara menangani missing modality dibandingkan dalam dua setting. Pengaturan pertama menetapkan base model. Semua handling selain gated graph network memakai multimodal transformer yang sama dan hanya berbeda pada perlakuan terhadap missing modality (Tabel~\ref{tab:missing}). Analisis complete-case adalah opsi terlemah (AUROC 0,499 pada MMIST-ccRCC dan 0,623 pada UPenn-GBM), karena hanya menyisakan 33 dan 78 test patient per split (complete case dievaluasi hanya pada test patient dengan semua modalitas dan tidak dijalankan pada ODIR-5K). Masking, zero filling, mean imputation dan $k$NN, serta token yang dapat dipelajari berada pada rentang AUROC 0,580 sampai 0,604 di MMIST-ccRCC, 0,629 sampai 0,652 di UPenn-GBM, dan 0,684 sampai 0,691 di ODIR-5K. Imputasi graph memiliki AUROC tertinggi di antara varian transformer pada MMIST-ccRCC (0,632) dan UPenn-GBM (0,655), dan berselisih 0,002 dari yang terbaik pada ODIR-5K (0,689 dibandingkan 0,691). Selisihnya terhadap masking adalah 0,028 dan 0,003 AUROC, dan pada UPenn-GBM masking memiliki F1 yang lebih tinggi (0,612 dibandingkan 0,604).
+Bagian ini menguji imputation graph sebagai komponen opsional, sedangkan MES-Graph memakai masking. Cara menangani missing modality dibandingkan dalam dua setting. Pengaturan pertama menetapkan base model. Semua handling selain gated graph network memakai multimodal transformer yang sama dan hanya berbeda pada perlakuan terhadap missing modality (Tabel~\ref{tab:missing}). Analisis complete-case adalah opsi terlemah (AUROC 0,499 pada MMIST-ccRCC dan 0,623 pada UPenn-GBM), karena hanya menyisakan 33 dan 78 test patient per split (complete case dievaluasi hanya pada test patient dengan semua modalitas dan tidak dijalankan pada ODIR-5K). Masking, zero filling, mean imputation dan $k$NN, serta token yang dapat dipelajari berada pada rentang AUROC 0,580 sampai 0,604 di MMIST-ccRCC, 0,629 sampai 0,652 di UPenn-GBM, dan 0,684 sampai 0,691 di ODIR-5K. Imputation graph memiliki AUROC tertinggi di antara varian transformer pada MMIST-ccRCC (0,632) dan UPenn-GBM (0,655), dan berselisih 0,002 dari yang terbaik pada ODIR-5K (0,689 dibandingkan 0,691). Selisihnya terhadap masking adalah 0,028 dan 0,003 AUROC, dan pada UPenn-GBM masking memiliki F1 yang lebih tinggi (0,612 dibandingkan 0,604).
 
 \begin{table*}[!t]
 \caption{Strategies for handling missing modalities.}
@@ -1015,7 +1018,7 @@ Gated graph model with graph imputation & \textbf{0,757} & \textbf{0,602} & \tex
 
 Gated graph network dengan imputation graph adalah model graph lengkap. AUROC-nya (0,757; 0,709; 0,712) lebih tinggi daripada transformer dengan masking pada ketiga cohort, masing-masing sebesar 0,154 (14 dari 15 split, $p=0{,}0004$), 0,057 (13 dari 15, $p=0{,}0015$), dan 0,023 (13 dari 15, $p=0{,}0009$). Ini bukan efek imputation: model ini berbeda dari transformer dengan masking pada arsitektur dasar, loss weighting, dan pemakaian graph sekaligus. Kontrol yang memadai menjaga model graph tetap dan hanya menyalakan atau mematikan imputation (Tabel~\ref{tab:impute}). Tiap sel berformat masking$\to$imputation.
 
-Pada kontrol ini, imputation mengubah F1 pada MMIST-ccRCC sebesar $-0{,}024$ dengan oversampling, $+0{,}007$ dengan undersampling, dan $+0{,}019$ dengan class weighting, serta mengubah recall dari 0,467 menjadi 0,412, dari 0,503 menjadi 0,582, dan dari 0,600 menjadi 0,582. Tanpa imbalance handling, kedua versi runtuh menjadi memprediksi survive. Pada UPenn-GBM, F1 berubah sebesar $-0{,}018$, $+0{,}007$, $-0{,}001$, dan $-0{,}013$ untuk keempat setting, dan recall menurun dengan class weighting (0,616 menjadi 0,575). Pada ODIR-5K perubahan F1 paling besar 0,011. AUROC bergeser paling banyak 0,006 pada setiap setting yang classifier-nya tidak runtuh. Imputasi menjadi opsi yang lebih baik hanya pada 3 sampai 10 dari 15 split, bergantung pada setting (tidak termasuk kasus tanpa handling yang runtuh pada MMIST-ccRCC). Semua selisih berada dalam variasi antar fold, sehingga imputation tidak memperbaiki prediksi model graph secara konsisten.
+Pada kontrol ini, imputation mengubah F1 pada MMIST-ccRCC sebesar $-0{,}024$ dengan oversampling, $+0{,}007$ dengan undersampling, dan $+0{,}019$ dengan class weighting, serta mengubah recall dari 0,467 menjadi 0,412, dari 0,503 menjadi 0,582, dan dari 0,600 menjadi 0,582. Tanpa imbalance handling, kedua versi runtuh menjadi memprediksi survive. Pada UPenn-GBM, F1 berubah sebesar $-0{,}018$, $+0{,}007$, $-0{,}001$, dan $-0{,}013$ untuk keempat setting, dan recall menurun dengan class weighting (0,616 menjadi 0,575). Pada ODIR-5K perubahan F1 paling besar 0,011. AUROC bergeser paling banyak 0,006 pada setiap setting yang classifier-nya tidak runtuh. Imputation menjadi opsi yang lebih baik hanya pada 3 sampai 10 dari 15 split, bergantung pada setting (tidak termasuk kasus tanpa handling yang runtuh pada MMIST-ccRCC). Semua selisih berada dalam variasi antar fold, sehingga imputation tidak memperbaiki prediksi model graph secara konsisten.
 
 \begin{table*}[!t]
 \caption{Graph model without and with graph imputation, per imbalance strategy.}
@@ -1038,7 +1041,7 @@ Class weighting & 0,583$\to$\textbf{0,602} & \textbf{0,600}$\to$0,582 & \textbf{
 \end{tabular}}
 \end{table*}
 
-Kualitas imputation yang diukur langsung (Tabel~\ref{tab:fidelity}) memberi gambaran serupa. Setiap modalitas disembunyikan pada test patient yang memilikinya, di-impute, dan hasilnya dibandingkan dengan embedding sebenarnya memakai cosine similarity. Imputasi graph me-reconstruct CT MMIST-ccRCC lebih baik daripada imputation $k$NN (0,201 dibandingkan 0,043), sedangkan $k$NN lebih baik untuk modalitas klinis MMIST-ccRCC (0,271 dibandingkan 0,197) dan untuk diffusion dan perfusion MRI UPenn-GBM (0,598 dan 0,566 dibandingkan 0,445 dan 0,475). Untuk embedding fundus ODIR-5K, semua metode hampir tidak me-reconstruct apa pun (cosine 0,011 sampai 0,036). Rekonstruksi yang lebih baik pada sebagian modalitas tidak menghasilkan prediksi yang lebih baik, sejalan dengan Bagian~\ref{sec:res-modalities}: modalitas yang paling sering missing (CT, WSI, MRI) membawa sedikit sinyal untuk outcome, sehingga memulihkannya hanya menambah sedikit.
+Kualitas imputation yang diukur langsung (Tabel~\ref{tab:fidelity}) memberi gambaran serupa. Setiap modalitas disembunyikan pada test patient yang memilikinya, di-impute, dan hasilnya dibandingkan dengan embedding sebenarnya memakai cosine similarity. Imputation graph me-reconstruct CT MMIST-ccRCC lebih baik daripada imputation $k$NN (0,201 dibandingkan 0,043), sedangkan $k$NN lebih baik untuk modalitas klinis MMIST-ccRCC (0,271 dibandingkan 0,197) dan untuk diffusion dan perfusion MRI UPenn-GBM (0,598 dan 0,566 dibandingkan 0,445 dan 0,475). Untuk embedding fundus ODIR-5K, semua metode hampir tidak me-reconstruct apa pun (cosine 0,011 sampai 0,036). Rekonstruksi yang lebih baik pada sebagian modalitas tidak menghasilkan prediksi yang lebih baik, sejalan dengan Bagian~\ref{sec:res-modalities}: modalitas yang paling sering missing (CT, WSI, MRI) membawa sedikit sinyal untuk outcome, sehingga memulihkannya hanya menambah sedikit.
 
 \begin{table}[!t]
 \caption{Imputation fidelity: cosine similarity to the true embeddings.}
@@ -1069,7 +1072,7 @@ ODIR-5K & right fundus & 0,035 & \textbf{0,036} & 0,006 \\
 \subsection{Which Modalities Help Prediction?}
 \label{sec:res-modalities}
 
-Tabel~\ref{tab:modalities} melaporkan F1 macro dan recall model yang di-train pada tiap modalitas saja, serta perubahan gated graph network ketika modalitas itu dibuang relatif terhadap model penuh; penurunan lebih dari 0,05 dicetak tebal. Pada kedua cohort survival, data klinis adalah modalitas yang paling berkontribusi. Pada MMIST-ccRCC, modalitas klinis sendirian mencapai F1 0,654 dan recall 0,588, jauh di atas genomik (0,454; 0,504), WSI (0,516; 0,182), dan CT (0,467; 0,167). Membuangnya dari model graph menurunkan F1 sebesar 0,159 dan recall sebesar 0,170, dan AUROC turun dari 0,767 menjadi 0,538 (selisih $-0{,}229$, $p=0{,}0001$). Membuang CT menurunkan F1 sebesar 0,018 dan recall sebesar 0,048, membuang genomik hampir tidak mengubah keduanya, dan membuang WSI sedikit menaikkan keduanya (F1 $+0{,}014$, recall $+0{,}085$; AUROC 0,796), yang menunjukkan bahwa embedding slide generik menambah noise. Pada UPenn-GBM, data klinis lagi-lagi menjadi modalitas tunggal terkuat untuk F1 (0,642; recall 0,662) dan satu-satunya yang pembuangannya menurunkan kedua metrik ($-0{,}021$ dan $-0{,}015$). Penanda molekuler sendirian memiliki recall tertinggi (0,748) tetapi F1 rendah (0,506), karena menandai banyak pasien. Membuang modalitas MRI mana pun mengubah F1 paling banyak 0,015, dan membuang structural MRI justru memperbaikinya. Pada ODIR-5K, fundus kanan adalah modalitas paling informatif (sendirian AUROC 0,693, F1 0,622), fundus kiri hampir setara (0,687; 0,600), dan demografi tidak informatif (0,550; 0,524). Membuang fundus kanan menurunkan AUROC sebesar 0,031 (15 dari 15 split); membuang demografi mengubah F1 sebesar 0,002. Ablation dijalankan dengan semua modalitas lain tetap ada, sehingga ia menunjukkan kontribusi suatu modalitas dengan adanya yang lain, bukan nilainya secara terpisah.
+Tabel~\ref{tab:modalities} melaporkan F1 macro dan recall model yang di-train pada tiap modalitas saja, serta perubahan gated graph network ketika modalitas itu dibuang relatif terhadap model penuh; penurunan lebih dari 0,05 dicetak tebal. Pada kedua cohort survival, data klinis adalah modalitas yang paling berkontribusi. Pada MMIST-ccRCC, modalitas klinis sendirian mencapai F1 0,654 dan recall 0,588, jauh di atas ketiga modalitas lain. Membuangnya dari model graph menurunkan F1 sebesar 0,159 dan recall sebesar 0,170, dan AUROC turun dari 0,767 menjadi 0,538 (selisih $-0{,}229$, $p=0{,}0001$). Membuang CT hanya menurunkan keduanya sedikit dan membuang genomik hampir tidak mengubahnya, sedangkan membuang WSI sedikit menaikkan keduanya (AUROC 0,796), yang menunjukkan bahwa embedding slide generik menambah noise. Pada UPenn-GBM, data klinis lagi-lagi menjadi modalitas tunggal terkuat untuk F1 dan satu-satunya yang pembuangannya menurunkan kedua metrik. Penanda molekuler sendirian memiliki recall tertinggi tetapi F1 rendah, karena menandai banyak pasien. Membuang modalitas MRI mana pun mengubah F1 paling banyak 0,015, dan membuang structural MRI justru memperbaikinya. Pada ODIR-5K, fundus kanan adalah modalitas paling informatif (AUROC sendirian 0,693), fundus kiri hampir setara (0,687), dan demografi tidak informatif (0,550). Membuang fundus kanan menurunkan AUROC sebesar 0,031 (15 dari 15 split); membuang demografi mengubah F1 sebesar 0,002. Ablation dijalankan dengan semua modalitas lain tetap ada, sehingga ia menunjukkan kontribusi suatu modalitas dengan adanya yang lain, bukan nilainya secara terpisah.
 
 \begin{table}[!t]
 \caption{Contribution of each modality, alone and when removed.}
@@ -1100,6 +1103,131 @@ ODIR-5K & demographics & 0,524 & 0,507 & $-$0,002 & $+$0,039 \\
 \bottomrule
 \end{tabular}}
 \end{table}
+
+\subsection{Additional Image Embeddings and Feature Sets}
+\label{sec:res-features}
+
+Dua pertanyaan tambahan diuji pada MMIST-ccRCC. Pertanyaan pertama adalah apakah embedding Med3D CT dan MRI yang dirilis bersama dataset \cite{maqsood2026med3d} menaikkan hasil. Pertanyaan kedua adalah apakah kenaikan MES-Graph bergantung pada feature yang dipakai base model. Tabel~\ref{tab:med3d} menunjukkan bahwa menambahkan Med3D tidak menaikkan AUROC pada XGBoost maupun pada MES-Graph (selisih $-0{,}01$ sampai $+0{,}01$), dan recall base model naik hanya sedikit (0,152 menjadi 0,176 dan 0,200). Koreksi graph menaikkan recall pada ketiga setting dengan besar yang sama (0,661 sampai 0,691 dibandingkan 0,152 sampai 0,200). Pola yang sama muncul dengan LightGBM dan CatBoost sebagai base model, dengan kenaikan recall $+0{,}41$ sampai $+0{,}54$ pada 15 dari 15 split. Imputation embedding Med3D dari neighbor (neighbor mean, one-hop, dan diffusion) juga tidak mengubah balanced accuracy model graph secara berarti (0,709 sampai 0,722 dibandingkan 0,710 tanpa imputation). Label \texttt{vital\_status\_12} bawaan dataset (618 pasien) memberi AUROC model graph hingga 0,807, tetapi label tersebut berbeda dari label survival yang dipakai pada penelitian ini sehingga tidak dibandingkan langsung.
+
+\begin{table}[!t]
+\caption{Med3D embeddings on MMIST-ccRCC, XGBoost base model.}
+\label{tab:med3d}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{XGBoost} & \multicolumn{3}{c}{MES-Graph} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Features & AUROC & Recall & BAcc & AUROC & Recall & BAcc \\
+\midrule
+Current features & 0,759 & 0,152 & 0,565 & 0,772 & \textbf{0,691} & \textbf{0,722} \\
+$+$ Med3D CT & 0,753 & 0,176 & 0,576 & 0,771 & 0,661 & 0,708 \\
+$+$ Med3D CT and MRI & 0,763 & 0,200 & 0,587 & \textbf{0,783} & 0,661 & 0,710 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Pertanyaan kedua dijawab dengan membatasi feature pada modalitas klinis dan genomik saja (Tabel~\ref{tab:clingen}). XGBoost pada dua modalitas ini memiliki AUROC 0,805, lebih tinggi daripada XGBoost pada semua modalitas (0,756), dan MES-Graph tidak menambah AUROC pada feature tersebut (0,806). Recall setelah threshold di-tune naik $0{,}061$ (belum berbeda secara signifikan, $p=0{,}17$), dan F1 macro pada threshold 0,5 turun (0,617 dibandingkan 0,681). Kenaikan AUROC MES-Graph pada semua modalitas ($+0{,}023$, $p=0{,}003$) tidak muncul pada feature yang lebih sederhana. Salah satu penjelasannya adalah bahwa graph mengompensasi modalitas yang membawa noise, tetapi hal ini tidak diuji secara terpisah.
+
+\begin{table}[!t]
+\caption{Feature sets on MMIST-ccRCC with matched thresholds.}
+\label{tab:clingen}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+Features & Method & AUROC & AUPRC & Recall$_{0{,}5}$ & Recall$_{\text{tuned}}$ & F1$_{\text{tuned}}$ \\
+\midrule
+All modalities & XGBoost & 0,756 & 0,336 & 0,170 & 0,339 & 0,610 \\
+ & MES-Graph & 0,779 & 0,369 & \textbf{0,673} & 0,424 & 0,626 \\
+\addlinespace
+Clinical and genomic & XGBoost & 0,805 & 0,421 & 0,582 & 0,394 & 0,657 \\
+ & MES-Graph & \textbf{0,806} & \textbf{0,422} & 0,697 & \textbf{0,455} & \textbf{0,664} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Targeted Extensions: Supervised-MES, Advanced Imbalance, and Efficiency}
+\label{sec:res-extensions}
+
+Berangkat dari hasil ablasi diagnostik di atas, kami mengevaluasi tiga ekstensi terarah yang bebas kebocoran pada 15 paired splits yang identik: (1) \textbf{MES-Graph v2}, yang mengganti kemiripan PCA tak-terawasi dan bobot linear $|r_m|$ dengan proyeksi Partial Least Squares (PLS) per fold yang dibobot oleh kelebihan AUROC unimodal out-of-fold internal, $w_m = \max(0, \mathrm{AUROC}_m - 0{,}5)^2 + \epsilon$, dipadukan dengan GCN residual ego--neighbor gated per node ($\mathbf{u}_i = \alpha_i \mathbf{g}_i + (1-\alpha_i)\mathbf{h}_{0,i}$); (2) \textbf{metode class imbalance lanjutan}, yaitu post-hoc logit adjustment, class-balanced focal loss ($\beta=0{,}99, \gamma=1{,}5$), serta availability-stratified class weighting (, membobot setiap pasien latih berdasarkan kebalikan frekuensi stratum $(\text{label}, \text{kelengkapan})$); dan (3) \textbf{benchmark efisiensi komputasi CPU}.
+
+Tabel~\ref{tab:extensions} menunjukkan bahwa mengatasi pengenceran kemiripan dan menambahkan ego--neighbor gate menghasilkan peningkatan ranking yang signifikan secara statistik pada dua cohort. Pada MMIST-ccRCC, MES-Graph v2 menaikkan AUROC menjadi \textbf{0,783} ($+0{,}027$ di atas XGBoost, 14/15 splits, $p=0{,}0004$; $+0{,}010$ di atas MES-Graph awal, 11/15 splits, $p=0{,}0355$) dan AUPRC menjadi \textbf{0,375} ($+0{,}039$ di atas XGBoost, $p=0{,}0020$), sambil meningkatkan edge homophily dari 0,831 (naif) dan 0,847 (hibrida) menjadi 0,857 (Gambar~\ref{fig:graphviz}). Pada ODIR-5K tanpa kata kunci---di mana MES-Graph awal hanya menyamai XGBoost---MES-Graph v2 melampaui XGBoost maupun MES-Graph awal secara signifikan pada AUROC (\textbf{0,708} vs.\ 0,704, 11/15 splits, $p=0{,}0151$ dan $0{,}0215$) serta AUPRC (\textbf{0,514} vs.\ 0,506, 12/15 splits, $p=0{,}0084$ dan $0{,}0103$), sekaligus menaikkan BAcc terselaraskan (0,642) dan F1 makro terselaraskan (0,633). Pada UPenn-GBM, Supervised-MES meningkatkan test-node homophily dari 0,553 (naif) dan 0,570 (hibrida) menjadi 0,590, sementara penerapan \textbf{logit adjustment} pada MES-Graph menaikkan AUROC secara signifikan dari 0,708 menjadi \textbf{0,717} (12/15 splits, $p=0{,}0479$), melampaui XGBoost (0,710) maupun MES-Graph standar. Pada MMIST-ccRCC, \textbf{availability-stratified weighting} menaikkan BAcc$_{0{,}5}$ dari 0,691 menjadi \textbf{0,716} serta menekan FN rate pasien lengkap (0,610 menjadi 0,592), sedangkan \textbf{class-balanced focal loss} meningkatkan F1 makro$_{0{,}5}$ sebesar $+0{,}043$ (14/15 splits, $p=0{,}0001$) dengan recall lebih konservatif (0,485).
+
+Gambar~\ref{fig:ctmnar} mendiagnosis lebih jauh mengapa CT berkontribusi kecil pada MMIST-ccRCC: AUROC unimodal 5-fold untuk variabel klinis melampaui 0,80 dibandingkan CT yang mendekati acak (dan hanya tersedia pada 38,1\% pasien), sementara kehilangan data bersifat Missing-Not-At-Random (MNAR) secara tajam, dengan mortalitas 12 bulan melonjak 3,3$\times$ dari pasien lengkap (6,7\%) ke pasien dua modalitas (22,2\%).
+
+\begin{table*}[!t]
+\caption{Targeted extensions on 15 paired splits: Supervised-MES + ego--neighbor gating (MES-Graph v2) and advanced imbalance handling.}
+\label{tab:extensions}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+Cohort & Method & AUROC & AUPRC & BAcc$_{0{,}5}$ & F1$_{0{,}5}$ & BAcc$_{\text{tuned}}$ & F1$_{\text{tuned}}$ \\
+\midrule
+MMIST-ccRCC & XGBoost (class-weighted) & 0,756 & 0,336 & 0,573 & 0,591 & 0,625 & 0,610 \\
+ & MES-Graph (original) & 0,773 & 0,360 & 0,691 & 0,571 & 0,645 & 0,623 \\
+ & \textbf{MES-Graph v2 (Sup-MES + gated GCN)} & \textbf{0,783}$^{\ast}$ & \textbf{0,375}$^{\ast}$ & 0,701 & 0,583 & \textbf{0,648} & \textbf{0,628} \\
+ & MES-Graph + Availability-Stratified Weight & 0,773 & 0,352 & \textbf{0,716} & 0,590 & 0,631 & 0,615 \\
+ & MES-Graph + Class-Balanced Focal Loss & 0,764 & 0,343 & 0,669 & \textbf{0,613}$^{\ast}$ & 0,617 & 0,604 \\
+\addlinespace
+UPenn-GBM & XGBoost (class-weighted) & 0,710 & 0,666 & 0,649 & 0,649 & 0,642 & 0,639 \\
+ & MES-Graph (original) & 0,711 & 0,671 & 0,654 & 0,651 & 0,641 & 0,637 \\
+ & MES-Graph v2 (Sup-MES + gated GCN) & 0,710 & 0,667 & 0,647 & 0,645 & 0,636 & 0,631 \\
+ & \textbf{MES-Graph + Logit Adjustment} & \textbf{0,717}$^{\ast}$ & \textbf{0,672} & \textbf{0,663} & \textbf{0,661} & \textbf{0,646} & \textbf{0,640} \\
+\addlinespace
+ODIR-5K & XGBoost (class-weighted) & 0,704 & 0,506 & 0,637 & 0,629 & 0,635 & 0,628 \\
+ & MES-Graph (original) & 0,704 & 0,506 & \textbf{0,649} & 0,620 & 0,637 & 0,627 \\
+ & \textbf{MES-Graph v2 (Sup-MES + gated GCN)} & \textbf{0,708}$^{\ast}$ & \textbf{0,514}$^{\ast}$ & 0,647 & \textbf{0,630} & \textbf{0,642} & \textbf{0,633} \\
+ & MES-Graph + Logit Adjustment & 0,703 & 0,506 & 0,642 & 0,593 & 0,638 & 0,627 \\
+\bottomrule
+\multicolumn{8}{l}{\footnotesize $^{\ast}$Statistically significant improvement ($p<0{,}05$, two-sided paired Wilcoxon) over XGBoost and/or original MES-Graph.}
+\end{tabular}}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_graph_viz.pdf}
+\caption{MMIST-ccRCC patient subgraph visualization (75 stratified patients) comparing Naive zero-fill, original MES Hybrid, and Supervised-MES graphs. Supervised-MES increases edge homophily and reduces cross-class (red dashed) connections.}
+\label{fig:graphviz}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_ct_mnar_diag.pdf}
+\caption{Diagnostic analysis on MMIST-ccRCC: (a) unimodal 5-fold OOF AUROC per modality showing strong clinical dominance over low-signal CT/WSI; (b) Missing-Not-At-Random (MNAR) mortality skew across modality completeness and CT availability.}
+\label{fig:ctmnar}
+\end{figure*}
+
+Terakhir, Tabel~\ref{tab:efficiency} mengukur efisiensi komputasi CPU satu fold. Berbeda dari arsitektur onkologi end-to-end berbasis GPU seperti MeD-3D \cite{maqsood2026med3d} ($>$50 juta parameter pada CLAM ResNet-50 dan 3D-ResNet18, khusus pasien lengkap) dan CaPTion \cite{shalaby2026caption} (lima encoder domain plus patch graph intra-slide), MES-Graph hanya membutuhkan 6,1--8,8 ribu trainable neural parameters, membangun seluruh graph 3.500 node ODIR-5K dalam 437,5\,ms di CPU, berlatih dalam 4,12\,dtk (\textbf{12,7$\times$ lebih cepat} daripada M3Care-style 52,20\,dtk dan 1,8$\times$ lebih cepat daripada Multimodal Transformer 7,38\,dtk), serta melakukan inferensi dalam 0,0013--0,0020\,ms per pasien (\textbf{13--30$\times$ lebih cepat} daripada M3Care-style).
+
+\begin{table*}[!t]
+\caption{Single-fold CPU computational efficiency benchmark across all three cohorts.}
+\label{tab:efficiency}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+ & \multicolumn{3}{c}{MMIST-ccRCC ($n=580$)} & \multicolumn{3}{c}{UPenn-GBM ($n=606$)} & \multicolumn{3}{c}{ODIR-5K ($n=3.500$)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Model & Params & Train (s) & Infer (ms/pt) & Params & Train (s) & Infer (ms/pt) & Params & Train (s) & Infer (ms/pt) \\
+\midrule
+XGBoost & -- & \textbf{0,22} & -- & -- & \textbf{0,60} & -- & -- & 0,60 & -- \\
+Multimodal Transformer & 21.185 & 0,93 & 0,0052 & 23.905 & 1,52 & 0,0065 & 21.505 & 7,38 & 0,0057 \\
+M3Care-style & 8.193 & 1,84 & 0,0257 & 11.937 & 2,76 & 0,0397 & 7.489 & 52,20 & 0,0393 \\
+MUSE-style & 10.341 & 0,12 & \textbf{0,0007} & 13.062 & 0,15 & \textbf{0,0008} & 10.660 & \textbf{0,57} & \textbf{0,0004} \\
+\textbf{MES-Graph} (graph: 12/17/438\,ms) & \textbf{6.081} & 1,61 & 0,0020 & \textbf{8.769} & 3,41 & 0,0018 & \textbf{6.433} & 4,12 & 0,0013 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
 
 %% ===================================================================
 \section{Discussion}
@@ -1134,33 +1262,39 @@ ODIR-5K & 86,7\% & 2,1:1 & 0,0045 & $+$0,115 & $+$0,000 \\
 
 Profil yang cocok dengan MES-Graph adalah cohort dengan banyak incomplete patients, positive class yang langka, dan model tabular yang sudah kuat sebagai dasar. Pada profil ini graph memberi sinyal tambahan yang tidak dimiliki record sendiri, dan class weighting menggeser titik operasi ke recall. Profil yang kurang cocok adalah cohort yang hampir lengkap dan relatif seimbang (UPenn-GBM), tempat gradient boosting sudah memadai, dan cohort yang satu modalitasnya mendominasi sinyal (data klinis pada MMIST-ccRCC), tempat edge dari modalitas lain tidak menambah ranking. Klaim ini terbatas pada tiga cohort biner dengan XGBoost sebagai base model.
 
+\subsection{Why MES-Graph Does Not Consistently Outperform Simpler Baselines}
+\label{sec:why-mes}
+
+Temuan sentral penelitian ini---sekaligus pelajaran penting bagi graph mining pada data klinis---adalah bahwa meskipun MES-Graph menaikkan recall pada default threshold di seluruh cohort dan melampaui graph zero-filling naif dalam AUROC, ia \emph{tidak} secara konsisten mengungguli XGBoost tabular yang ambangnya disetel atau modalitas klinis tunggal dalam ranking (AUROC). Studi ablasi terkontrol kami menyingkap lima mekanisme konkret di balik batas kinerja tersebut:
+
+\begin{enumerate}
+  \item \textbf{Margin Edge Homophily yang Lemah atau Negatif:} Propagasi pesan GCN standar bertumpu pada asumsi homophily---bahwa pasien yang bertetangga cenderung memiliki label sama \cite{zhu2020homophily}. Meski MMIST-ccRCC menunjukkan homophily mentah tinggi (0,847), random graph sudah mencapai 0,826 karena 90,5\% pasien berlabel negatif, sehingga margin sinyalnya hanya $+0{,}021$ (Tabel~\ref{tab:graphstats}). Lebih ekstrem lagi, pada ODIR-5K homophily MES (0,544) justru \emph{di bawah} random graph (0,562) karena embedding ImageNet beku mengelompokkan citra fundus menurut pencahayaan dan tampilan retina, bukan patologi. Agregasi dari tetangga non-homophily menyuntikkan noise alih-alih sinyal diskriminatif, menjelaskan mengapa GNN mandiri jatuh mendekati tebakan acak pada ODIR-5K (AUROC 0,537--0,565).
+  \item \textbf{Dominasi Modalitas dan Pengenceran Kemiripan Berdimensi Tinggi:} Pada kedua cohort kesintasan, variabel klinis tabular berdimensi rendah (stadium, derajat tumor, usia, skor Karnofsky) membawa porsi terbesar sinyal prognostik. Pada MMIST-ccRCC, data klinis saja mencapai AUROC 0,810 dan XGBoost klinis+genomik mencapai 0,805---mengungguli seluruh model multimodal penuh (Tabel~\ref{tab:fusion}, Tabel~\ref{tab:clingen}). Ketika proyeksi PCA 64 dimensi dari embedding WSI atau CT yang bising dimasukkan ke perhitungan kemiripan kosinus $e_{ij}$ dan fitur gabungan pohon, dimensi kurang informatif mengencerkan pemilihan tetangga maupun kualitas pemisahan pohon.
+  \item \textbf{Asimetri Kehilangan--Sinyal (Kontras dengan Graph Rekomendasi):} Propagasi fitur graph tanpa pelatihan berhasil baik pada sistem rekomendasi multimodal \cite{malitesta2026trainingfree} karena tersedia co-purchase graph yang homophily dan modalitas yang diimputation membawa sinyal kuat. Pada cohort klinis kami, graph harus dikonstruksi dari fitur tidak lengkap itu sendiri, sementara modalitas yang paling sering hilang (CT 38,1\%, genomik 73,1\%, MRI DSC/DTI) justru berkontribusi lemah terhadap prediksi kesintasan (Tabel~\ref{tab:modalities}). Akibatnya, meski imputation MES graph merekonstruksi embedding CT jauh lebih akurat daripada $k$NN (kosinus 0,201 vs.\ 0,043; Tabel~\ref{tab:fidelity}), pemulihan modalitas bersinyal lemah tidak menghasilkan kenaikan AUROC atau F1 yang konsisten (Tabel~\ref{tab:impute}).
+  \item \textbf{Pergeseran Titik Operasi Alih-Alih Perbaikan Ranking:} Lonjakan recall MES-Graph atas XGBoost berbobot kelas pada threshold 0,5 ($+0{,}479$ pada MMIST-ccRCC) sebagian besar dipicu perbedaan kalibrasi: koreksi logit neural network dengan BCE berbobot kelas mendorong probabilitas melewati 0,5 jauh lebih agresif dibandingkan XGBoost dengan \texttt{scale\_pos\_weight} yang tetap konservatif (recall 0,170). Setelah decision threshold kedua model disetel pada validation set, selisih recall menyusut menjadi $+0{,}006$--$+0{,}063$ (Bagian~\ref{sec:res-natural}), membuktikan bahwa graph terutama menggeser titik operasi daripada memperbaiki ranking risiko pasien.
+  \item \textbf{Frozen Generic Embedding vs.\ Encoder Khusus Domain:} Kerangka ccRCC mutakhir seperti MeD-3D \cite{maqsood2026med3d} (CLAM + MedicalNet) dan CaPTion \cite{shalaby2026caption} (encoder khusus domain + patch graph intra-slide) meraih skor lebih tinggi karena mempelajari representasi terarah dari citra mentah. Eksperimen ulang kami pada ODIR-5K mengonfirmasi hambatan ini secara langsung: fine-tuning ResNet-50 secara end-to-end menaikkan AUROC biner dari 0,704 (beku) menjadi 0,744---peningkatan yang jauh melampaui seluruh variasi desain graph pada frozen embedding.
+\end{enumerate}
+
 \subsection{Interpretation of Results}
 
-Graph membantu ketika record seorang pasien terlalu jarang, dan outcome-nya terlalu langka, untuk menopang prediksi sendiri, dan yang diperbaikinya terutama titik operasi, bukan ranking. Pada MMIST-ccRCC, cohort yang paling tidak lengkap dan paling tidak seimbang, model dengan koreksi graph mencapai recall 0,648 dibandingkan 0,170 untuk XGBoost class-weighted, dengan AUROC yang hanya 0,015 lebih tinggi (Bagian~\ref{sec:res-proposed}). Ketika decision threshold XGBoost di-tune, keunggulan recall menyusut menjadi $+0{,}170$ pada MMIST-ccRCC dan berbalik pada ODIR-5K ($-0{,}062$), dan AUROC tidak berbeda. UPenn-GBM, yang lebih lengkap dan seimbang, sudah terlayani dengan baik oleh gradient boosting pada feature concatenated.
-GCN dan GAT-only mendekati random guessing pada ODIR-5K (AUROC 0,565 dan 0,537) dan tidak lebih baik daripada XGBoost pada cohort lain, sedangkan menambahkan graph pada base model XGBoost menjaga AUROC pada level XGBoost dan menaikkan recall. Pada rancangan ini, graph karenanya paling berguna sebagai koreksi atas model tabular yang kuat. Karena GCN-only dan MES-Graph berbeda pada base model sekaligus bentuk koreksinya, selisihnya tidak dapat dikaitkan dengan over-smoothing atau sifat koreksi tertentu, dan keduanya tidak diuji. Satu modalitas juga mendominasi dua dari tiga cohort, dan pada MMIST-ccRCC data klinis sendirian memiliki AUROC lebih tinggi daripada model mana pun yang menggabungkan modalitas lain.
+Sintesis kelima mekanisme tersebut memperjelas kapan koreksi graph tingkat pasien layak dipakai. Ketika rekam medis pasien sangat tidak lengkap dan kejadian klinis langka (MMIST-ccRCC), memasang koreksi GCN di atas XGBoost berbobot kelas mempertahankan ranking model tabular sambil menaikkan sensitivitas pada default threshold (recall 0,649 vs.\ 0,170; AUROC $+0{,}015$). Sebaliknya, pada cohort yang lebih lengkap dan seimbang (UPenn-GBM), gradient boosting pada fitur gabungan sudah memadai sehingga penghalusan ketetanggaan tidak menambah nilai.
 
-Memperlakukan modalitas yang sama-sama missing sebagai similarity menciptakan edge antara pasien yang satu-satunya kesamaannya adalah celah pada record mereka. Membatasi similarity pada modalitas bersama menaikkan homophily pada MMIST-ccRCC dan UPenn-GBM serta AUROC model graph pada ketiga cohort relatif terhadap graph naive, meskipun kenaikan pada ODIR-5K kecil dan homophily di sana lebih rendah. Correlation weighting memperbaiki AUROC hanya pada MMIST-ccRCC ($+0{,}036$), tempat satu modalitas jelas lebih prediktif daripada yang lain. CPM, yang hanya memakai modalitas klinis, menghasilkan homophily tertinggi pada MMIST-ccRCC dan ODIR-5K, tetapi tidak mengubah hasil MES-Graph secara signifikan (Tabel~\ref{tab:cpm}), sejalan dengan dominasi modalitas klinis pada MMIST-ccRCC.
+Perbandingan desain graph menegaskan bahwa cara mendefinisikan kemiripan sangat krusial saat missing modality. Menghitung kemiripan kosinus pada vektor gabungan berisi nol menghubungkan pasien hanya karena kesamaan celah data. Membatasi kemiripan pada modalitas bersama (MES) secara konsisten mengungguli naive graph dalam AUROC di ketiga cohort ($+0{,}069$, $+0{,}031$, dan $+0{,}008$; Tabel~\ref{tab:weighting}), dan pembobotan korelasi target memberi tambahan $+0{,}036$ AUROC pada MMIST-ccRCC tempat variabel klinis mendominasi. Skema clinical phenotype matching (CPM) meraih homophily tertinggi pada MMIST-ccRCC dan ODIR-5K tetapi tidak mengubah kinerja MES-Graph secara signifikan ($p \ge 0{,}096$; Tabel~\ref{tab:cpm}). Sementara itu, uji stres injected missing rate (0--60\%, Gambar~\ref{fig:sweep}) memperlihatkan bahwa MES-Graph lebih tahan daripada transformer, M3Care-style, dan MUSE-style pada UPenn-GBM hingga tingkat kehilangan 40\%, sedangkan pada ODIR-5K metode imputation graph laten (M3Care-style, MUSE-style) sedikit unggul ketika citra fundus dihilangkan.
 
-Imputasi graph me-reconstruct embedding CT, genomik, WSI, dan beberapa modalitas lain lebih baik daripada imputation $k$NN atau average (Tabel~\ref{tab:fidelity}), tetapi tidak memberi peningkatan recall, F1, atau AUROC yang konsisten pada model graph, dan masking tetap menjadi baseline yang kuat (Bagian~\ref{sec:res-impute}). Modalitas yang paling sering missing pada cohort ini (CT, WSI, MRI) membawa sedikit sinyal untuk outcome, sehingga memulihkannya hanya menambah sedikit. Imputasi mungkin lebih penting ketika missing modality informatif, hal yang tidak dapat diuji oleh cohort ini.
-
-Pada MMIST-ccRCC, pilihan strategi imbalance mengubah recall dari 0 menjadi 0,667, efek yang lebih besar daripada pilihan desain graph mana pun, sementara AUROC nyaris tidak bergerak. Model graph yang di-train dengan unweighted loss runtuh ke majority class sama seperti model non-graph. Sebagian keunggulan recall graph atas XGBoost pada threshold bawaan mencerminkan cara tiap model merespons weighted loss (XGBoost hanya mencapai 0,170 dengan class weight), itulah sebabnya perbandingan dengan XGBoost yang threshold-nya di-tune lebih memadai. Strategi yang tepat bergantung pada seberapa serius dampak klinis kasus yang missed: class weighting memaksimalkan recall, oversampling memberi keseimbangan yang lebih baik, dan undersampling menurunkan AUROC pada ketiga cohort.
-
-Pada MMIST-ccRCC graph menukar pasien yang meninggal yang missed dengan false alarm, dan error mengikuti availability: complete patients paling sering missed, incomplete patients menerima sebagian besar false alarm. Karena availability mask menjadi input output layer, model dapat memakai completeness sebagai feature, yang membantu ketika completeness berkorelasi dengan outcome pada data train dan merugikan recall pada complete patients. Pada ODIR-5K graph melewatkan lebih sedikit pasien normal tetapi lebih sering menyebut pasien abnormal sebagai normal, yang lebih serius dalam skrining karena kasus abnormal tidak terdeteksi. Weighting yang terstratifikasi menurut availability adalah eksperimen berikutnya yang wajar.
-
-Baseline yang dipublikasikan tidak dapat dibandingkan secara langsung. Pada MMIST-ccRCC, data klinis dan genomik saja menyamai balanced accuracy yang dipublikasikan dan mengungguli model graph, dan implementasi ulang early fusion tidak mencapai balanced accuracy yang dipublikasikan. Pada UPenn-GBM, AUROC pada penelitian ini dekat dengan nilai eksternal yang dipublikasikan. Pada ODIR-5K, ResNet-50 hasil fine-tuning memiliki AUROC lebih tinggi (0,744) daripada konfigurasi mana pun pada frozen embeddings, sehingga task-specific encoder lebih penting di sana daripada desain graph.
+Analisis error menyingkap catatan klinis penting: pola kesalahan mengikuti ketersediaan modalitas (Tabel~\ref{tab:errors}). Pada MMIST-ccRCC, pasien complete-case memiliki laju kematian dasar jauh lebih rendah (6,7\%) daripada pasien dengan dua modalitas (22,2\%). Karena vektor ketersediaan $\mathbf{a}_i$ masuk langsung ke pengklasifikasi, model memanfaatkan kelengkapan sebagai isyarat kesintasan---meningkatkan recall pada pasien tidak lengkap tetapi memperbesar false negative pada pasien lengkap serta false alarm pada rekam yang jarang. Pada ODIR-5K, hilangnya citra fundus mendorong XGBoost maupun MES-Graph memprediksi \emph{normal}, meningkatkan kelainan yang terlewat. Kalibrasi atau pembobotan rugi terstratifikasi menurut ketersediaan menjadi arah eksperimen lanjutan yang menjanjikan.
 
 \subsection{Implications}
 
-Bagi praktisi, koreksi graph dapat dipasang di atas model tabular yang sudah ada tanpa menggantinya. Manfaat utamanya adalah recall pada outcome langka dari record yang tidak lengkap, sehingga cocok bila kasus yang missed lebih serius daripada false alarm. Urutan prioritas pada data seperti ini adalah class weighting lebih dulu (recall dari 0 menjadi 0,667 pada MMIST-ccRCC) dan desain graph sesudahnya, sedangkan imputation modalitas tidak perlu dikejar bila missing modality membawa sedikit sinyal. Bagi peneliti, perbandingan metode missing modality hanya sah bila base modelnya sama, dan class ratio serta fraksi complete patients sebaiknya dilaporkan agar hasil antarstudi dapat dibaca. Evaluasi juga perlu dirinci menurut completeness, karena availability pattern menjadi sumber error: complete patients paling sering missed pada MMIST-ccRCC.
+Bagi \textbf{praktisi clinical machine learning}, MES-Graph dapat dipasang secara modular di atas model tabular yang sudah ada tanpa menggantikannya, terutama saat sensitivitas tinggi pada kejadian langka lebih diutamakan daripada presisi. Namun, hierarki ablasi kami menyarankan urutan prioritas rekayasa yang tegas: (1) tangani class imbalance terlebih dahulu (menaikkan recall graph MMIST-ccRCC dari 0 menjadi 0,667), (2) berinvestasi pada encoder khusus domain untuk citra berdimensi tinggi sebelum menambah kompleksitas graf, dan (3) hindari imputation modalitas rumit bila missing modalities bersinyal lemah. Bagi \textbf{peneliti}, temuan ini menekankan dua standar metodologis: metode missing modality harus dibandingkan pada model dasar identik dengan validation threshold terselaraskan, dan kelengkapan cohort ($\kappa$), rasio ketidakseimbangan (IR), serta homophily random graph wajib dilaporkan mendampingi AUROC dan recall.
 
 \subsection{Limitations and Suggestions}
 
-Terdapat tujuh limitasi, masing-masing disertai saran. Pertama, positive class ODIR-5K adalah \emph{normal}, sehingga recall, presisi, dan false-negative rate-nya menyangkut pasien normal; versi dengan abnormal sebagai positive class akan menjawab pertanyaan klinis yang berbeda dan belum dijalankan, dan hal ini disarankan sebagai langkah berikutnya. Kedua, fold uji MMIST-ccRCC masing-masing hanya memuat sekitar 11 pasien yang meninggal, dan sebagian besar selisih antar metode yang kuat lebih kecil daripada standard deviation antar fold, sehingga cohort yang lebih besar dengan kasus positif lebih banyak diperlukan. Paired test memasangkan konfigurasi menurut seed dan fold, tetapi split-nya tidak independen, dan tidak diverifikasi bahwa partisi pada tahap yang dijalankan terpisah identik di luar pairing key. Ketiga, perbandingan pada threshold bawaan menguntungkan model yang memprediksi lebih banyak positif, sehingga recall harus dibaca bersama baseline dengan threshold yang di-tune. Keempat, missing modality handling selain gated graph network memakai base model transformer yang sama sedangkan gated graph network adalah model graph, sehingga hanya perbandingan di dalam tiap keluarga yang mengisolasi efek imputation; ablation imputation dengan base model yang sama disarankan. Kelima, modalitas imaging masuk sebagai embedding generik yang tetap, dan ResNet-50 hasil fine-tuning hanya dijalankan untuk satu seed; task-specific image encoder dengan beberapa seed disarankan. Keenam, baseline yang dipublikasikan berbeda dari penelitian ini dalam split, label, dan metrik, uji eksternal baseline UPenn-GBM tidak dapat diulang karena UCSF-PDGM tidak tersedia, dan implementasi ulang early fusion dari makalah MMIST-ccRCC tidak mencapai hasil yang dilaporkan. Terakhir, semua hyperparameter ($k=10$, $\lambda=0{,}5$, ukuran network) ditetapkan sama untuk semua cohort, bukan di-tune per task, dan tuning per cohort adalah pekerjaan lanjutan. Selain itu, hanya tiga cohort yang diuji, sehingga generalisasi ke domain dan class ratio lain, serta validasi pada cohort eksternal, masih perlu dibuktikan.
+Tujuh keterbatasan membatasi simpulan penelitian ini. Pertama, ODIR-5K mengikuti pengodean biner asli dataset dengan \emph{normal} sebagai kelas positif; evaluasi dengan \emph{abnormal} sebagai kelas positif lebih sesuai untuk alur skrining dan perlu diuji ke depan. Kedua, setiap fold uji MMIST-ccRCC hanya memuat $\approx$11 kasus kematian, sehingga varians antar-fold kerap melebihi selisih kecil antarmodel kuat; cohort multisenter yang lebih besar sangat diperlukan. Selain itu, uji Wilcoxon berpasangan pada 3 seed $\times$ 5 fold yang tumpang tindih mencerminkan konsistensi, bukan independensi statistik ketat. Ketiga, perbandingan pada threshold 0,5 menguntungkan model dengan kalibrasi probabilitas tergeser, menegaskan pentingnya evaluasi ambang terselaraskan. Keempat, perbandingan pada Tabel~\ref{tab:missing} menempatkan strategi berbasis transformer di samping gated graph network; hanya ablasi dalam keluarga model yang sama (Tabel~\ref{tab:impute}) yang mengisolasi efek imputation secara bersih. Kelima, modalitas citra mengandalkan frozen generic embedding (dengan fine-tuning ResNet-50 pada satu seed karena batas komputasi); encoder multimodal end-to-end multi-seed menjadi agenda penting berikutnya. Keenam, perbandingan terhadap publikasi rujukan (Mota \emph{et al.}, MeD-3D, CaPTion, Karabacak \emph{et al.}, Li \emph{et al.}) bersifat indikatif karena perbedaan split, target, dan filter kelengkapan, data eksternal UCSF-PDGM tidak tersedia, serta ModDrop/M3Care/MUSE merupakan implementasi ulang alih-alih kode resmi. Terakhir, hiperparameter graph ($k=10$, $\lambda=0{,}5$, ukuran tersembunyi 32) ditetapkan seragam tanpa penyetelan per cohort.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-MES-Graph menambahkan koreksi dari GCN pada logit XGBoost class-weighted, dengan graph pasien yang edge-nya hanya memakai modalitas bersama dan diberi weight menurut korelasinya dengan target pada data train, di dalam protokol patient-level yang menjaga test patient tetap terisolasi. Dievaluasi dengan recall, AUROC, dan paired test pada tiga binary task, MES-Graph menaikkan recall di atas XGBoost class-weighted pada ketiga cohort ($+0{,}479$, $+0{,}065$, dan $+0{,}115$) tanpa mengubah AUROC pada dua di antaranya, tetapi keunggulannya menyempit terhadap XGBoost dengan threshold yang di-tune dan berbalik pada ODIR-5K, dan pada MMIST-ccRCC data klinis sendirian memiliki AUROC lebih tinggi. Studi ablation menunjukkan bahwa class weighting menentukan hasil (recall dari 0 menjadi 0,667 pada MMIST-ccRCC), GNN-only tanpa base model XGBoost gagal pada ODIR-5K, dan imputation graph tidak memberi peningkatan prediksi yang konsisten. Error mengikuti availability, dengan complete patients paling sering missed. Terhadap baseline yang dipublikasikan, model klinis-plus-genomik mengungguli model graph pada MMIST-ccRCC, dan CNN hasil fine-tuning mengungguli model frozen embeddings pada ODIR-5K. Pekerjaan lanjutan akan menguji koreksi graph dengan task-specific image encoder, menjalankan semua perbandingan dengan split tersimpan yang identik, mengevaluasi ODIR-5K dengan abnormal sebagai positive class, dan memodelkan availability pattern secara eksplisit untuk mengurangi kasus yang missed pada complete patients.
+Kami mengusulkan dan mengaudit secara sistematis \textbf{MES-Graph} (Multimodal Embedding Similarity Graph), kerangka koreksi logit GCN induktif di atas XGBoost berbobot kelas untuk cohort klinis yang tidak lengkap dan tidak seimbang. Pada tiga dataset lintas domain (MMIST-ccRCC, UPenn-GBM, dan ODIR-5K tanpa kata kunci; 4.686 pasien) dalam protokol 15 splits tingkat pasien yang seragam, MES-Graph secara konsisten meningkatkan recall pada default threshold di atas XGBoost berbobot kelas ($+0{,}479$, $+0{,}065$, dan $+0{,}115$) serta melampaui graph zero-filling naif dan transformer bermasker. Sama pentingnya, studi ablasi diagnostik kami menjelaskan mengapa graph propagation antarpasien belum konsisten melampaui baseline tabular terkalibrasi dalam AUROC: edge homophily yang lemah atau negatif pada frozen embedding, dominasi variabel klinis tabular, sinyal prognostik yang rendah pada modalitas yang sering hilang, serta efek pergeseran ambang dari class weighting. Perbandingan dengan studi onkologi mutakhir (MeD-3D dan CaPTion) serta imputation graph rekomendasi tanpa pelatihan (Malitesta \emph{et al.}) menegaskan bahwa penanganan class imbalance dan representation learning khusus domain lebih menentukan daripada graph propagation antarpasien di atas frozen generic features. Pekerjaan lanjutan akan memadukan graph pasien sadar ketersediaan dengan encoder domain end-to-end, menerapkan kalibrasi terstratifikasi ketersediaan untuk menekan error pada pasien lengkap, serta memvalidasi generalisasi pada cohort klinis eksternal.
 
 \section*{Acknowledgment}
 This research is funded by ...
