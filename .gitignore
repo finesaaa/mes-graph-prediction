@@ -2,11 +2,22 @@
 data/odir-5k/training-images/
 .DS_Store
 
+# kode resmi M3Care (tanpa lisensi) dan MUSE, di-clone lokal, jangan di-commit
+external/
+
 # hasil smoke test dan environment lokal
 results/quick/
 .venv/
 __pycache__/
 .ipynb_checkpoints/
 _docs
-results_extra/cache/
+results/extra/cache/
 tectonic
+
+docs/
+
+results/extra/
+scripts/make_*.py
+# rujukan dan contoh pribadi
+__contoh/
+__rujukan/

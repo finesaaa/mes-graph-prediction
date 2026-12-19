@@ -25,7 +25,7 @@ from mesgraph.data import load_task  # noqa: E402
 from mesgraph.experiment import iterate_folds  # noqa: E402
 from mesgraph.pipelines import early_fusion  # noqa: E402
 
-OUT = ROOT / "results_fair"
+OUT = ROOT / "results/fair"
 OUT.mkdir(exist_ok=True)
 TASKS = ["mmist-ccrcc-clingen", "mmist-ccrcc"]
 BASES = ["xgb"]  # lgbm dan cat belum terpasang di .venv lokal

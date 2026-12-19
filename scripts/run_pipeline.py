@@ -17,7 +17,7 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_DIR = ROOT / "results_summary"
+OUT_DIR = ROOT / "results/summary"
 
 # macos: tanpa dua env var ini torch dan xgboost segfault (libomp ganda)
 ENV = {**os.environ, "KMP_DUPLICATE_LIB_OK": "TRUE", "OMP_NUM_THREADS": "1"}
@@ -29,7 +29,7 @@ NOTEBOOKS = [
     "05_class_imbalance_experiments",
 ]
 
-# mmist dan upenn dari results/, odir dari results_nokw/ karena keyword menyebabkan leakage
+# mmist dan upenn dari results/, odir dari results/nokw/ karena keyword menyebabkan leakage
 MAIN_TASKS = ["mmist-ccrcc", "upenn-gbm"]
 ODIR_TASK = ["odir-5k-binary"]
 SOURCES = [
@@ -40,14 +40,14 @@ SOURCES = [
     ("results", "04_missing_modality", MAIN_TASKS),
     ("results", "05_combined", MAIN_TASKS),
     ("results", "05_imbalance", MAIN_TASKS),
-    ("results_nokw", "02_fusion", ODIR_TASK),
-    ("results_nokw", "02_modality_ablation", ODIR_TASK),
-    ("results_nokw", "03_graph_utilization", ODIR_TASK),
-    ("results_nokw", "03_weighting", ODIR_TASK),
-    ("results_nokw", "04_missing_modality", ODIR_TASK),
-    ("results_nokw", "05_combined", ODIR_TASK),
-    ("results_nokw", "05_imbalance_lite", ODIR_TASK),
-    ("results_thr", "06_threshold_matched", MAIN_TASKS + ODIR_TASK),
+    ("results/nokw", "02_fusion", ODIR_TASK),
+    ("results/nokw", "02_modality_ablation", ODIR_TASK),
+    ("results/nokw", "03_graph_utilization", ODIR_TASK),
+    ("results/nokw", "03_weighting", ODIR_TASK),
+    ("results/nokw", "04_missing_modality", ODIR_TASK),
+    ("results/nokw", "05_combined", ODIR_TASK),
+    ("results/nokw", "05_imbalance_lite", ODIR_TASK),
+    ("results/thr", "06_threshold_matched", MAIN_TASKS + ODIR_TASK),
 ]
 
 # metrik utama per dataset: positif jarang -> recall dulu, hampir seimbang -> auroc dan f1 macro

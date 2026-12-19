@@ -11,7 +11,7 @@
 #     export KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1
 #     .venv/bin/python scripts/run_sweep.py natural
 #     .venv/bin/python scripts/run_sweep.py sweep
-# hasil per (study, cohort, rate, seed) ke results_sweep/, resumable
+# hasil per (study, cohort, rate, seed) ke results/sweep/, resumable
 
 import sys
 import time
@@ -25,7 +25,7 @@ warnings.filterwarnings("ignore")
 from mesgraph import config  # noqa: E402
 
 config.USE_ODIR_KEYWORDS = False
-OUT = ROOT / "results_sweep" / ("quick" if config.QUICK else "")
+OUT = ROOT / "results/sweep" / ("quick" if config.QUICK else "")
 OUT.mkdir(parents=True, exist_ok=True)
 
 import numpy as np  # noqa: E402

@@ -1,5 +1,5 @@
 # Re-runs ONLY odir-5k-binary with USE_ODIR_KEYWORDS=False set BEFORE importing mesgraph.data,
-# and patches the odir-5k-binary rows in results_v2/*.csv cleanly.
+# and patches the odir-5k-binary rows in results/v2/*.csv cleanly.
 
 import sys
 import time
@@ -30,7 +30,7 @@ from run_mes_v2 import GatedResidualGNN, build_supervised_mes_graph, eval_metric
 from run_imbalance_v2 import eval_with_completeness, make_mes_net, train_custom_loss
 from run_efficiency_bench import count_params
 
-OUT = ROOT / "results_v2"
+OUT = ROOT / "results/v2"
 TASK = "odir-5k-binary"
 
 

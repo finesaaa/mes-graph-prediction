@@ -39,7 +39,7 @@ from mesgraph.experiment import iterate_folds
 from mesgraph.graph import build_graph, edge_homophily, modality_correlation
 from run_mes_v2 import build_supervised_mes_graph
 
-FIG_DIR = ROOT / "paper" / "figures"
+FIG_DIR = ROOT / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 

@@ -42,8 +42,13 @@ from run_mes_v2 import build_supervised_mes_graph
 import os
 COMMA = os.environ.get("FIG_COMMA") == "1"
 DEC = lambda x: x.replace(".", ",") if COMMA else x
-FIG_DIR = ROOT / "paper" / ("figures_vclaude_id" if COMMA else "figures_vclaude")
-plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Times", "STIXGeneral"], "mathtext.fontset": "stix", "font.size": 9, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.8, "pdf.fonttype": 42})
+# folder output figure, bisa diganti lewat env FIG_OUT
+FIG_DIR = (
+    Path(os.environ["FIG_OUT"])
+    if os.environ.get("FIG_OUT")
+    else ROOT / "figures"
+)
+plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Times", "STIXGeneral"], "mathtext.fontset": "stix", "font.size": 8, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.8, "pdf.fonttype": 42})
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -67,11 +72,11 @@ def make_graph_viz(ctx):
 
     graphs = [
         ("Naive (zero-filled)", g_naive),
-        ("MES hybrid", g_hyb),
-        ("Supervised-MES", g_sup),
+        ("Hybrid weights", g_hyb),
+        ("Supervised weights", g_sup),
     ]
 
-    fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.3), dpi=300)
+    fig, axes = plt.subplots(1, 3, figsize=(7.16, 3.0), dpi=300)
     marker_map = {2: "^", 3: "s", 4: "o"}
 
     for ax, (title, gobj) in zip(axes, graphs):
@@ -91,8 +96,8 @@ def make_graph_viz(ctx):
 
         pos = nx.spring_layout(G, seed=42, k=0.45, iterations=60)
         # Draw edges: heterophilous in red, homophilous in light slate
-        nx.draw_networkx_edges(G, pos, edgelist=hom_edges, ax=ax, edge_color="#B8B8B8", alpha=0.7, width=0.6)
-        nx.draw_networkx_edges(G, pos, edgelist=het_edges, ax=ax, edge_color="#1B2D57", alpha=0.75, width=0.8, style="--")
+        nx.draw_networkx_edges(G, pos, edgelist=hom_edges, ax=ax, edge_color="#B8B8B8", alpha=0.7, width=0.5)
+        nx.draw_networkx_edges(G, pos, edgelist=het_edges, ax=ax, edge_color="#1B2D57", alpha=0.75, width=0.7, style="--")
 
         # Draw nodes by completeness marker & outcome color
         for m_cnt, mk in marker_map.items():
@@ -102,26 +107,26 @@ def make_graph_viz(ctx):
                     nx.draw_networkx_nodes(
                         G, pos, nodelist=nodelist, ax=ax,
                         node_color=col, node_shape=mk,
-                        node_size=55 if lbl == 1 else 36,
-                        edgecolors="#333333", linewidths=0.4, alpha=0.95,
+                        node_size=26 if lbl == 1 else 16,
+                        edgecolors="#333333", linewidths=0.3, alpha=0.95,
                     )
 
         h_full = edge_homophily(gobj.edge_index, y)
         sub_h = len(hom_edges) / max(len(hom_edges) + len(het_edges), 1)
-        ax.set_title(DEC(f"{title}\nhomophily {h_full:.3f} (subgraph {sub_h:.3f})"), fontsize=9)
+        ax.set_title(DEC(f"{title}\nhomophily {h_full:.3f} (subgraph {sub_h:.3f})"), fontsize=8)
         ax.axis("off")
 
     legend_elems = [
-        Line2D([0], [0], marker="o", color="w", label="survived", markerfacecolor="#2B4FD6", markeredgecolor="#333333", markersize=7),
-        Line2D([0], [0], marker="o", color="w", label="died within 12 months", markerfacecolor="#E8A33A", markeredgecolor="#333333", markersize=7.5),
-        Line2D([0], [0], marker="^", color="w", label="2 modalities", markerfacecolor="#8A8A8A", markersize=7),
-        Line2D([0], [0], marker="s", color="w", label="3 modalities", markerfacecolor="#8A8A8A", markersize=6.5),
-        Line2D([0], [0], marker="o", color="w", label="4 modalities", markerfacecolor="#8A8A8A", markersize=7),
+        Line2D([0], [0], marker="o", color="w", label="survived", markerfacecolor="#2B4FD6", markeredgecolor="#333333", markersize=5.5),
+        Line2D([0], [0], marker="o", color="w", label="died within 12 months", markerfacecolor="#E8A33A", markeredgecolor="#333333", markersize=6),
+        Line2D([0], [0], marker="^", color="w", label="2 modalities", markerfacecolor="#8A8A8A", markersize=5.5),
+        Line2D([0], [0], marker="s", color="w", label="3 modalities", markerfacecolor="#8A8A8A", markersize=5),
+        Line2D([0], [0], marker="o", color="w", label="4 modalities", markerfacecolor="#8A8A8A", markersize=5.5),
         Line2D([0], [0], color="#B8B8B8", lw=1.2, label="edge, same label"),
         Line2D([0], [0], color="#1B2D57", lw=1.2, ls="--", label="edge, different label"),
     ]
-    fig.legend(handles=legend_elems, loc="lower center", ncol=4, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, -0.02))
-    plt.tight_layout(rect=[0, 0.08, 1, 1])
+    fig.legend(handles=legend_elems, loc="lower center", ncol=4, frameon=False, fontsize=7.5, bbox_to_anchor=(0.5, -0.03))
+    plt.tight_layout(rect=[0, 0.12, 1, 1])
     out_path = FIG_DIR / "fig_graph_viz.pdf"
     fig.savefig(out_path, bbox_inches="tight")
     plt.close(fig)
@@ -150,9 +155,9 @@ def make_ct_mnar_diag(data, ctx):
 
     # Panel B: MNAR Mortality Rate by Modality Completeness & CT Status
     groups = [
-        ("2 modalities", n_mod == 2),
-        ("3 modalities", n_mod == 3),
-        ("4 modalities\n(complete)", n_mod == 4),
+        ("2 mod.", n_mod == 2),
+        ("3 mod.", n_mod == 3),
+        ("4 mod.\n(complete)", n_mod == 4),
         (DEC("CT missing\n(61.9%)"), A[:, mod_names.index("ct")] == 0),
         (DEC("CT observed\n(38.1%)"), A[:, mod_names.index("ct")] == 1),
     ]
@@ -162,34 +167,34 @@ def make_ct_mnar_diag(data, ctx):
         g_rates.append(100.0 * y[mask].mean())
         g_counts.append(int(mask.sum()))
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.0), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 2.9), dpi=300)
 
     # Plot Panel A
     x = np.arange(len(mod_names))
     colors = ["#2B4FD6"] * 4
-    bars = ax1.bar(x, aucs, color=colors, width=0.5)
+    bars = ax1.bar(x, aucs, color=colors, width=0.55)
     ax1.axhline(0.5, color="#8A8A8A", linestyle="--", linewidth=0.9, label=DEC("chance (0.50)"))
     for b, auc, av in zip(bars, aucs, avails):
-        ax1.text(b.get_x() + b.get_width() / 2, auc + 0.015, DEC(f"{auc:.3f}\n({av:.0f}% available)"), ha="center", va="bottom", fontsize=8)
+        ax1.text(b.get_x() + b.get_width() / 2, auc + 0.015, DEC(f"{auc:.3f}\n({av:.0f}% avail.)"), ha="center", va="bottom", fontsize=7.5)
     ax1.set_xticks(x)
-    ax1.set_xticklabels([{"clinical": "Clinical", "genomic": "Genomic", "wsi": "WSI", "ct": "CT"}.get(m, m) for m in mod_names], fontsize=9)
+    ax1.set_xticklabels([{"clinical": "Clinical", "genomic": "Genomic", "wsi": "WSI", "ct": "CT"}.get(m, m) for m in mod_names], fontsize=8)
     ax1.set_ylim(0.4, 0.92)
-    ax1.set_ylabel("Out-of-fold AUROC, one modality", fontsize=9)
-    ax1.set_title("(a) Signal of each modality", fontsize=9.5, loc="left")
-    ax1.legend(loc="upper right", fontsize=8, frameon=False)
+    ax1.set_ylabel("Out-of-fold AUROC", fontsize=8)
+    ax1.set_title("(a) Signal of each modality", fontsize=8.5, loc="left")
+    ax1.legend(loc="upper right", fontsize=7.5, frameon=False)
     
     # Plot Panel B
     x2 = np.arange(len(g_labels))
     c2 = ["#2B4FD6"] * 3 + ["#9EC5F8"] * 2
     bars2 = ax2.bar(x2, g_rates, color=c2, width=0.5)
     for b, r, cnt in zip(bars2, g_rates, g_counts):
-        ax2.text(b.get_x() + b.get_width() / 2, r + 0.6, DEC(f"{r:.1f}%\n(n={cnt})"), ha="center", va="bottom", fontsize=8)
+        ax2.text(b.get_x() + b.get_width() / 2, r + 0.6, DEC(f"{r:.1f}%\n(n={cnt})"), ha="center", va="bottom", fontsize=7.5)
     ax2.axvline(2.5, color="#B8B8B8", linestyle=":", linewidth=1.0)
     ax2.set_xticks(x2)
-    ax2.set_xticklabels(g_labels, fontsize=8.5)
+    ax2.set_xticklabels(g_labels, fontsize=7.5)
     ax2.set_ylim(0, 28)
-    ax2.set_ylabel("12-month mortality (%)", fontsize=9)
-    ax2.set_title("(b) Mortality by availability", fontsize=9.5, loc="left")
+    ax2.set_ylabel("12-month mortality (%)", fontsize=8)
+    ax2.set_title("(b) Mortality by availability", fontsize=8.5, loc="left")
     
     if COMMA:
         from matplotlib.ticker import FuncFormatter

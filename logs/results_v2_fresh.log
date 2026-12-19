@@ -1,0 +1,60 @@
+
+=== Running MES-v2 on mmist-ccrcc (n=580) ===
+Finished mmist-ccrcc in 55.4s
+
+=== Running MES-v2 on upenn-gbm (n=606) ===
+Finished upenn-gbm in 88.4s
+
+=== Running MES-v2 on odir-5k-binary (n=3500) ===
+Finished odir-5k-binary in 226.5s
+
+=== EDGE HOMOPHILY (Mean over 15 splits) ===
+                           homophily_all  homophily_test
+task           graph                                    
+mmist-ccrcc    auroc_mes          0.8553          0.8560
+               mes_hybrid         0.8480          0.8492
+               naive              0.8308          0.8316
+               sup_mes            0.8582          0.8518
+odir-5k-binary auroc_mes          0.5443          0.5440
+               mes_hybrid         0.5446          0.5451
+               naive              0.5988          0.5986
+               sup_mes            0.5494          0.5490
+upenn-gbm      auroc_mes          0.5635          0.5636
+               mes_hybrid         0.5699          0.5669
+               naive              0.5513          0.5464
+               sup_mes            0.6216          0.5901
+
+=== PERFORMANCE SUMMARY (Mean over 15 splits) ===
+                                  auroc   auprc  ...  recall_05  recall_tuned
+task           method                            ...                         
+mmist-ccrcc    mes_orig          0.7553  0.3515  ...     0.6727        0.4061
+               mes_v2_sup_bce    0.7361  0.3257  ...     0.1697        0.3273
+               mes_v2_sup_cw     0.7537  0.3472  ...     0.6424        0.4000
+               sup_mes_gnn_only  0.6405  0.2302  ...     0.4606        0.1697
+               xgb_cw            0.7377  0.3283  ...     0.1455        0.3152
+odir-5k-binary mes_orig          0.7007  0.4990  ...     0.6751        0.5365
+               mes_v2_sup_bce    0.7039  0.5019  ...     0.3146        0.5488
+               mes_v2_sup_cw     0.7057  0.5035  ...     0.6635        0.5556
+               sup_mes_gnn_only  0.7148  0.5154  ...     0.6711        0.5588
+               xgb_cw            0.7004  0.4981  ...     0.5643        0.5465
+upenn-gbm      mes_orig          0.7160  0.6880  ...     0.6491        0.6226
+               mes_v2_sup_bce    0.7120  0.6804  ...     0.5723        0.6025
+               mes_v2_sup_cw     0.7121  0.6810  ...     0.6088        0.6327
+               sup_mes_gnn_only  0.6735  0.6193  ...     0.4289        0.6088
+               xgb_cw            0.7122  0.6815  ...     0.5862        0.6428
+
+[15 rows x 6 columns]
+
+=== PAIRED WILCOXON vs xgb_cw (AUROC) ===
+mmist-ccrcc     | mes_orig         | dAUROC=+0.0177 | wins=13/15 | p=0.0115
+mmist-ccrcc     | mes_v2_sup_cw    | dAUROC=+0.0160 | wins=12/15 | p=0.0356
+mmist-ccrcc     | mes_v2_sup_bce   | dAUROC=-0.0016 | wins= 4/15 | p=0.5045
+mmist-ccrcc     | sup_mes_gnn_only | dAUROC=-0.0971 | wins= 3/15 | p=0.0103
+upenn-gbm       | mes_orig         | dAUROC=+0.0038 | wins=10/15 | p=0.0170
+upenn-gbm       | mes_v2_sup_cw    | dAUROC=-0.0001 | wins= 8/15 | p=0.8139
+upenn-gbm       | mes_v2_sup_bce   | dAUROC=-0.0002 | wins= 8/15 | p=0.9164
+upenn-gbm       | sup_mes_gnn_only | dAUROC=-0.0387 | wins= 3/15 | p=0.0084
+odir-5k-binary  | mes_orig         | dAUROC=+0.0002 | wins=11/15 | p=0.3591
+odir-5k-binary  | mes_v2_sup_cw    | dAUROC=+0.0053 | wins=14/15 | p=0.0001
+odir-5k-binary  | mes_v2_sup_bce   | dAUROC=+0.0035 | wins=11/15 | p=0.0084
+odir-5k-binary  | sup_mes_gnn_only | dAUROC=+0.0144 | wins=11/15 | p=0.0067

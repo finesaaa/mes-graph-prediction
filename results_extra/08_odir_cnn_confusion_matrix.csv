@@ -1,2 +1,0 @@
-task,method,label,tn,fp,fn,tp
-odir-5k-binary,p_cnn_resnet50_sum,positive,1670,690,436,704

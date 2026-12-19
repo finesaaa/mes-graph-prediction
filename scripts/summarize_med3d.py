@@ -13,7 +13,7 @@ from scipy.stats import wilcoxon
 from sklearn.metrics import roc_auc_score
 
 warnings.filterwarnings("ignore")
-OUT = Path(__file__).resolve().parents[1] / "results_med3d"
+OUT = Path(__file__).resolve().parents[1] / "results/med3d"
 
 pred = pd.read_csv(OUT / "05_med3d_predictions.csv")
 res = pd.read_csv(OUT / "05_med3d_results.csv")

@@ -14,12 +14,12 @@ from sklearn.metrics import roc_auc_score
 
 warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "results_summary"
+OUT = ROOT / "results/summary"
 OUT.mkdir(exist_ok=True)
 SOURCES = [
-    ("results_med3d", "05_med3d"),
-    ("results_impute", "06_impute"),
-    ("results_features", "07_features"),
+    ("results/med3d", "05_med3d"),
+    ("results/impute", "06_impute"),
+    ("results/features", "07_features"),
 ]
 METRICS = ["auroc", "recall_pos", "balanced_accuracy"]
 

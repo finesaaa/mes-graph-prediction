@@ -17,7 +17,7 @@ warnings.filterwarnings("ignore")
 
 from mesgraph import config  # noqa: E402
 
-config.RESULTS_DIR = ROOT / "results_impute" / ("quick" if config.QUICK else "")
+config.RESULTS_DIR = ROOT / "results/impute" / ("quick" if config.QUICK else "")
 
 import numpy as np  # noqa: E402
 import torch  # noqa: E402

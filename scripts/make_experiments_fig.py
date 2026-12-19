@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyArrowPatch, Rectangle
 
 ROOT = Path(__file__).resolve().parents[1]
-PDF_PATH = ROOT / "paper" / "figures" / "experiments.pdf"
+PDF_PATH = ROOT / "figures" / "experiments.pdf"
 
 BLUE, NAVY, LIGHT, AMBER, GREY = "#2B4FD6", "#1B2D57", "#9EC5F8", "#E8A33A", "#8A8A8A"
 PALE = "#DCE9FB"

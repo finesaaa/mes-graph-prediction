@@ -1,4 +1,4 @@
-# ringkasan results_sweep: tabel per missing rate, uji berpasangan, dan angka untuk paper
+# ringkasan results/sweep: tabel per missing rate, uji berpasangan, dan angka untuk paper
 #
 #     .venv/bin/python scripts/summarize_sweep.py
 
@@ -10,7 +10,7 @@ import pandas as pd
 from scipy.stats import wilcoxon
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "results_sweep"
+OUT = ROOT / "results/sweep"
 METRICS = ["auroc", "auprc", "recall_tuned", "f1_macro_tuned", "recall_05"]
 
 

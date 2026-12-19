@@ -3,7 +3,7 @@
 #
 # jalankan dari root repo:
 #   .venv/bin/python scripts/ttest_ptests.py
-# output: results_summary/ptests_ttest.csv
+# output: results/summary/ptests_ttest.csv
 # catatan: paired t-test biasa terlalu optimistis karena fold saling bergantung;
 # versi corrected memakai varians (1/n + n_test/n_train) * s^2, df = n - 1
 
@@ -64,7 +64,7 @@ def holm(p):
 
 
 def main():
-    df = pd.concat([load("results", MAIN), load("results_nokw", ODIR), load("results_thr", MAIN + ODIR)])
+    df = pd.concat([load("results", MAIN), load("results/nokw", ODIR), load("results/thr", MAIN + ODIR)])
     rows = []
     for task, d in df.groupby("task"):
         d = d.drop_duplicates(["method", "seed", "fold"]).set_index(["method", "seed", "fold"])
@@ -95,7 +95,7 @@ def main():
     out = pd.DataFrame(rows)
     out["p_t_corrected_holm"] = out.groupby("metric")["p_t_corrected"].transform(lambda s: holm(s))
     out = out.round(4)
-    out.to_csv(ROOT / "results_summary" / "ptests_ttest.csv", index=False)
+    out.to_csv(ROOT / "results/summary" / "ptests_ttest.csv", index=False)
     print(len(out), "tests")
     for c in ["p_wilcoxon", "p_t", "p_t_corrected", "p_t_corrected_holm"]:
         print(c, int((out[c] < 0.05).sum()))

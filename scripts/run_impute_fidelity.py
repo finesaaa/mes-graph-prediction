@@ -21,7 +21,7 @@ from mesgraph.experiment import iterate_folds  # noqa: E402
 from mesgraph.graph import build_graph  # noqa: E402
 from mesgraph.impute_graph import IMPUTERS  # noqa: E402
 
-OUT = ROOT / "results_impute" / ("quick" if config.QUICK else "")
+OUT = ROOT / "results/impute" / ("quick" if config.QUICK else "")
 OUT.mkdir(parents=True, exist_ok=True)
 TASKS = ["mmist-ccrcc-ct-mri", "mmist-ccrcc-ct-mri-full618"]
 

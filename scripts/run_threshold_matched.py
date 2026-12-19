@@ -1,12 +1,12 @@
 # baseline xgboost yang lebih adil: threshold tuning ke balanced accuracy
 # dan balancing penuh untuk odir tanpa keyword, keduanya resumable
 #
-# 06_threshold_matched -> results_thr/ (mmist, upenn, odir binary tanpa keyword)
+# 06_threshold_matched -> results/thr/ (mmist, upenn, odir binary tanpa keyword)
 #   xgb_f1_thr       xgboost tanpa balancing, threshold memaksimalkan f1 macro
 #   xgb_bacc_thr     xgboost tanpa balancing, threshold memaksimalkan balanced accuracy
 #   xgb_cw_bacc_thr  xgboost class weight, threshold memaksimalkan balanced accuracy
 #   graph_bacc_thr   proposed graph class weight, threshold memaksimalkan balanced accuracy
-# 05_imbalance_lite -> results_nokw/ (odir binary): i0, i1, i3, i4, i6
+# 05_imbalance_lite -> results/nokw/ (odir binary): i0, i1, i3, i4, i6
 #
 # jalankan dari root repo (macOS: dua env var wajib):
 #     export KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1
@@ -128,6 +128,6 @@ def step(name, outdir, fn, tasks):
     stamp(f"DONE  {name} in {(time.time() - t) / 60:.1f} min")
 
 
-step("06_threshold_matched", "results_thr", threshold_methods, TASKS)
-step("05_imbalance_lite", "results_nokw", imbalance_lite_methods, ["odir-5k-binary"])
+step("06_threshold_matched", "results/thr", threshold_methods, TASKS)
+step("05_imbalance_lite", "results/nokw", imbalance_lite_methods, ["odir-5k-binary"])
 stamp("ALL DONE")

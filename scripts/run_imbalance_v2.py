@@ -35,7 +35,7 @@ from mesgraph.experiment import iterate_folds
 from mesgraph.models import ResidualGNN
 from mesgraph.training import as_2d, predict_torch, set_seed, to_batch
 
-OUT = ROOT / "results_v2"
+OUT = ROOT / "results/v2"
 OUT.mkdir(exist_ok=True)
 TASKS = ["mmist-ccrcc", "upenn-gbm", "odir-5k-binary"]
 

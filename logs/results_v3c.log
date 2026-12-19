@@ -1,0 +1,38 @@
+
+=== mmist-ccrcc (n=580) ===
+finished mmist-ccrcc in 558.4s
+
+=== upenn-gbm (n=606) ===
+finished upenn-gbm in 874.7s
+
+=== odir-5k-binary (n=3500) ===
+finished odir-5k-binary in 1189.7s
+                                 auroc  bacc_tuned
+task           learner method                     
+mmist-ccrcc    lr      early     0.723       0.631
+                       experts   0.762       0.678
+                       proposed  0.762       0.688
+               rf      early     0.768       0.638
+                       experts   0.799       0.683
+                       proposed  0.796       0.684
+               xgb     early     0.746       0.610
+                       experts   0.789       0.675
+                       proposed  0.786       0.665
+odir-5k-binary lr      early     0.707       0.630
+                       experts   0.713       0.635
+                       proposed  0.713       0.635
+               rf      early     0.692       0.620
+                       experts   0.696       0.619
+                       proposed  0.710       0.629
+               xgb     early     0.701       0.631
+                       experts   0.705       0.628
+                       proposed  0.710       0.631
+upenn-gbm      lr      early     0.630       0.584
+                       experts   0.740       0.673
+                       proposed  0.741       0.669
+               rf      early     0.702       0.634
+                       experts   0.740       0.661
+                       proposed  0.740       0.663
+               xgb     early     0.709       0.647
+                       experts   0.725       0.653
+                       proposed  0.727       0.650

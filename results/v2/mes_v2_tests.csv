@@ -1,0 +1,10 @@
+task,a,b,d_auroc,sd,wins,n,p_wilcoxon,p_t_corrected,p_wilcoxon_holm,p_t_corrected_holm
+mmist-ccrcc,MES-Graph (proposed),XGBoost,0.0272,0.0233,14,15,0.0004,0.0575,0.0038,0.5171
+mmist-ccrcc,MES-Graph (basic),XGBoost,0.0172,0.0246,11,15,0.0302,0.2351,0.1809,1.0
+mmist-ccrcc,MES-Graph (proposed),MES-Graph (basic),0.01,0.0202,11,15,0.0355,0.3936,0.1809,1.0
+odir-5k-binary,MES-Graph (proposed),XGBoost,0.0042,0.0054,11,15,0.0151,0.195,0.1206,1.0
+odir-5k-binary,MES-Graph (basic),XGBoost,0.0003,0.0017,10,15,0.3591,0.724,0.7183,1.0
+odir-5k-binary,MES-Graph (proposed),MES-Graph (basic),0.0038,0.0058,11,15,0.0215,0.2624,0.1508,1.0
+upenn-gbm,MES-Graph (proposed),XGBoost,0.0002,0.0031,6,15,0.5996,0.8909,0.7183,1.0
+upenn-gbm,MES-Graph (basic),XGBoost,0.0012,0.016,11,15,0.1401,0.8988,0.5606,1.0
+upenn-gbm,MES-Graph (proposed),MES-Graph (basic),-0.0009,0.0153,4,15,0.1724,0.916,0.5606,1.0

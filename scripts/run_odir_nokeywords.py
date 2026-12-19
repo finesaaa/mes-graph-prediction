@@ -3,7 +3,7 @@
 # keywords menurunkan label (lihat notebook 01), jadi experiment inti diulang
 # hanya dengan left fundus, right fundus, dan demographics
 # definisi method disalin dari notebook 02 sampai 05
-# hasil ke results_nokw/ (quick mode: results_nokw/quick/), resumable
+# hasil ke results/nokw/ (quick mode: results/nokw/quick/), resumable
 #
 # jalankan dari root repo (macOS: dua env var wajib, tanpanya segfault karena
 # torch dan xgboost memuat libomp yang berbeda):
@@ -24,7 +24,7 @@ from mesgraph import config  # noqa: E402
 
 # harus di-set SEBELUM mesgraph.data diimport (data.py membaca flag saat import)
 config.USE_ODIR_KEYWORDS = False
-config.RESULTS_DIR = ROOT / "results_nokw" / ("quick" if config.QUICK else "")
+config.RESULTS_DIR = ROOT / "results/nokw" / ("quick" if config.QUICK else "")
 
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402

@@ -1,0 +1,23 @@
+
+=== mmist-ccrcc (n=580) ===
+finished mmist-ccrcc in 157.5s
+
+=== upenn-gbm (n=606) ===
+finished upenn-gbm in 459.6s
+
+=== odir-5k-binary (n=3500) ===
+finished odir-5k-binary in 516.2s
+                         auroc  recall_tuned  bacc_tuned  bacc_05
+task           method                                            
+mmist-ccrcc    pe_cw     0.789         0.391       0.661    0.721
+               pe_smote  0.793         0.439       0.680    0.721
+               pe_us     0.785         0.391       0.654    0.716
+               xgb_cw    0.747         0.327       0.617    0.567
+odir-5k-binary pe_cw     0.707         0.556       0.631    0.642
+               pe_smote  0.706         0.557       0.633    0.639
+               pe_us     0.706         0.554       0.632    0.640
+               xgb_cw    0.702         0.550       0.633    0.635
+upenn-gbm      pe_cw     0.727         0.631       0.656    0.665
+               pe_smote  0.727         0.631       0.656    0.665
+               pe_us     0.727         0.631       0.656    0.665
+               xgb_cw    0.711         0.602       0.647    0.650

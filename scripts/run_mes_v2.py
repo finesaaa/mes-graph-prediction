@@ -35,7 +35,12 @@ from mesgraph.models import GraphEncoder
 from mesgraph.pipelines import early_fusion
 from mesgraph.training import predict_torch, to_batch, train_torch
 
-OUT = ROOT / "results_v2"
+import os
+
+# MESGRAPH_SEEDS="3,4,5" runs on fresh seeds; MESGRAPH_OUT sets the output folder
+if os.environ.get("MESGRAPH_SEEDS"):
+    config.SEEDS = [int(s) for s in os.environ["MESGRAPH_SEEDS"].split(",")]
+OUT = ROOT / os.environ.get("MESGRAPH_OUT", "results/v2")
 OUT.mkdir(exist_ok=True)
 TASKS = ["mmist-ccrcc", "upenn-gbm", "odir-5k-binary"]
 

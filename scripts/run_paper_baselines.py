@@ -4,7 +4,7 @@
 #                           agregasi mean atau cat, opsional reconstruction loss
 # - 08_odir_cnn           : fine-tuning CNN end-to-end ala OIA-ODIR, ResNet-50 bersama untuk
 #                           mata kiri dan kanan, fusi SUM, label binary normal (tanpa keyword)
-# hasil ke results_extra/ (quick mode: results_extra/quick/), resumable per step
+# hasil ke results/extra/ (quick mode: results/extra/quick/), resumable per step
 #
 # catatan: CNN hanya seed 0 x 5 fold (15 fold terlalu berat untuk fine-tuning gambar)
 #
@@ -27,7 +27,7 @@ from mesgraph import config  # noqa: E402
 
 # harus di-set SEBELUM mesgraph.data diimport
 config.USE_ODIR_KEYWORDS = False
-config.RESULTS_DIR = ROOT / "results_extra" / ("quick" if config.QUICK else "")
+config.RESULTS_DIR = ROOT / "results/extra" / ("quick" if config.QUICK else "")
 
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
@@ -36,7 +36,7 @@ import torch.nn as nn  # noqa: E402
 from mesgraph.experiment import run_experiment  # noqa: E402
 from mesgraph.training import pos_weight, set_seed  # noqa: E402
 
-IMAGE_CACHE = ROOT / "results_extra" / "cache"
+IMAGE_CACHE = ROOT / "results/extra" / "cache"
 
 
 def stamp(msg):

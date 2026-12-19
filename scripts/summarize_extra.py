@@ -1,4 +1,4 @@
-# ringkas hasil results_extra: AUROC dihitung dari prob per (seed, fold), lalu dirata-rata
+# ringkas hasil results/extra: AUROC dihitung dari prob per (seed, fold), lalu dirata-rata
 # jalankan dari root repo: .venv/bin/python scripts/summarize_extra.py
 
 from pathlib import Path
@@ -7,7 +7,7 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "results_extra"
+OUT = ROOT / "results/extra"
 
 
 def binary_summary(name):

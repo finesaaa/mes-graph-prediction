@@ -18,7 +18,7 @@ warnings.filterwarnings("ignore")
 
 from mesgraph import config  # noqa: E402
 
-config.RESULTS_DIR = ROOT / "results_med3d" / ("quick" if config.QUICK else "")
+config.RESULTS_DIR = ROOT / "results/med3d" / ("quick" if config.QUICK else "")
 
 from mesgraph.baselines import graph_correction  # noqa: E402
 from mesgraph.experiment import run_experiment  # noqa: E402

@@ -1,0 +1,29 @@
+
+=== mmist-ccrcc (n=580) ===
+finished mmist-ccrcc in 222.0s
+
+=== upenn-gbm (n=606) ===
+finished upenn-gbm in 506.8s
+
+=== odir-5k-binary (n=3500) ===
+finished odir-5k-binary in 700.1s
+                                 auroc  auprc  bacc_tuned
+task           variant method                            
+mmist-ccrcc    mask    early     0.746  0.324       0.610
+                       experts   0.789  0.422       0.675
+                       proposed  0.787  0.416       0.669
+               nomask  early     0.739  0.310       0.609
+                       experts   0.795  0.412       0.675
+                       proposed  0.787  0.399       0.665
+odir-5k-binary mask    early     0.701  0.501       0.631
+                       experts   0.705  0.507       0.628
+                       proposed  0.709  0.512       0.629
+               nomask  early     0.699  0.499       0.628
+                       experts   0.702  0.503       0.629
+                       proposed  0.706  0.507       0.631
+upenn-gbm      mask    early     0.709  0.673       0.647
+                       experts   0.725  0.688       0.653
+                       proposed  0.727  0.690       0.652
+               nomask  early     0.707  0.667       0.639
+                       experts   0.717  0.677       0.642
+                       proposed  0.719  0.680       0.645

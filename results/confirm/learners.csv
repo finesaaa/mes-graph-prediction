@@ -1,0 +1,10 @@
+task,learner,early,experts,proposed
+mmist-ccrcc,lr,0.7234,0.7623,0.7616
+mmist-ccrcc,rf,0.7678,0.7987,0.7965
+mmist-ccrcc,xgb,0.7461,0.7891,0.7861
+odir-5k-binary,lr,0.7069,0.7126,0.7131
+odir-5k-binary,rf,0.692,0.6959,0.7099
+odir-5k-binary,xgb,0.7008,0.7047,0.7105
+upenn-gbm,lr,0.6299,0.7396,0.7412
+upenn-gbm,rf,0.7022,0.7396,0.7404
+upenn-gbm,xgb,0.7094,0.7251,0.7269

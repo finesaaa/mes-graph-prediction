@@ -28,7 +28,7 @@ from mesgraph.graph import build_graph
 from mesgraph.models import MultimodalTransformer, ResidualGNN
 from mesgraph.training import fit_predict_sklearn, predict_torch, to_batch, train_torch
 
-OUT = ROOT / "results_v2"
+OUT = ROOT / "results/v2"
 OUT.mkdir(exist_ok=True)
 TASKS = ["mmist-ccrcc", "upenn-gbm", "odir-5k-binary"]
 

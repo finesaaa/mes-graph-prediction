@@ -1,0 +1,26 @@
+baseline,task,metric,diff,p
+"XGBoost, class weighting",mmist-ccrcc,recall,0.5515151515151515,0.0006289394206546051
+"XGBoost, class weighting",mmist-ccrcc,auroc,0.02389610389610388,0.15142822265625
+"XGBoost, class weighting",upenn-gbm,recall,0.07547169811320753,0.0009534539159260612
+"XGBoost, class weighting",upenn-gbm,auroc,0.01532623440407063,0.01025390625
+"XGBoost, class weighting",odir-5k-binary,recall,0.09853801169590644,0.0006533107814151373
+"XGBoost, class weighting",odir-5k-binary,auroc,0.007566099216968973,0.01507568359375
+"XGBoost, tuned threshold",mmist-ccrcc,recall,0.24242424242424246,0.0009646226188569388
+"XGBoost, tuned threshold",upenn-gbm,recall,0.07295597484276728,0.22120140670461563
+"XGBoost, tuned threshold",odir-5k-binary,recall,-0.07807017543859648,0.015764410937974083
+"Transformer, masking",mmist-ccrcc,recall,0.19999999999999993,0.002267284344470194
+"Transformer, masking",mmist-ccrcc,auroc,0.17627705627705625,0.0006103515625
+"Transformer, masking",upenn-gbm,recall,0.006289308176100613,0.8749239886639539
+"Transformer, masking",upenn-gbm,auroc,0.0732712445109299,0.0006103515625
+"Transformer, masking",odir-5k-binary,recall,-0.02309941520467836,0.1912673028356976
+"Transformer, masking",odir-5k-binary,auroc,0.022140759738328897,0.00115966796875
+Clinical modality only,mmist-ccrcc,recall,0.13333333333333336,0.014186149394139513
+Clinical modality only,mmist-ccrcc,auroc,-0.030591630591630628,0.12404279309009482
+Clinical modality only,upenn-gbm,recall,-0.01006289308176102,0.5987250696528468
+Clinical modality only,upenn-gbm,auroc,0.027772684135179925,0.01507568359375
+"GNN-only, GCN",mmist-ccrcc,recall,0.10303030303030306,0.1316537784893847
+"GNN-only, GCN",mmist-ccrcc,auroc,0.050620490620490594,0.088338288719777
+"GNN-only, GCN",upenn-gbm,recall,0.03396226415094338,0.15379770263189058
+"GNN-only, GCN",upenn-gbm,auroc,0.026821245315189236,0.046782132998777204
+"GNN-only, GCN",odir-5k-binary,recall,0.06929824561403507,0.002857948071919034
+"GNN-only, GCN",odir-5k-binary,auroc,0.1458785558529091,6.103515625e-05

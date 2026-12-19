@@ -3,7 +3,7 @@
 # w4_cpm, w5_mes_cpm      : graph model (f8) pada graph cpm dan mes + cpm
 # g7_cpm, g7_mes_cpm      : koreksi graph pada xgboost (g7) dengan graph yang sama
 # w1_equal, g7_hybrid     : referensi yang dijalankan ulang pada split yang sama
-# odir-5k tanpa keywords, hasil ke results_cpm/
+# odir-5k tanpa keywords, hasil ke results/cpm/
 #
 # jalankan dari root repo:
 #     export KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1
@@ -21,7 +21,7 @@ from mesgraph import config  # noqa: E402
 
 # harus di-set sebelum mesgraph.data diimport
 config.USE_ODIR_KEYWORDS = False
-config.RESULTS_DIR = ROOT / "results_cpm" / ("quick" if config.QUICK else "")
+config.RESULTS_DIR = ROOT / "results/cpm" / ("quick" if config.QUICK else "")
 
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402

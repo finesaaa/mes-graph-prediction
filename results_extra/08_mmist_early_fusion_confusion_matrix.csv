@@ -1,5 +1,0 @@
-task,method,label,tn,fp,fn,tp
-mmist-ccrcc,p_early_mean,positive,1144,431,85,80
-mmist-ccrcc,p_early_cat,positive,1173,402,77,88
-mmist-ccrcc,p_early_mean_rec,positive,1192,383,82,83
-mmist-ccrcc,p_early_cat_rec,positive,1285,290,82,83

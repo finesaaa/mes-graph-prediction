@@ -1,0 +1,4 @@
+cohort,mask,nomask,splits_nomask_higher,n,p_wilcoxon
+mmist-ccrcc,0.7868,0.7872,23,45,0.6661
+upenn-gbm,0.7272,0.719,13,45,0.0016
+odir-5k-binary,0.709,0.7058,13,45,0.0006

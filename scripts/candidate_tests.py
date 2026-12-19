@@ -1,6 +1,6 @@
 # uji berpasangan dua kandidat model usulan vs baseline (lintas stage, seed x fold sama)
 # jalankan dari root repo: .venv/bin/python scripts/candidate_tests.py
-# output: results_summary/candidate_tests.csv
+# output: results/summary/candidate_tests.csv
 import sys, glob, pandas as pd
 from pathlib import Path
 from scipy.stats import wilcoxon
@@ -18,7 +18,7 @@ def load(folder,tasks):
         m=r.merge(a,on=K); m['stage']=st; out.append(m)
     return pd.concat(out)
 MAIN=['mmist-ccrcc','upenn-gbm']; ODIR=['odir-5k-binary']
-df=pd.concat([load('results',MAIN),load('results_nokw',ODIR),load('results_thr',MAIN+ODIR)])
+df=pd.concat([load('results',MAIN),load('results/nokw',ODIR),load('results/thr',MAIN+ODIR)])
 df=df.drop_duplicates(K+['stage'])
 cands=['g7_residual_gcn','graph_i4_class_weight']
 bases=['xgb_i4_class_weight','g0_xgb','g0_mlp','m1_masking','f0_clinical','f5_late_stacking','xgb_bacc_thr','xgb_i3_undersampling','xgb_i2_smote','graph_i0_none','f7_mm_transformer','g1_gcn']
@@ -34,4 +34,4 @@ for t,d in df.groupby('task'):
                 x=(A[met]-B[met]).dropna()
                 if len(x)<10: continue
                 rows.append(dict(task=t,cand=c,base=b,metric=met,A=A[met].mean(),B=B[met].mean(),diff=x.mean(),wins=int((x>0).sum()),n=len(x),p=wilcoxon(x).pvalue if x.any() else 1))
-o=pd.DataFrame(rows).round(4); o.to_csv('results_summary/candidate_tests.csv',index=False)
+o=pd.DataFrame(rows).round(4); o.to_csv('results/summary/candidate_tests.csv',index=False)

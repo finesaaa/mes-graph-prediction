@@ -2,7 +2,7 @@
 #
 # - 07_baseline_rerun : clinical+genomic saja (baseline terbaik paper mmist) di split kita
 # - 07_odir_multilabel: odir-5k multilabel tanpa keyword (keyword menurunkan label)
-# hasil ke results_extra/ (quick mode: results_extra/quick/), resumable
+# hasil ke results/extra/ (quick mode: results/extra/quick/), resumable
 #
 # jalankan dari root repo (macOS: dua env var di bawah wajib):
 #     export KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1
@@ -22,7 +22,7 @@ from mesgraph import config  # noqa: E402
 
 # harus di-set SEBELUM mesgraph.data diimport
 config.USE_ODIR_KEYWORDS = False
-config.RESULTS_DIR = ROOT / "results_extra" / ("quick" if config.QUICK else "")
+config.RESULTS_DIR = ROOT / "results/extra" / ("quick" if config.QUICK else "")
 
 import numpy as np  # noqa: E402
 import torch  # noqa: E402

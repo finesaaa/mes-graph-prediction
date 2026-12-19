@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Ellipse, FancyArrowPatch, FancyBboxPatch, Rectangle
 
 ROOT = Path(__file__).resolve().parents[1]
-PDF_PATH = ROOT / "paper" / "figures" / "framework.pdf"
+PDF_PATH = ROOT / "figures" / "framework.pdf"
 
 BLUE, NAVY, LIGHT, AMBER, GREY = "#2B4FD6", "#1B2D57", "#9EC5F8", "#E8A33A", "#8A8A8A"
 FILL_BLUE, FILL_AMBER = "#DCE9FB", "#F8E3BC"

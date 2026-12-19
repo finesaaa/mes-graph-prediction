@@ -2,7 +2,7 @@
 #
 # jalankan dari root repo:
 #   .venv/bin/python scripts/holm_ptests.py
-# output: results_summary/ptests_holm.csv
+# output: results/summary/ptests_holm.csv
 # keluarga uji: semua sel p-value di tabel (satu keluarga), plus keluarga per metrik
 
 import re
@@ -11,7 +11,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-TEX = (ROOT / "paper" / "main_id.tex").read_text()
+TEX = (ROOT / "docs" / "paper-lama" / "main_id.tex").read_text()
 COLS = [
     ("MMIST-ccRCC", "Recall"),
     ("MMIST-ccRCC", "AUROC"),
@@ -63,7 +63,7 @@ def main():
     df["sig_raw"] = df["p"] < 0.05
     df["sig_holm_all"] = df["p_holm_all"] < 0.05
     df["sig_holm_metric"] = df["p_holm_metric"] < 0.05
-    out = ROOT / "results_summary" / "ptests_holm.csv"
+    out = ROOT / "results/summary" / "ptests_holm.csv"
     df.round(4).to_csv(out, index=False)
     print(len(df), "tests;", df.sig_raw.sum(), "raw;", df.sig_holm_metric.sum(),
           "Holm/metric;", df.sig_holm_all.sum(), "Holm/all")

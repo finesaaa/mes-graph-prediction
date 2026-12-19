@@ -10,6 +10,7 @@ Satu notebook per stage, jalankan berurutan:
 | `04_missing_modality_experiments.ipynb` | m0 sampai m7, imputation fidelity | `04_*.csv` |
 | `05_class_imbalance_experiments.ipynb` | i0 sampai i6, combined c0 sampai c8 | `05_*.csv` |
 | `06_error_analysis.ipynb` | error graph vs XGBoost, dibaca dari prediksi stage 03 | `06_*.csv` |
+| `07_paper_figures.ipynb` | figure diagnostik paper: subgraph tiga konstruksi, sinyal modality dan missingness | `figures/*.pdf` |
 
 Komponen bersama ada di `src/mesgraph/`:
 

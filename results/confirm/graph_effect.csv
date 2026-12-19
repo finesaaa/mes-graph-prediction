@@ -1,0 +1,13 @@
+cohort,group,d_auroc,wins,n,p_wilcoxon,p_t_corrected
+mmist-ccrcc,Seeds 0-2,-0.0062,5,15,0.5748,0.5563
+mmist-ccrcc,Seeds 3-5,-0.0045,6,15,1.0,0.7515
+mmist-ccrcc,Seeds 6-8,-0.0074,4,15,1.0,0.6419
+mmist-ccrcc,All splits,-0.006,15,45,0.6805,0.6236
+upenn-gbm,Seeds 0-2,0.0056,6,15,0.3454,0.4963
+upenn-gbm,Seeds 3-5,0.0013,5,15,0.8613,0.8731
+upenn-gbm,Seeds 6-8,0.0016,7,15,0.4629,0.7678
+upenn-gbm,All splits,0.0029,18,45,0.468,0.671
+odir-5k-binary,Seeds 0-2,0.0041,10,15,0.0215,0.2338
+odir-5k-binary,Seeds 3-5,0.0043,14,15,0.002,0.2341
+odir-5k-binary,Seeds 6-8,0.0058,13,15,0.0015,0.1033
+odir-5k-binary,All splits,0.0047,37,45,0.0,0.1304

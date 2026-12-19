@@ -2,7 +2,7 @@
 #
 # jalankan dari root repo:
 #   .venv/bin/python scripts/paired_tests.py
-# output: results_summary/paired_tests.csv
+# output: results/summary/paired_tests.csv
 # catatan: fold dari seed yang sama saling bergantung, jadi p-value cukup untuk
 # melihat konsistensi, bukan bukti statistik yang ketat
 
@@ -21,38 +21,38 @@ ODIR = ["odir-5k-binary"]
 # (folder, stage, tasks, method A, method B): selisih dihitung A - B
 CONTRASTS = [
     ("results", "04_missing_modality", MAIN, "m7_proposed", "m1_masking"),
-    ("results_nokw", "04_missing_modality", ODIR, "m7_proposed", "m1_masking"),
+    ("results/nokw", "04_missing_modality", ODIR, "m7_proposed", "m1_masking"),
     ("results", "03_weighting", MAIN, "w2_correlation", "w1_equal"),
     ("results", "03_weighting", MAIN, "w1_equal", "w0_naive"),
-    ("results_nokw", "03_weighting", ODIR, "w1_equal", "w0_naive"),
+    ("results/nokw", "03_weighting", ODIR, "w1_equal", "w0_naive"),
     ("results", "03_graph_utilization", MAIN, "g3_gat", "g0_mlp"),
     ("results", "03_graph_utilization", MAIN, "g7_residual_gcn", "g1_gcn"),
-    ("results_nokw", "03_graph_utilization", ODIR, "g7_residual_gcn", "g1_gcn"),
+    ("results/nokw", "03_graph_utilization", ODIR, "g7_residual_gcn", "g1_gcn"),
     ("results", "03_graph_utilization", MAIN, "g7_residual_gcn", "g0_xgb"),
-    ("results_nokw", "03_graph_utilization", ODIR, "g7_residual_gcn", "g0_xgb"),
+    ("results/nokw", "03_graph_utilization", ODIR, "g7_residual_gcn", "g0_xgb"),
     ("results", "02_fusion", MAIN, "f8_proposed_graph", "f2_early_xgb"),
     ("results", "02_fusion", MAIN, "f0_clinical", "f8_proposed_graph"),
-    ("results_nokw", "02_fusion", ODIR, "f8_proposed_graph", "f2_early_xgb"),
+    ("results/nokw", "02_fusion", ODIR, "f8_proposed_graph", "f2_early_xgb"),
     ("results", "02_modality_ablation", MAIN, "full", "without_clinical"),
-    ("results_nokw", "02_modality_ablation", ODIR, "full", "without_right_fundus"),
+    ("results/nokw", "02_modality_ablation", ODIR, "full", "without_right_fundus"),
     ("results", "05_imbalance", MAIN, "graph_i4_class_weight", "graph_i0_none"),
     ("results", "05_imbalance", MAIN, "graph_i4_class_weight", "xgb_i4_class_weight"),
     (
-        "results_nokw",
+        "results/nokw",
         "05_imbalance_lite",
         ODIR,
         "graph_i4_class_weight",
         "graph_i0_none",
     ),
     (
-        "results_nokw",
+        "results/nokw",
         "05_imbalance_lite",
         ODIR,
         "graph_i4_class_weight",
         "xgb_i4_class_weight",
     ),
     (
-        "results_thr",
+        "results/thr",
         "06_threshold_matched",
         MAIN + ODIR,
         "graph_bacc_thr",
@@ -105,7 +105,7 @@ def main():
                     }
                 )
 
-    out_dir = ROOT / "results_summary"
+    out_dir = ROOT / "results/summary"
     out_dir.mkdir(exist_ok=True)
     df_out = pd.DataFrame(rows).round(4)
     df_out.to_csv(out_dir / "paired_tests.csv", index=False)
