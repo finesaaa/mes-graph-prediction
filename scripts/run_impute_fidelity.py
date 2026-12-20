@@ -1,5 +1,6 @@
 # fidelity imputation: sembunyikan modality pada test patient yang memilikinya, impute,
-# bandingkan dengan embedding sebenarnya (cosine dan rmse pada ruang yang sudah di-encode)
+# bandingkan dengan embedding sebenarnya (cosine dan rmse pada ruang yang sudah
+# di-encode)
 #
 # jalankan dari root repo:
 #     .venv/bin/python scripts/run_impute_fidelity.py
@@ -53,12 +54,21 @@ for task in TASKS:
             for name, p in preds.items():
                 rows.append(
                     {
-                        "task": data.name, "seed": ctx.seed, "fold": ctx.fold, "modality": m,
-                        "imputer": name, "n_hidden": len(hide),
+                        "task": data.name,
+                        "seed": ctx.seed,
+                        "fold": ctx.fold,
+                        "modality": m,
+                        "imputer": name,
+                        "n_hidden": len(hide),
                         "cosine": float(np.nanmean(cosine(truth, p))),
                         "rmse": float(np.sqrt(np.mean((truth - p) ** 2))),
                     }
                 )
 df = pd.DataFrame(rows)
 df.to_csv(OUT / "06_fidelity.csv", index=False)
-print(df.groupby(["task", "modality", "imputer"])[["cosine", "rmse"]].mean().round(3).to_string())
+print(
+    df.groupby(["task", "modality", "imputer"])[["cosine", "rmse"]]
+    .mean()
+    .round(3)
+    .to_string()
+)

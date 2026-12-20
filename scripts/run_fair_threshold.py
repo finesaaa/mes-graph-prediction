@@ -1,13 +1,14 @@
-# perbandingan adil graph correction vs base: threshold keduanya di-tune di validation set
+# perbandingan adil graph correction vs base: threshold keduanya di-tune di validation
+# set
 #
 # perbandingan utama (ditetapkan sebelum run): graph_correction vs base class weight,
-# metrik utama AUROC, AUPRC, recall_tuned, f1_macro_tuned; cohort mmist dengan fitur penuh dan clingen
+# metrik utama AUROC, AUPRC, recall_tuned, f1_macro_tuned; cohort mmist dengan fitur
+# penuh dan clingen
 #
 #     export KMP_DUPLICATE_LIB_OK=TRUE OMP_NUM_THREADS=1
 #     .venv/bin/python scripts/run_fair_threshold.py
 
 import sys
-import time
 import warnings
 from pathlib import Path
 
@@ -50,7 +51,15 @@ if __name__ == "__main__":
             for ctx in iterate_folds(data, seeds=[seed]):
                 for name, method in methods().items():
                     prob = method(ctx)["prob"]
-                    rows.append(dict(task=task, method=name, seed=ctx.seed, fold=ctx.fold, **evaluate_fold(ctx, prob)))
+                    rows.append(
+                        dict(
+                            task=task,
+                            method=name,
+                            seed=ctx.seed,
+                            fold=ctx.fold,
+                            **evaluate_fold(ctx, prob),
+                        )
+                    )
                 stamp(f"{task} seed={seed} fold={ctx.fold} selesai")
             pd.DataFrame(rows).to_csv(path, index=False)
     print("done")

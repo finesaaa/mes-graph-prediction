@@ -1,4 +1,5 @@
-# ringkasan results/sweep: tabel per missing rate, uji berpasangan, dan angka untuk paper
+# ringkasan results/sweep: tabel per missing rate, uji berpasangan, dan angka untuk
+# paper
 #
 #     .venv/bin/python scripts/summarize_sweep.py
 
@@ -16,7 +17,11 @@ METRICS = ["auroc", "auprc", "recall_tuned", "f1_macro_tuned", "recall_05"]
 
 def load(study):
     files = sorted(glob.glob(str(OUT / f"{study}_*.csv")))
-    return pd.concat(map(pd.read_csv, files), ignore_index=True) if files else pd.DataFrame()
+    return (
+        pd.concat(map(pd.read_csv, files), ignore_index=True)
+        if files
+        else pd.DataFrame()
+    )
 
 
 # uji Wilcoxon berpasangan menurut seed dan fold: a dikurangi b
@@ -25,7 +30,12 @@ def paired(d, a, b, metric):
     y = d[d.method == b].set_index(["seed", "fold"])[metric]
     diff = (x - y).dropna()
     if len(diff) < 5 or not diff.any():
-        return diff.mean() if len(diff) else np.nan, int((diff > 0).sum()), len(diff), 1.0
+        return (
+            diff.mean() if len(diff) else np.nan,
+            int((diff > 0).sum()),
+            len(diff),
+            1.0,
+        )
     return diff.mean(), int((diff > 0).sum()), len(diff), wilcoxon(diff).pvalue
 
 
@@ -46,12 +56,29 @@ if __name__ == "__main__":
     if not s.empty:
         rows = []
         for (task, rate), g in s.groupby(["task", "rate"]):
-            for a, b in [("mes_graph_hybrid", "mes_graph_naive"), ("mes_graph_hybrid", "xgboost"),
-                         ("mes_graph_mes", "mes_graph_naive"), ("mes_graph_hybrid", "transformer_masking"),
-                         ("mes_graph_hybrid", "m3care_style"), ("mes_graph_hybrid", "muse_style"),
-                         ("mes_graph_hybrid", "moddrop")]:
+            for a, b in [
+                ("mes_graph_hybrid", "mes_graph_naive"),
+                ("mes_graph_hybrid", "xgboost"),
+                ("mes_graph_mes", "mes_graph_naive"),
+                ("mes_graph_hybrid", "transformer_masking"),
+                ("mes_graph_hybrid", "m3care_style"),
+                ("mes_graph_hybrid", "muse_style"),
+                ("mes_graph_hybrid", "moddrop"),
+            ]:
                 for m in ["auroc", "auprc", "recall_tuned"]:
                     diff, wins, n, p = paired(g, a, b, m)
-                    rows.append(dict(task=task, rate=rate, a=a, b=b, metric=m, diff=diff, wins=wins, n=n, p=p))
+                    rows.append(
+                        dict(
+                            task=task,
+                            rate=rate,
+                            a=a,
+                            b=b,
+                            metric=m,
+                            diff=diff,
+                            wins=wins,
+                            n=n,
+                            p=p,
+                        )
+                    )
         pd.DataFrame(rows).round(4).to_csv(OUT / "paired_sweep.csv", index=False)
         print("\npaired_sweep.csv written")

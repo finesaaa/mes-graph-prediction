@@ -1,11 +1,13 @@
-# full pipeline: training (resumable) -> metrik per stage (termasuk auroc) -> ranking per dataset
+# full pipeline: training (resumable) -> metrik per stage (termasuk auroc) -> ranking
+# per dataset
 #
 # jalankan dari root repo:
 #   .venv/bin/python scripts/run_pipeline.py                  # semua stage
-#   .venv/bin/python scripts/run_pipeline.py --only report    # hanya agregasi, tanpa training
+#   .venv/bin/python scripts/run_pipeline.py --only report  # tanpa training
 #   .venv/bin/python scripts/run_pipeline.py --only odir thr  # pilih stage
 #   MESGRAPH_QUICK=1 .venv/bin/python scripts/run_pipeline.py # smoke test
-#   --with-notebooks: jalankan notebook 02-05 untuk mmist dan upenn (butuh pip install nbconvert)
+# --with-notebooks: jalankan notebook 02-05 untuk mmist dan upenn (butuh pip install
+# nbconvert)
 
 import argparse
 import os
@@ -29,7 +31,8 @@ NOTEBOOKS = [
     "05_class_imbalance_experiments",
 ]
 
-# mmist dan upenn dari results/, odir dari results/nokw/ karena keyword menyebabkan leakage
+# mmist dan upenn dari results/, odir dari results/nokw/ karena keyword menyebabkan
+# leakage
 MAIN_TASKS = ["mmist-ccrcc", "upenn-gbm"]
 ODIR_TASK = ["odir-5k-binary"]
 SOURCES = [
@@ -50,7 +53,8 @@ SOURCES = [
     ("results/thr", "06_threshold_matched", MAIN_TASKS + ODIR_TASK),
 ]
 
-# metrik utama per dataset: positif jarang -> recall dulu, hampir seimbang -> auroc dan f1 macro
+# metrik utama per dataset: positif jarang -> recall dulu, hampir seimbang -> auroc dan
+# f1 macro
 PRIORITY = {
     "mmist-ccrcc": ["recall_pos", "auroc", "precision_pos", "f1_macro"],
     "odir-5k-binary": ["recall_pos", "auroc", "f1_macro", "precision_pos"],

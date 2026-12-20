@@ -1,4 +1,5 @@
-# set fitur: clinical + genomic saja (clingen) dan kolom klinis ke-15 (asal cohort) pada MMIST-ccRCC
+# set fitur: clinical + genomic saja (clingen) dan kolom klinis ke-15 (asal cohort) pada
+# MMIST-ccRCC
 # base model: xgb, lgbm, cat; tiap base model dijalankan tanpa dan dengan koreksi graph
 # kolom ke-15 (source_tcga) adalah asumsi, bukan definisi dari data
 #
@@ -23,8 +24,12 @@ from mesgraph.experiment import run_experiment  # noqa: E402
 from mesgraph.pipelines import early_fusion  # noqa: E402
 
 TASKS = [
-    "mmist-ccrcc-clingen", "mmist-ccrcc-clingen-src", "mmist-ccrcc-src",
-    "mmist-ccrcc-clingen-full618", "mmist-ccrcc-clingen-src-full618", "mmist-ccrcc-src-full618",
+    "mmist-ccrcc-clingen",
+    "mmist-ccrcc-clingen-src",
+    "mmist-ccrcc-src",
+    "mmist-ccrcc-clingen-full618",
+    "mmist-ccrcc-clingen-src-full618",
+    "mmist-ccrcc-src-full618",
 ]
 BASES = ["xgb", "lgbm", "cat"]
 

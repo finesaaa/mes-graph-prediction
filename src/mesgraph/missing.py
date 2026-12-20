@@ -1,4 +1,5 @@
-# kontrol missing rate buatan: subset pasien lengkap lalu hapus modality secara acak (MCAR)
+# kontrol missing rate buatan: subset pasien lengkap lalu hapus modality secara acak
+# (MCAR)
 
 import copy
 
@@ -24,8 +25,10 @@ def complete_subset(data):
     return subset(data, np.where(keep)[0])
 
 
-# hapus tiap modality (kecuali protected) dengan probabilitas `rate` secara independen per pasien
-# modality protected tidak pernah dihapus, jadi setiap pasien tetap memiliki satu modality
+# hapus tiap modality (kecuali protected) dengan probabilitas `rate` secara independen
+# per pasien
+# modality protected tidak pernah dihapus, jadi setiap pasien tetap memiliki satu
+# modality
 def inject_missing(data, rate, protected, seed=12345):
     rng = np.random.default_rng(seed)
     out = copy.copy(data)

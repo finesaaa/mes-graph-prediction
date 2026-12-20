@@ -7,7 +7,7 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results/confirm"
-RATIO = 0.25  # n_test / n_train of the 5-fold split
+RATIO = 0.25  # n_test / n_train pada split 5-fold
 GROUPS = {"Seeds 0-2": [0, 1, 2], "Seeds 3-5": [3, 4, 5], "Seeds 6-8": [6, 7, 8]}
 TASKS = ["mmist-ccrcc", "upenn-gbm", "odir-5k-binary"]
 V3_FILES = [
@@ -21,7 +21,7 @@ OFFICIAL_FILES = [
     "results/official_s345/official_results.csv",
     "results/official_s678/official_results.csv",
 ]
-# result column of each method as named in the csv files
+# kolom hasil tiap method sesuai nama di file csv
 NAMES = {
     "xgb_cw": "XGBoost (class-weighted)",
     "mes_orig": "MES-Graph w/o expert base, gate",
@@ -30,11 +30,15 @@ NAMES = {
     "muse_official": "MUSE (official)",
     "m3care_official": "M3Care (official)",
 }
-# paired comparisons of the significance table
-TESTS = [("mes_v3", "xgb_cw"), ("mes_v3", "muse_official"), ("mes_v3", "m3care_official")]
+# perbandingan berpasangan untuk tabel signifikansi
+TESTS = [
+    ("mes_v3", "xgb_cw"),
+    ("mes_v3", "muse_official"),
+    ("mes_v3", "m3care_official"),
+]
 
 
-# holm step-down adjustment of a series of p values
+# koreksi holm step-down untuk deretan p value
 def holm(p):
     order = p.sort_values().index
     m, run, adj = len(p), 0.0, {}
@@ -44,14 +48,14 @@ def holm(p):
     return pd.Series(adj)
 
 
-# corrected resampled t-test p value (nadeau and bengio)
+# p value corrected resampled t-test (nadeau dan bengio)
 def corrected_t_p(diff):
     n = len(diff)
     t = diff.mean() / np.sqrt((1 / n + RATIO) * diff.var(ddof=1))
     return 2 * stats.t.sf(abs(t), n - 1)
 
 
-# load the auroc of every method, split and cohort into one frame
+# gabung auroc semua method, split, dan cohort ke satu dataframe
 def load_auroc():
     v3 = pd.concat([pd.read_csv(ROOT / f) for f in V3_FILES])
     v3 = v3.drop_duplicates(["task", "method", "seed", "fold"])
@@ -60,7 +64,7 @@ def load_auroc():
     return pd.concat([v3[cols], off[cols]])
 
 
-# mean auroc per seed group and all splits, with the standard deviation over all splits
+# mean auroc per grup seed dan semua split, dengan std lintas semua split
 def confirm_table(df):
     rows = []
     for task in TASKS:
@@ -76,60 +80,87 @@ def confirm_table(df):
     return pd.DataFrame(rows)
 
 
-# paired tests of the proposed design against the baselines over all splits
+# uji berpasangan proposed design terhadap baseline pada semua split
 def test_table(df):
     rows = []
     for task in TASKS:
-        wide = df[df.task == task].pivot_table(index=["seed", "fold"], columns="method", values="auroc")
+        wide = df[df.task == task].pivot_table(
+            index=["seed", "fold"], columns="method", values="auroc"
+        )
         for a, b in TESTS:
             diff = (wide[a] - wide[b]).dropna()
-            rows.append({
-                "cohort": task, "a": NAMES[a], "b": NAMES[b], "d_auroc": diff.mean(), "wins": int((diff > 0).sum()),
-                "n": len(diff), "p_wilcoxon": stats.wilcoxon(diff).pvalue, "p_t_corrected": corrected_t_p(diff),
-            })
+            rows.append(
+                {
+                    "cohort": task,
+                    "a": NAMES[a],
+                    "b": NAMES[b],
+                    "d_auroc": diff.mean(),
+                    "wins": int((diff > 0).sum()),
+                    "n": len(diff),
+                    "p_wilcoxon": stats.wilcoxon(diff).pvalue,
+                    "p_t_corrected": corrected_t_p(diff),
+                }
+            )
     out = pd.DataFrame(rows)
     out["p_t_corrected_holm"] = holm(out.p_t_corrected)
     out["p_wilcoxon_holm"] = holm(out.p_wilcoxon)
     return out
 
 
-# effect of the graph correction on the expert base per seed group
+# efek graph correction pada expert base per grup seed
 def graph_effect(df):
     rows = []
     for task in TASKS:
-        wide = df[df.task == task].pivot_table(index=["seed", "fold"], columns="method", values="auroc")
+        wide = df[df.task == task].pivot_table(
+            index=["seed", "fold"], columns="method", values="auroc"
+        )
         for label, seeds in {**GROUPS, "All splits": list(range(9))}.items():
             sub = wide[wide.index.get_level_values("seed").isin(seeds)]
             diff = (sub["mes_v3"] - sub["pe_base"]).dropna()
-            rows.append({
-                "cohort": task, "group": label, "d_auroc": diff.mean(), "wins": int((diff > 0).sum()), "n": len(diff),
-                "p_wilcoxon": stats.wilcoxon(diff).pvalue, "p_t_corrected": corrected_t_p(diff),
-            })
+            rows.append(
+                {
+                    "cohort": task,
+                    "group": label,
+                    "d_auroc": diff.mean(),
+                    "wins": int((diff > 0).sum()),
+                    "n": len(diff),
+                    "p_wilcoxon": stats.wilcoxon(diff).pvalue,
+                    "p_t_corrected": corrected_t_p(diff),
+                }
+            )
     return pd.DataFrame(rows)
 
 
-# auroc of the three base learners from the learner-swap run
+# auroc tiga base learner dari run penukaran learner
 def learners_table():
     d = pd.read_csv(ROOT / "results/v3c/mes_v3c_results.csv")
     return d.groupby(["task", "learner", "method"]).auroc.mean().unstack()
 
 
-# auroc of the proposed design with and without the availability mask
+# auroc proposed design dengan dan tanpa availability mask
 def nomask_table():
     d = pd.read_csv(ROOT / "results/nomask/nomask_results.csv")
     d = d[d.method == "proposed"]
-    wide = d.pivot_table(index=["task", "seed", "fold"], columns="variant", values="auroc")
+    wide = d.pivot_table(
+        index=["task", "seed", "fold"], columns="variant", values="auroc"
+    )
     rows = []
     for task in TASKS:
         diff = (wide.loc[task]["mask"] - wide.loc[task]["nomask"]).dropna()
-        rows.append({
-            "cohort": task, "mask": wide.loc[task]["mask"].mean(), "nomask": wide.loc[task]["nomask"].mean(),
-            "splits_nomask_higher": int((diff < 0).sum()), "n": len(diff), "p_wilcoxon": stats.wilcoxon(diff).pvalue,
-        })
+        rows.append(
+            {
+                "cohort": task,
+                "mask": wide.loc[task]["mask"].mean(),
+                "nomask": wide.loc[task]["nomask"].mean(),
+                "splits_nomask_higher": int((diff < 0).sum()),
+                "n": len(diff),
+                "p_wilcoxon": stats.wilcoxon(diff).pvalue,
+            }
+        )
     return pd.DataFrame(rows)
 
 
-# write every table to csv and print it
+# simpan semua tabel ke csv lalu tampilkan
 def main():
     OUT.mkdir(exist_ok=True)
     df = load_auroc()

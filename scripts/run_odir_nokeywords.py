@@ -35,25 +35,25 @@ from sklearn.impute import KNNImputer  # noqa: E402
 from sklearn.model_selection import StratifiedKFold  # noqa: E402
 
 from mesgraph.data import load_task  # noqa: E402
-from mesgraph.experiment import (
+from mesgraph.experiment import (  # noqa: E402
     iterate_folds,
     run_experiment,
     run_or_load,
     save_table,
-)  # noqa: E402
+)
 from mesgraph.graph import build_graph, edge_homophily, graph_impute  # noqa: E402
 from mesgraph.metrics import evaluate  # noqa: E402
-from mesgraph.models import GNNClassifier, MLP, ResidualGNN  # noqa: E402
+from mesgraph.models import MLP, GNNClassifier, ResidualGNN  # noqa: E402
 from mesgraph.pipelines import early_fusion, neural_fusion, proposed_graph  # noqa: E402
 from mesgraph.preprocess import FoldFeatures  # noqa: E402
 from mesgraph.splits import stratify_key  # noqa: E402
-from mesgraph.training import (
+from mesgraph.training import (  # noqa: E402
     fit_predict_sklearn,
     logit,
     predict_torch,
     to_batch,
     train_torch,
-)  # noqa: E402
+)
 
 TASK = ["odir-5k-binary"]
 assert "keywords" not in load_task(TASK[0]).modality_names, "keywords masih ada"
@@ -74,7 +74,8 @@ def stamp(msg):
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
 
 
-# ------------------------------------------------------------------ 02: fusion + ablation
+# ------------------------------------------------------------------ 02: fusion +
+# ablation
 def single_modality(modality):
     def method(ctx):
         k = ctx.ff.names.index(modality)
@@ -137,7 +138,8 @@ def ablation_methods(data):
     return m
 
 
-# ------------------------------------------------------------------ 04: missing modality
+# ------------------------------------------------------------------ 04: missing
+# modality
 def without_mask(ff):
     return FoldFeatures(ff.Z, np.ones_like(ff.A), ff.names)
 
@@ -248,7 +250,8 @@ def fidelity(task):
     return pd.DataFrame(out)
 
 
-# ------------------------------------------------------------------ 05: imputation x imbalance
+# ------------------------------------------------------------------ 05: imputation x
+# imbalance
 def resample_key(y_rows):
     return stratify_key(y_rows, min_count=10)
 
@@ -288,7 +291,8 @@ def combined_methods(data):
     }
 
 
-# ----------------------------------------------------- 03: weighting, quality, graph usage
+# ----------------------------------------------------- 03: weighting, quality, graph
+# usage
 def weighting_methods(data):
     return {
         "w0_naive": proposed_graph(scheme="naive"),
@@ -474,6 +478,7 @@ for name, fn in steps:
     t = time.time()
     fn()
     stamp(
-        f"DONE  {name} in {(time.time() - t) / 60:.1f} min (total {(time.time() - t0) / 60:.1f} min)"
+        f"DONE  {name} in {(time.time() - t) / 60:.1f} min "
+        f"(total {(time.time() - t0) / 60:.1f} min)"
     )
 stamp("ALL DONE")

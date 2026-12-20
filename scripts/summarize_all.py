@@ -1,5 +1,6 @@
 # ringkasan semua ablation baru (med3d, imputation, prediksi neural, set fitur)
-# auroc per split dari prediksi, uji wilcoxon berpasangan pada 15 split, koreksi Holm per keluarga uji dan metrik
+# auroc per split dari prediksi, uji wilcoxon berpasangan pada 15 split, koreksi Holm
+# per keluarga uji dan metrik
 #
 # jalankan dari root repo:
 #     .venv/bin/python scripts/summarize_all.py
@@ -65,7 +66,10 @@ def add(family, label, ta, ma, tb, mb):
 
 T580 = "mmist-ccrcc"
 CTMRI = "mmist-ccrcc-ct_med3d-mri_med3d"
-SETTINGS = [(T580, "mmist-ccrcc-ct_med3d", CTMRI), ("mmist-ccrcc-full618", None, CTMRI + "-full618")]
+SETTINGS = [
+    (T580, "mmist-ccrcc-ct_med3d", CTMRI),
+    ("mmist-ccrcc-full618", None, CTMRI + "-full618"),
+]
 
 # 1) med3d dibanding fitur saat ini
 for base_t, mid_t, full_t in SETTINGS:
@@ -78,17 +82,38 @@ for base_t, mid_t, full_t in SETTINGS:
 for t in sorted(R.task.unique()):
     for b in ("xgb", "lgbm", "cat"):
         if ((R.task == t) & (R.method == f"{b}_class_weight")).any():
-            add("graph_vs_base", f"{t} | {b}", t, f"{b}_class_weight", t, f"{b}_graph_correction")
+            add(
+                "graph_vs_base",
+                f"{t} | {b}",
+                t,
+                f"{b}_class_weight",
+                t,
+                f"{b}_graph_correction",
+            )
     for kind in ("none", "neighmean", "onehop", "diffusion"):
         for b in ("xgb", "cat"):
             if ((R.task == t) & (R.method == f"{kind}__{b}_graph")).any():
-                add("graph_vs_base", f"{t} | {kind} | {b}", t, f"{kind}__{b}", t, f"{kind}__{b}_graph")
+                add(
+                    "graph_vs_base",
+                    f"{t} | {kind} | {b}",
+                    t,
+                    f"{kind}__{b}",
+                    t,
+                    f"{kind}__{b}_graph",
+                )
 
 # 3) imputation dibanding masking saja, per prediktor
 for t in (CTMRI, CTMRI + "-full618"):
     for pred in ("xgb", "xgb_graph", "cat", "cat_graph", "mlp_med3d", "mlp_med3d_mask"):
         for kind in ("neighmean", "onehop", "diffusion"):
-            add("imputation_vs_mask", f"{t} | {kind} | {pred}", t, f"none__{pred}", t, f"{kind}__{pred}")
+            add(
+                "imputation_vs_mask",
+                f"{t} | {kind} | {pred}",
+                t,
+                f"none__{pred}",
+                t,
+                f"{kind}__{pred}",
+            )
 
 # 4) mlp ala med3d dibanding xgboost (masking saja)
 for t in (CTMRI, CTMRI + "-full618"):
@@ -100,9 +125,30 @@ for suffix in ("", "-full618"):
     allf = T580 + suffix
     for b in ("xgb", "lgbm", "cat"):
         for meth in (f"{b}_class_weight", f"{b}_graph_correction"):
-            add("features", f"clingen vs all | {meth}{suffix}", allf, meth, f"mmist-ccrcc-clingen{suffix}", meth)
-            add("features", f"clingen+src vs clingen | {meth}{suffix}", f"mmist-ccrcc-clingen{suffix}", meth, f"mmist-ccrcc-clingen-src{suffix}", meth)
-            add("features", f"all+src vs all | {meth}{suffix}", allf, meth, f"mmist-ccrcc-src{suffix}", meth)
+            add(
+                "features",
+                f"clingen vs all | {meth}{suffix}",
+                allf,
+                meth,
+                f"mmist-ccrcc-clingen{suffix}",
+                meth,
+            )
+            add(
+                "features",
+                f"clingen+src vs clingen | {meth}{suffix}",
+                f"mmist-ccrcc-clingen{suffix}",
+                meth,
+                f"mmist-ccrcc-clingen-src{suffix}",
+                meth,
+            )
+            add(
+                "features",
+                f"all+src vs all | {meth}{suffix}",
+                allf,
+                meth,
+                f"mmist-ccrcc-src{suffix}",
+                meth,
+            )
 
 tests = pd.DataFrame(rows)
 
@@ -126,4 +172,12 @@ tests.to_csv(OUT / "new_ablations_tests.csv", index=False)
 
 print("jumlah uji per keluarga dan metrik, dan yang lolos p < 0,05 (mentah / Holm):")
 g = tests.groupby(["family", "metric"])
-print(pd.DataFrame({"n": g.size(), "p<.05": g.p.apply(lambda s: int((s < .05).sum())), "holm<.05": g.p_holm.apply(lambda s: int((s < .05).sum()))}).to_string())
+print(
+    pd.DataFrame(
+        {
+            "n": g.size(),
+            "p<.05": g.p.apply(lambda s: int((s < 0.05).sum())),
+            "holm<.05": g.p_holm.apply(lambda s: int((s < 0.05).sum())),
+        }
+    ).to_string()
+)

@@ -1,7 +1,8 @@
 # ablation embedding Med3D (CT dan MRI resmi MMIST) dan base model pada MMIST-ccRCC
 #
 # setting fitur: fitur saat ini, + Med3D CT, + Med3D CT dan MRI
-# setting label: os12 (label terkoreksi) dan full618 (vital_status_12 bawaan, 618 pasien)
+# setting label: os12 (label terkoreksi) dan full618 (vital_status_12 bawaan, 618
+# pasien)
 # base model: xgb, lgbm, cat; tiap base model dijalankan tanpa dan dengan koreksi graph
 #
 # jalankan dari root repo:

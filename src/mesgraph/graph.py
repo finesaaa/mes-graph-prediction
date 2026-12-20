@@ -49,7 +49,8 @@ def clinical_modality(ff):
 
 
 # clinical phenotype matching: w_ij = exp(-d_ij^2 / (2 * median(d^2)))
-# d = jarak euclidean embedding klinis; median heuristic dihitung pada pasangan di pool saja
+# d = jarak euclidean embedding klinis; median heuristic dihitung pada pasangan di pool
+# saja
 def clinical_phenotype_matching(ff, pool_idx=None):
     z = ff.Z[clinical_modality(ff)].astype(np.float64)
     sq = (z**2).sum(1)
@@ -72,8 +73,10 @@ def _minmax(e, valid=None):
 # - "equal"       : rata-rata s_ij^m pada M_ij (availability-aware edge)
 # - "correlation" : bobot w_m = |r_m| / sum_{m' in M_ij} |r_m'|
 # - "hybrid"      : w_m = lam / |M_ij| + (1 - lam) * |r_m| / sum |r_m'|
-# - "naive"       : baseline non-availability-aware, cosine pada concatenation zero-filled
-# - "cpm"         : clinical phenotype matching, gaussian rbf pada modality klinis (selalu available)
+# - "naive"       : baseline non-availability-aware, cosine pada concatenation
+# zero-filled
+# - "cpm"         : clinical phenotype matching, gaussian rbf pada modality klinis
+# (selalu available)
 # - "mes_cpm"     : lam * minmax(e_equal) + (1 - lam) * minmax(e_cpm)
 # pasangan tanpa modality bersama (|M_ij| = 0) diberi -inf (tidak boleh jadi edge)
 def similarity_matrix(ff, scheme="hybrid", r=None, lam=0.5, pool_idx=None):
@@ -110,7 +113,8 @@ def similarity_matrix(ff, scheme="hybrid", r=None, lam=0.5, pool_idx=None):
     elif scheme == "hybrid":
         e = lam * e_equal + (1 - lam) * e_corr
     elif scheme == "mes_cpm":
-        # pasangan tanpa modality bersama tidak punya bukti mes -> skor mes 0 setelah normalisasi
+        # pasangan tanpa modality bersama tidak punya bukti mes -> skor mes 0 setelah
+        # normalisasi
         mes = np.where(count > 0, _minmax(e_equal, count > 0), 0.0)
         cpm = _minmax(clinical_phenotype_matching(ff, pool_idx))
         return (lam * mes + (1 - lam) * cpm).astype(np.float32)

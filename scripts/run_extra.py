@@ -1,6 +1,7 @@
 # experiment tambahan: baseline ulang (mmist) dan odir multilabel tanpa keyword
 #
-# - 07_baseline_rerun : clinical+genomic saja (baseline terbaik paper mmist) di split kita
+# - 07_baseline_rerun : clinical+genomic saja (baseline terbaik paper mmist) di split
+# kita
 # - 07_odir_multilabel: odir-5k multilabel tanpa keyword (keyword menurunkan label)
 # hasil ke results/extra/ (quick mode: results/extra/quick/), resumable
 #
@@ -33,13 +34,13 @@ from mesgraph.models import ResidualGNN  # noqa: E402
 from mesgraph.pipelines import early_fusion, proposed_graph  # noqa: E402
 from mesgraph.preprocess import FoldFeatures  # noqa: E402
 from mesgraph.splits import stratify_key  # noqa: E402
-from mesgraph.training import (
+from mesgraph.training import (  # noqa: E402
     fit_predict_sklearn,
     logit,
     predict_torch,
     to_batch,
     train_torch,
-)  # noqa: E402
+)
 
 
 def stamp(msg):

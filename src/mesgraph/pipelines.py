@@ -135,7 +135,8 @@ def proposed_graph(
 
         ff_new, y_new, fit_new, sample_idx = prepare(ctx, ff, ctx.y, ctx.fit_idx)
         if ff_new is not ff:
-            # training node berubah (synthetic node), graph dibangun ulang dengan pool baru
+            # training node berubah (synthetic node), graph dibangun ulang dengan pool
+            # baru
             graph = build_graph(ff_new, y_new, fit_new, scheme, lam, k)
 
         net = ProposedGraphModel(

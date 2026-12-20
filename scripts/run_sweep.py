@@ -1,7 +1,9 @@
 # baseline missing-modality dari literatur dan sweep missing rate buatan
 #
-# study "natural": tiga cohort apa adanya, MES-Graph dibandingkan dengan baseline literatur
-# study "sweep"  : pasien lengkap pada ODIR-5K dan UPenn-GBM, modality dihapus acak (MCAR)
+# study "natural": tiga cohort apa adanya, MES-Graph dibandingkan dengan baseline
+# literatur
+# study "sweep"  : pasien lengkap pada ODIR-5K dan UPenn-GBM, modality dihapus acak
+# (MCAR)
 #                  dengan missing rate 0 sampai 60%, tanpa mengubah label atau split
 #
 # metric utama: AUROC dan AUPRC (tanpa threshold), recall dan F1 macro pada threshold

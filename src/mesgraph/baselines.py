@@ -1,8 +1,10 @@
 # baseline missing-modality dari literatur, ditulis ulang di atas embedding yang sama
 #
 # - moddrop      : modality dropout saat training (neverova et al., 2016)
-# - m3care       : imputation di ruang laten dari neighbor yang mirip, end-to-end (zhang et al., 2022)
-# - muse         : message passing pada graph bipartit patient-modality (wu et al., 2024)
+# - m3care       : imputation di ruang laten dari neighbor yang mirip, end-to-end (zhang
+# et al., 2022)
+# - muse         : message passing pada graph bipartit patient-modality (wu et al.,
+# 2024)
 #
 # semuanya versi yang disederhanakan, bukan kode resmi penulis asli:
 # input embedding fold yang sama, hidden size dan optimizer yang sama dengan model lain,
@@ -66,10 +68,15 @@ def moddrop(p_drop=0.3):
 
 # ------------------------------------------------------------------ m3care
 class M3CareStyle(nn.Module):
-    def __init__(self, dims, out_dim, pool_idx, n, hidden=32, dropout=0.5, k=10, tau=0.1):
+    def __init__(
+        self, dims, out_dim, pool_idx, n, hidden=32, dropout=0.5, k=10, tau=0.1
+    ):
         super().__init__()
         self.enc = nn.ModuleList(
-            [nn.Sequential(nn.Linear(d, hidden), nn.ReLU(), nn.Dropout(dropout)) for d in dims]
+            [
+                nn.Sequential(nn.Linear(d, hidden), nn.ReLU(), nn.Dropout(dropout))
+                for d in dims
+            ]
         )
         pool = torch.zeros(n, dtype=torch.bool)
         pool[torch.as_tensor(pool_idx)] = True
@@ -86,7 +93,8 @@ class M3CareStyle(nn.Module):
         mask = batch["mask"].float()
         h = torch.stack([e(t) for e, t in zip(self.enc, batch["tokens"])], dim=1)
 
-        # ringkasan patient dari modality yang observed, similarity cosine di ruang laten
+        # ringkasan patient dari modality yang observed, similarity cosine di ruang
+        # laten
         s = (h * mask.unsqueeze(-1)).sum(1) / mask.sum(1, keepdim=True).clamp(min=1)
         sn = F.normalize(s, dim=1)
         sim = sn @ sn.T
@@ -100,7 +108,9 @@ class M3CareStyle(nn.Module):
                 out.append(h[:, m])
                 continue
             k = min(self.k, n_donor)
-            top, idx = sim.masked_fill(~donors.unsqueeze(0), float("-inf")).topk(k, dim=1)
+            top, idx = sim.masked_fill(~donors.unsqueeze(0), float("-inf")).topk(
+                k, dim=1
+            )
             w = torch.softmax(top / self.tau, dim=1)
             imputed = (w.unsqueeze(-1) * h[:, m][idx]).sum(1)
             out.append(torch.where(mask[:, m : m + 1] > 0, h[:, m], imputed))
@@ -111,7 +121,12 @@ def m3care_style():
     def method(ctx):
         ff = ctx.ff
         net = M3CareStyle(
-            ff.dims, ctx.out_dim, ctx.fit_idx, ctx.data.n, config.HIDDEN_DIM, config.DROPOUT
+            ff.dims,
+            ctx.out_dim,
+            ctx.fit_idx,
+            ctx.data.n,
+            config.HIDDEN_DIM,
+            config.DROPOUT,
         )
         batch = to_batch(ff)
         net = train_torch(
@@ -147,7 +162,8 @@ class MuseStyle(nn.Module):
             # modality node membaca patient fit pool yang memiliki modality itu
             agg = (pool_w.T @ hp) / pool_w.sum(0).unsqueeze(1).clamp(min=1)
             hm = torch.relu(lm(hm + agg))
-            # patient node membaca modality node yang observed, edge feature = embedding patient
+            # patient node membaca modality node yang observed, edge feature = embedding
+            # patient
             msg = (mask.unsqueeze(-1) * (hm.unsqueeze(0) + z)).sum(1) / count
             hp = self.drop(torch.relu(lp(torch.cat([hp, msg], dim=1))))
         return self.head(torch.cat([hp, mask], dim=1))
@@ -157,7 +173,12 @@ def muse_style():
     def method(ctx):
         ff = ctx.ff
         net = MuseStyle(
-            ff.dims, ctx.out_dim, ctx.fit_idx, ctx.data.n, config.HIDDEN_DIM, config.DROPOUT
+            ff.dims,
+            ctx.out_dim,
+            ctx.fit_idx,
+            ctx.data.n,
+            config.HIDDEN_DIM,
+            config.DROPOUT,
         )
         batch = to_batch(ff)
         net = train_torch(
@@ -168,13 +189,16 @@ def muse_style():
     return method
 
 
-# ------------------------------------------------------------------ mes-graph (koreksi graph)
+# ------------------------------------------------------------------ mes-graph (koreksi
+# graph)
 def _base_xgb_logit(ctx, n_inner=5, base="xgb"):
     key = "base_logit" if base == "xgb" else f"base_logit_{base}"
     if key in ctx.cache:
         return ctx.cache[key]
     X, fit = ctx.ff.concat(with_mask=True), ctx.fit_idx
-    prob = np.asarray(fit_predict_sklearn(base, X[fit], ctx.y[fit], X, seed=ctx.seed), dtype=float)
+    prob = np.asarray(
+        fit_predict_sklearn(base, X[fit], ctx.y[fit], X, seed=ctx.seed), dtype=float
+    )
     skf = StratifiedKFold(n_inner, shuffle=True, random_state=ctx.seed)
     for tr, te in skf.split(fit, stratify_key(ctx.y[fit], min_count=n_inner)):
         prob[fit[te]] = fit_predict_sklearn(
@@ -186,8 +210,12 @@ def _base_xgb_logit(ctx, n_inner=5, base="xgb"):
 
 def graph_correction(scheme="hybrid", base="xgb"):
     def method(ctx):
-        batch = to_batch(ctx.ff, ctx.graph(scheme), base_logit=_base_xgb_logit(ctx, base=base))
-        net = ResidualGNN(batch["x"].shape[1], ctx.out_dim, "gcn", config.HIDDEN_DIM, config.DROPOUT)
+        batch = to_batch(
+            ctx.ff, ctx.graph(scheme), base_logit=_base_xgb_logit(ctx, base=base)
+        )
+        net = ResidualGNN(
+            batch["x"].shape[1], ctx.out_dim, "gcn", config.HIDDEN_DIM, config.DROPOUT
+        )
         torch.nn.init.zeros_(net.head.weight)
         torch.nn.init.zeros_(net.head.bias)
         net = train_torch(
@@ -198,6 +226,9 @@ def graph_correction(scheme="hybrid", base="xgb"):
     return method
 
 
-# probabilitas semua patient -> threshold dari validation set (dipakai untuk metric tuned)
+# probabilitas semua patient -> threshold dari validation set (dipakai untuk metric
+# tuned)
 def val_threshold(ctx, prob):
-    return float(tune_threshold("binary", ctx.y[ctx.val_idx], np.asarray(prob)[ctx.val_idx]))
+    return float(
+        tune_threshold("binary", ctx.y[ctx.val_idx], np.asarray(prob)[ctx.val_idx])
+    )

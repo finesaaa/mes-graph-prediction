@@ -1,9 +1,11 @@
 # baseline paper dijalankan ulang di split dan label kita
 #
-# - 08_mmist_early_fusion : early fusion ala MMIST-ccRCC (Mota et al.), encoder per modality,
+# - 08_mmist_early_fusion : early fusion ala MMIST-ccRCC (Mota et al.), encoder per
+# modality,
 #                           agregasi mean atau cat, opsional reconstruction loss
-# - 08_odir_cnn           : fine-tuning CNN end-to-end ala OIA-ODIR, ResNet-50 bersama untuk
-#                           mata kiri dan kanan, fusi SUM, label binary normal (tanpa keyword)
+# - 08_odir_cnn           : fine-tuning CNN end-to-end ala OIA-ODIR, ResNet-50 bersama
+# untuk
+# mata kiri dan kanan, fusi SUM, label binary normal (tanpa keyword)
 # hasil ke results/extra/ (quick mode: results/extra/quick/), resumable per step
 #
 # catatan: CNN hanya seed 0 x 5 fold (15 fold terlalu berat untuk fine-tuning gambar)
@@ -43,11 +45,13 @@ def stamp(msg):
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
 
 
-# ---------------------------------------------------------------- mmist early fusion paper
+# ---------------------------------------------------------------- mmist early fusion
+# paper
 
 
+# encoder per modality -> agregasi (mean atau cat) -> classifier, opsional
+# reconstruction
 class PaperEarlyFusion(nn.Module):
-    """encoder per modality -> agregasi (mean atau cat) -> classifier, opsional reconstruction."""
 
     def __init__(self, dims, agg="mean", reconstruct=False, hidden=32, dropout=0.5):
         super().__init__()
@@ -57,12 +61,16 @@ class PaperEarlyFusion(nn.Module):
             for d in dims
         )
         fused = hidden if agg == "mean" else hidden * len(dims)
-        self.head = nn.Sequential(nn.Linear(fused, hidden), nn.ReLU(), nn.Linear(hidden, 1))
+        self.head = nn.Sequential(
+            nn.Linear(fused, hidden), nn.ReLU(), nn.Linear(hidden, 1)
+        )
         if reconstruct:
             self.decoders = nn.ModuleList(nn.Linear(fused, d) for d in dims)
 
     def forward(self, xs, avail):
-        h = [enc(x) * avail[:, [k]] for k, (enc, x) in enumerate(zip(self.encoders, xs))]
+        h = [
+            enc(x) * avail[:, [k]] for k, (enc, x) in enumerate(zip(self.encoders, xs))
+        ]
         if self.agg == "mean":
             fused = torch.stack(h).sum(0) / avail.sum(1, keepdim=True).clamp(min=1)
         else:
@@ -79,7 +87,9 @@ def paper_early_fusion(agg, reconstruct, rec_weight=0.1):
         fit, val = torch.tensor(ctx.fit_idx), torch.tensor(ctx.val_idx)
         net = PaperEarlyFusion(ctx.ff.dims, agg, reconstruct)
         loss_fn = nn.BCEWithLogitsLoss(pos_weight=pos_weight(ctx.y[ctx.fit_idx]))
-        opt = torch.optim.Adam(net.parameters(), lr=config.LR, weight_decay=config.WEIGHT_DECAY)
+        opt = torch.optim.Adam(
+            net.parameters(), lr=config.LR, weight_decay=config.WEIGHT_DECAY
+        )
 
         def total_loss(idx):
             logit, fused = net(xs, avail)
@@ -133,8 +143,8 @@ MEAN = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
 STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
 
 
+# semua foto fundus -> uint8 (n, 2, 3, 224, 224), di-cache ke disk
 def load_images(data):
-    """semua foto fundus -> uint8 (n, 2, 3, 224, 224), di-cache ke disk."""
     from PIL import Image
 
     tag = "quick" if config.QUICK else "full"
@@ -155,8 +165,8 @@ def load_images(data):
     return np.load(path, mmap_mode="r")
 
 
+# resnet-50 bersama untuk kedua mata, fitur dijumlah (fusi sum), satu logit
 class SumFusionCNN(nn.Module):
-    """ResNet-50 bersama untuk kedua mata, fitur dijumlah (fusi SUM), satu logit."""
 
     def __init__(self):
         super().__init__()
@@ -191,7 +201,11 @@ def cnn_sum_fusion(images, epochs, lr=1e-4, batch=32):
         out = []
         with torch.no_grad():
             for s in range(0, len(idx), 64):
-                out.append(torch.sigmoid(net(to_input(images[idx[s : s + 64]], device, False))).cpu())
+                out.append(
+                    torch.sigmoid(
+                        net(to_input(images[idx[s : s + 64]], device, False))
+                    ).cpu()
+                )
         return torch.cat(out).numpy()
 
     def method(ctx):
@@ -221,10 +235,14 @@ def cnn_sum_fusion(images, epochs, lr=1e-4, batch=32):
             yv = ctx.y[val]
             v = float(
                 nn.functional.binary_cross_entropy(
-                    torch.tensor(pv).clamp(1e-6, 1 - 1e-6), torch.tensor(yv, dtype=torch.float32)
+                    torch.tensor(pv).clamp(1e-6, 1 - 1e-6),
+                    torch.tensor(yv, dtype=torch.float32),
                 )
             )
-            stamp(f"  seed={ctx.seed} fold={ctx.fold} epoch={ep + 1}/{epochs} val_bce={v:.4f}")
+            stamp(
+                f"  seed={ctx.seed} fold={ctx.fold} "
+                f"epoch={ep + 1}/{epochs} val_bce={v:.4f}"
+            )
             if v < best:
                 best, state = v, copy.deepcopy(net.state_dict())
         net.load_state_dict(state)
@@ -250,7 +268,9 @@ def odir_methods(data):
 steps = [
     (
         "08_mmist_early_fusion",
-        lambda: run_experiment("08_mmist_early_fusion", mmist_methods, tasks=["mmist-ccrcc"]),
+        lambda: run_experiment(
+            "08_mmist_early_fusion", mmist_methods, tasks=["mmist-ccrcc"]
+        ),
     ),
     (
         "08_odir_cnn",

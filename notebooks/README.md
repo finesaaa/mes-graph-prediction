@@ -22,6 +22,7 @@ Komponen bersama ada di `src/mesgraph/`:
 | `preprocess.py` | embedding per modality (imputer, scaler, pca di-fit di fit set) |
 | `graph.py` | edge availability-aware, correlation-aware, hybrid, knn graph, graph imputation, homophily |
 | `models.py` | mlp, cross-attention, multimodal transformer, gnn, proposed graph model |
+| `mes.py` | MES-Graph: expert base, supervised graph, gated residual gnn, eval_metrics |
 | `training.py` | loss (weighted bce, focal), full-batch trainer, wrapper lr dan xgboost |
 | `pipelines.py` | method yang dipakai ulang lintas stage |
 | `experiment.py` | protokol seed × fold, evaluasi, simpan dan load hasil |

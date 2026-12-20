@@ -1,10 +1,12 @@
 # varian imputation graph untuk missing modality (training-free)
 #
-# neighmean : rata-rata berbobot e_ij dari top-k donor di pool (graph_impute di graph.py)
-# onehop    : rata-rata tanpa bobot dari tetangga langsung di graph kNN yang memiliki modality tersebut
+# neighmean : rata-rata berbobot e_ij dari top-k donor di pool (graph_impute di
+# graph.py)
+# onehop    : rata-rata tanpa bobot dari tetangga langsung di graph kNN yang memiliki
+# modality tersebut
 # diffusion : feature propagation multi-hop, nilai yang diamati di-reset di tiap iterasi
 #
-# semua varian hanya memakai pasien fit set sebagai sumber, dan tidak memakai label.
+# semua varian hanya memakai pasien fit set sebagai sumber, dan tidak memakai label
 # availability mask A tidak diubah
 
 import numpy as np
@@ -37,7 +39,8 @@ def graph_impute_onehop(ff, graph, k=10):
 
 # feature propagation: X <- W X dengan W = adjacency kNN ter-normalisasi baris,
 # entri yang diamati dikembalikan ke nilai asli di tiap iterasi
-# pasien yang tidak terjangkau tetap pada nilai awal (0 = mean pada ruang yang sudah di-scale)
+# pasien yang tidak terjangkau tetap pada nilai awal (0 = mean pada ruang yang sudah
+# di-scale)
 def graph_impute_diffusion(ff, graph, steps=10):
     n = ff.A.shape[0]
     nbrs, wts = _in_neighbors(graph, n)

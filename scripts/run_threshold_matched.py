@@ -5,7 +5,8 @@
 #   xgb_f1_thr       xgboost tanpa balancing, threshold memaksimalkan f1 macro
 #   xgb_bacc_thr     xgboost tanpa balancing, threshold memaksimalkan balanced accuracy
 #   xgb_cw_bacc_thr  xgboost class weight, threshold memaksimalkan balanced accuracy
-#   graph_bacc_thr   proposed graph class weight, threshold memaksimalkan balanced accuracy
+# graph_bacc_thr   proposed graph class weight, threshold memaksimalkan balanced
+# accuracy
 # 05_imbalance_lite -> results/nokw/ (odir binary): i0, i1, i3, i4, i6
 #
 # jalankan dari root repo (macOS: dua env var wajib):
@@ -48,7 +49,8 @@ def stamp(msg):
 
 
 def tune_bacc(y_val, p_val, grid=np.linspace(0.05, 0.95, 91)):
-    # threshold yang memaksimalkan balanced accuracy pada validation, seri -> titik tengah
+    # threshold yang memaksimalkan balanced accuracy pada validation, seri -> titik
+    # tengah
     scores = np.array(
         [balanced_accuracy_score(y_val, (p_val >= t).astype(int)) for t in grid]
     )

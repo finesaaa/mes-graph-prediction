@@ -65,8 +65,16 @@ def main():
     df["sig_holm_metric"] = df["p_holm_metric"] < 0.05
     out = ROOT / "results/summary" / "ptests_holm.csv"
     df.round(4).to_csv(out, index=False)
-    print(len(df), "tests;", df.sig_raw.sum(), "raw;", df.sig_holm_metric.sum(),
-          "Holm/metric;", df.sig_holm_all.sum(), "Holm/all")
+    print(
+        len(df),
+        "tests;",
+        df.sig_raw.sum(),
+        "raw;",
+        df.sig_holm_metric.sum(),
+        "Holm/metric;",
+        df.sig_holm_all.sum(),
+        "Holm/all",
+    )
     print(df[df.sig_raw].round(4).to_string(index=False))
 
 

@@ -28,7 +28,8 @@ def patient_folds(data, seed, n_folds):
     return list(skf.split(np.zeros(data.n), key))
 
 
-# bagi training fold jadi fit set (training) dan validation set (early stopping, threshold)
+# bagi training fold jadi fit set (training) dan validation set (early stopping,
+# threshold)
 def split_fit_val(train_idx, y, seed, val_size):
     key = stratify_key(np.asarray(y)[train_idx])
     fit_idx, val_idx = train_test_split(

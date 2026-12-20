@@ -72,7 +72,8 @@ def os12_label(event, time_days):
 # ---------------------------------------------------------------- mmist-ccrcc
 
 
-# rata-rata semua file embedding Med3D (512-d) milik tiap pasien, nan jika pasien tidak punya file
+# rata-rata semua file embedding Med3D (512-d) milik tiap pasien, nan jika pasien tidak
+# punya file
 def _mean_med3d(root, folder, ids):
     files = {}
     for f in sorted((root / folder).glob("*.npz")):
@@ -80,7 +81,9 @@ def _mean_med3d(root, folder, ids):
     x = np.full((len(ids), 512), np.nan, dtype=np.float32)
     for i, pid in enumerate(ids):
         if pid in files:
-            x[i] = np.mean([np.load(f)["arr_0"].reshape(-1) for f in files[pid]], axis=0)
+            x[i] = np.mean(
+                [np.load(f)["arr_0"].reshape(-1) for f in files[pid]], axis=0
+            )
     return x
 
 
@@ -88,7 +91,8 @@ def _mean_med3d(root, folder, ids):
 # label: "os12" (label dari survival_os.csv, censored dibuang) atau "released"
 # (vital_status_12 bawaan, 618 pasien, death = 0 pada file bawaan)
 # clingen: hanya modality clinical dan genomic (tanpa wsi, ct, mri)
-# clin_source: tambah kolom ke-15 pada clinical, yaitu asal cohort (1 = TCGA, 0 = CPTAC) dari prefix case_id
+# clin_source: tambah kolom ke-15 pada clinical, yaitu asal cohort (1 = TCGA, 0 = CPTAC)
+# dari prefix case_id
 # kolom ini asumsi, karena data hanya memuat 14 kolom klinis non-label
 def load_mmist(med3d=(), label="os12", clingen=False, clin_source=False):
     root = DATA_DIR / "mmist-ccrcc"
@@ -162,7 +166,12 @@ def load_mmist(med3d=(), label="os12", clingen=False, clin_source=False):
         "wsi": wsi_avail,
         "ct": ct_avail,
     }
-    kinds = {"clinical": "tabular", "genomic": "tabular", "wsi": "embedding", "ct": "tabular"}
+    kinds = {
+        "clinical": "tabular",
+        "genomic": "tabular",
+        "wsi": "embedding",
+        "ct": "tabular",
+    }
     names = {
         "clinical": clin_cols,
         "genomic": gen_cols,
@@ -235,7 +244,8 @@ def load_upenn():
     root = DATA_DIR / "upenn-gbm"
     clin = pd.read_csv(root / "UPENN-GBM_clinical_info_v2.1.csv")
 
-    # patient id = bagian sebelum suffix timepoint, hanya scan baseline (_11) yang dipakai
+    # patient id = bagian sebelum suffix timepoint, hanya scan baseline (_11) yang
+    # dipakai
     clin["pid"] = clin["ID"].str.rsplit("_", n=1).str[0]
     clin["timepoint"] = clin["ID"].str.rsplit("_", n=1).str[1]
     n_scans = len(clin)
@@ -249,7 +259,8 @@ def load_upenn():
     ids = clin["pid"].to_numpy()
     n = len(clin)
 
-    # clinical: gender, age, kps, extent of resection ("Not Available" -> missing feature value)
+    # clinical: gender, age, kps, extent of resection ("Not Available" -> missing
+    # feature value)
     kps = pd.to_numeric(clin["KPS"], errors="coerce")
     gtr = clin["GTR_over90percent"].map({"Y": 1.0, "N": 0.0})
     x_clin = np.column_stack(
@@ -275,7 +286,8 @@ def load_upenn():
         "molecular": ["idh1_mutated", "mgmt_methylated"],
     }
 
-    # radiomics captk per kelompok sekuens mri, region ET/NC yang tidak ada -> missing feature value
+    # radiomics captk per kelompok sekuens mri, region ET/NC yang tidak ada -> missing
+    # feature value
     for group, sequences in UPENN_GROUPS.items():
         blocks, names, avail = [], [], np.zeros(n, bool)
         for seq in sequences:
@@ -286,7 +298,8 @@ def load_upenn():
                 f = f.drop(columns="SubjectID").set_index(pid)
                 f = f[~f.index.duplicated()].reindex(ids)
                 if region == "ED":
-                    # edema selalu ada jika sekuens tersedia, jadi jadi penanda availability
+                    # edema selalu ada jika sekuens tersedia, jadi jadi penanda
+                    # availability
                     avail |= f.notna().any(axis=1).to_numpy()
                 blocks.append(_signed_log(f.to_numpy(dtype=float)))
                 names += list(f.columns)
@@ -391,7 +404,9 @@ def load_task(name):
         return load_mmist()
     if name.startswith("mmist-ccrcc-"):
         parts = name.split("-")[2:]
-        med3d = tuple(m for m in ("ct_med3d", "mri_med3d") if m.replace("_med3d", "") in parts)
+        med3d = tuple(
+            m for m in ("ct_med3d", "mri_med3d") if m.replace("_med3d", "") in parts
+        )
         return load_mmist(
             med3d=med3d,
             label="released" if "full618" in parts else "os12",

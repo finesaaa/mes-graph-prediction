@@ -1,4 +1,5 @@
-# ringkas hasil results/extra: AUROC dihitung dari prob per (seed, fold), lalu dirata-rata
+# ringkas hasil results/extra: AUROC dihitung dari prob per (seed, fold), lalu
+# dirata-rata
 # jalankan dari root repo: .venv/bin/python scripts/summarize_extra.py
 
 from pathlib import Path

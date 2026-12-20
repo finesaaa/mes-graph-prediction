@@ -64,11 +64,13 @@ class CrossAttentionFusion(nn.Module):
     def encode(self, batch):
         h, mask = self.tok(batch["tokens"], batch["mask"])
 
-        # token tidak boleh attend ke dirinya sendiri (cross, bukan self) dan ke modality missing
+        # token tidak boleh attend ke dirinya sendiri (cross, bukan self) dan ke
+        # modality missing
         eye = torch.eye(self.M, dtype=torch.bool, device=h.device)
         block = eye.unsqueeze(0) | ~mask.unsqueeze(1)  # (n, M, M), true = diblok
 
-        # patient dengan satu modality: query boleh attend ke dirinya sendiri (hindari softmax nan)
+        # patient dengan satu modality: query boleh attend ke dirinya sendiri (hindari
+        # softmax nan)
         is_empty = block.all(-1, keepdim=True)
         block = torch.where(is_empty, ~mask.unsqueeze(1), block)
         block = block.repeat_interleave(self.attn.num_heads, dim=0)
@@ -221,18 +223,23 @@ class ProposedGraphModel(nn.Module):
         return self.head(torch.cat([z, g, mask], dim=1))
 
 
-# early fusion neural ala MeD-3D: encoder MLP per modality -> concatenation -> classifier MLP
+# early fusion neural ala MeD-3D: encoder MLP per modality -> concatenation ->
+# classifier MLP
 # use_mask=True menambahkan availability mask ke concatenation (modifikasi)
 class MeD3DFusion(nn.Module):
     def __init__(self, dims, out_dim, emb=128, hidden=128, dropout=0.5, use_mask=False):
         super().__init__()
         self.use_mask = use_mask
         self.encoders = nn.ModuleList(
-            nn.Sequential(nn.Linear(d, emb), nn.ReLU(), nn.Dropout(dropout)) for d in dims
+            nn.Sequential(nn.Linear(d, emb), nn.ReLU(), nn.Dropout(dropout))
+            for d in dims
         )
         in_dim = emb * len(dims) + (len(dims) if use_mask else 0)
         self.head = nn.Sequential(
-            nn.Linear(in_dim, hidden), nn.ReLU(), nn.Dropout(dropout), nn.Linear(hidden, out_dim)
+            nn.Linear(in_dim, hidden),
+            nn.ReLU(),
+            nn.Dropout(dropout),
+            nn.Linear(hidden, out_dim),
         )
 
     def forward(self, batch):

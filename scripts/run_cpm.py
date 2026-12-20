@@ -34,7 +34,13 @@ from mesgraph.graph import edge_homophily  # noqa: E402
 from mesgraph.models import ResidualGNN  # noqa: E402
 from mesgraph.pipelines import proposed_graph  # noqa: E402
 from mesgraph.splits import stratify_key  # noqa: E402
-from mesgraph.training import fit_predict_sklearn, logit, predict_torch, to_batch, train_torch  # noqa: E402
+from mesgraph.training import (  # noqa: E402
+    fit_predict_sklearn,
+    logit,
+    predict_torch,
+    to_batch,
+    train_torch,
+)
 
 TASKS = ["mmist-ccrcc", "upenn-gbm", "odir-5k-binary"]
 SCHEMES = ["equal", "hybrid", "cpm", "mes_cpm"]
@@ -45,10 +51,14 @@ def base_xgb_logit(ctx, n_inner=5):
     if "base_logit" in ctx.cache:
         return ctx.cache["base_logit"]
     X, fit = ctx.ff.concat(with_mask=True), ctx.fit_idx
-    prob = np.asarray(fit_predict_sklearn("xgb", X[fit], ctx.y[fit], X, seed=ctx.seed), dtype=float)
+    prob = np.asarray(
+        fit_predict_sklearn("xgb", X[fit], ctx.y[fit], X, seed=ctx.seed), dtype=float
+    )
     skf = StratifiedKFold(n_inner, shuffle=True, random_state=ctx.seed)
     for tr, te in skf.split(fit, stratify_key(ctx.y[fit], min_count=n_inner)):
-        prob[fit[te]] = fit_predict_sklearn("xgb", X[fit[tr]], ctx.y[fit[tr]], X[fit[te]], seed=ctx.seed)
+        prob[fit[te]] = fit_predict_sklearn(
+            "xgb", X[fit[tr]], ctx.y[fit[tr]], X[fit[te]], seed=ctx.seed
+        )
     ctx.cache["base_logit"] = logit(prob)
     return ctx.cache["base_logit"]
 
@@ -57,10 +67,14 @@ def base_xgb_logit(ctx, n_inner=5):
 def residual_correction(scheme):
     def method(ctx):
         batch = to_batch(ctx.ff, ctx.graph(scheme), base_logit=base_xgb_logit(ctx))
-        net = ResidualGNN(batch["x"].shape[1], ctx.out_dim, "gcn", config.HIDDEN_DIM, config.DROPOUT)
+        net = ResidualGNN(
+            batch["x"].shape[1], ctx.out_dim, "gcn", config.HIDDEN_DIM, config.DROPOUT
+        )
         torch.nn.init.zeros_(net.head.weight)
         torch.nn.init.zeros_(net.head.bias)
-        net = train_torch(net, batch, ctx.y, ctx.fit_idx, ctx.val_idx, "class_weight", seed=ctx.seed)
+        net = train_torch(
+            net, batch, ctx.y, ctx.fit_idx, ctx.val_idx, "class_weight", seed=ctx.seed
+        )
         return {"prob": predict_torch(net, batch)}
 
     return method
@@ -85,9 +99,17 @@ def graph_quality():
         for ctx in iterate_folds(data):
             for scheme in SCHEMES:
                 g = ctx.graph(scheme)
-                rows.append({"task": task, "seed": ctx.seed, "fold": ctx.fold, "scheme": scheme,
-                             "homophily": edge_homophily(g.edge_index, data.y, ctx.test_idx),
-                             "density": g.edge_index.shape[1] / (len(data.y) * (len(ctx.fit_idx) - 1))})
+                rows.append(
+                    {
+                        "task": task,
+                        "seed": ctx.seed,
+                        "fold": ctx.fold,
+                        "scheme": scheme,
+                        "homophily": edge_homophily(g.edge_index, data.y, ctx.test_idx),
+                        "density": g.edge_index.shape[1]
+                        / (len(data.y) * (len(ctx.fit_idx) - 1)),
+                    }
+                )
     return pd.DataFrame(rows)
 
 

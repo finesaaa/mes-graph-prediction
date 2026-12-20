@@ -1,35 +1,36 @@
-# M3Care and MUSE from the authors' official repositories, adapted to the shared
-# frozen embeddings and the patient-level protocol of this study.
+# M3Care dan MUSE dari repositori resmi penulisnya, diadaptasi ke embedding beku
+# bersama dan protokol patient-level penelitian ini
 #
-#   external/M3Care  github.com/choczhang/M3Care  (no license file: loaded at run
-#                    time from the notebook, never copied into this repository)
+#   external/M3Care  github.com/choczhang/M3Care  (tanpa file lisensi: dimuat saat
+#                    runtime dari notebook, tidak pernah disalin ke repo ini)
 #   external/MUSE    github.com/zzachw/MUSE       (MIT)
 #
-# What is official, unchanged:
-#   M3Care: guassian_kernel, GraphConvolution, MM_transformer_encoder (with its
-#           MultiHeadedAttention, SublayerConnection, PositionalEncoding), and the
-#           forward logic: per-modality kernel similarity with simiProj/eps mixing,
-#           learnable threshold, two GCN layers per modality, weight1/weight2 gate,
-#           token-type embeddings, two transformer encoders, proj1 + out_layer.
-#   MUSE:   FFNEncoder, MML (GNNStack, EdgeSAGEConv, edgedrop, unsupervised and
-#           supervised contrastive losses, classifier); the forward body is the
-#           official one with the three hard-coded modalities generalized to M.
+# yang resmi dan tidak diubah:
+#   M3Care: guassian_kernel, GraphConvolution, MM_transformer_encoder (beserta
+#           MultiHeadedAttention, SublayerConnection, PositionalEncoding), dan logika
+#           forward: kernel similarity per modality dengan campuran simiProj/eps,
+#           threshold yang dipelajari, dua layer gcn per modality, gate weight1/weight2,
+#           token-type embedding, dua transformer encoder, proj1 + out_layer
+#   MUSE:   FFNEncoder, MML (GNNStack, EdgeSAGEConv, edgedrop, loss contrastive
+#           unsupervised dan supervised, classifier); isi forward sama dengan versi
+#           resmi, dengan tiga modality yang di-hardcode digeneralisasi menjadi M
 #
-# What is adapted (reported in the paper):
-#   - input encoders: the official image/text/time-series encoders are replaced by
-#     one linear (M3Care) or FFNEncoder (MUSE) per frozen modality embedding
-#   - M3Care treats every modality as possibly missing (the official ODIR code only
-#     treats the diagnostic text as missing, and that text is label leakage here)
-#   - M3Care adjacency is masked on the donor side only (neighbor j must observe m),
-#     as described in the paper; the official notebook masks with m_i * m_j, which
-#     leaves a patient with a missing modality without neighbors
-#   - M3Care uses the full node set with only fit-set patients as donors, so no test
-#     patient feeds another patient's imputation, and a patient is never its own donor
-#     (with self-loops only fit patients saw their own features through the GCN, and
-#     the model did not transfer to validation and test patients); the 1e-7 auxiliary
-#     norm loss is dropped
-#   - shared protocol hyperparameters: hidden 32, dropout 0.5, Adam 1e-3, weight decay
-#     1e-3, class-weighted BCE, early stopping on validation loss
+# yang diadaptasi (dilaporkan di paper):
+#   - input encoder: encoder image/text/time-series resmi diganti
+#     satu linear (M3Care) atau FFNEncoder (MUSE) per embedding modality beku
+#   - M3Care menganggap setiap modality bisa missing (kode ODIR resmi hanya
+#     menganggap teks diagnosis bisa missing, dan teks itu label leakage di sini)
+#   - adjacency M3Care di-mask hanya di sisi donor (neighbor j harus mengamati m),
+#     seperti di paper; notebook resmi memakai m_i * m_j, yang membuat
+#     patient dengan modality missing tanpa neighbor
+# - M3Care memakai seluruh node dengan donor hanya fit-set patient, jadi tidak ada test
+# patient yang mengisi imputation patient lain, dan patient tidak pernah menjadi donor
+# dirinya
+#     (dengan self-loop hanya fit patient yang melihat fiturnya sendiri lewat gcn, dan
+#     model tidak transfer ke validation dan test patient); auxiliary norm loss 1e-7
+#     dibuang
+#   - hyperparameter protokol bersama: hidden 32, dropout 0.5, Adam 1e-3, weight decay
+#     1e-3, bce class-weighted, early stopping pada validation loss
 
 import ast
 import copy
@@ -52,20 +53,38 @@ EXT = config.ROOT / "external"
 # ------------------------------------------------------------------ loading
 _M3 = None
 _M3_NAMES = {
-    "clones", "LayerNorm", "attention", "MultiHeadedAttention", "PositionwiseFeedForward",
-    "PositionalEncoding", "SublayerConnection", "MM_transformer_encoder", "euclidean_dist",
-    "guassian_kernel", "GraphConvolution", "length_to_mask", "init_weights",
+    "clones",
+    "LayerNorm",
+    "attention",
+    "MultiHeadedAttention",
+    "PositionwiseFeedForward",
+    "PositionalEncoding",
+    "SublayerConnection",
+    "MM_transformer_encoder",
+    "euclidean_dist",
+    "guassian_kernel",
+    "GraphConvolution",
+    "length_to_mask",
+    "init_weights",
 }
 
 
+# jalankan (exec) class dan fungsi yang dibutuhkan dari notebook resmi
 def m3care_namespace():
-    """Exec the needed class and function definitions from the official notebook."""
     global _M3
     if _M3 is None:
         nb = json.loads((EXT / "M3Care" / "ODIR" / "M3Care.ipynb").read_text())
-        ns = {"torch": torch, "nn": nn, "F": F, "np": np, "math": math, "copy": copy,
-              "Parameter": nn.Parameter, "Variable": torch.autograd.Variable,
-              "device": torch.device("cpu")}
+        ns = {
+            "torch": torch,
+            "nn": nn,
+            "F": F,
+            "np": np,
+            "math": math,
+            "copy": copy,
+            "Parameter": nn.Parameter,
+            "Variable": torch.autograd.Variable,
+            "device": torch.device("cpu"),
+        }
         for cell in nb["cells"]:
             if cell["cell_type"] != "code":
                 continue
@@ -73,10 +92,19 @@ def m3care_namespace():
                 tree = ast.parse("".join(cell["source"]))
             except SyntaxError:
                 continue
-            defs = [n for n in tree.body
-                    if isinstance(n, (ast.ClassDef, ast.FunctionDef)) and n.name in _M3_NAMES]
+            defs = [
+                n
+                for n in tree.body
+                if isinstance(n, (ast.ClassDef, ast.FunctionDef))
+                and n.name in _M3_NAMES
+            ]
             if defs:
-                exec(compile(ast.Module(body=defs, type_ignores=[]), "M3Care.ipynb", "exec"), ns)
+                exec(
+                    compile(
+                        ast.Module(body=defs, type_ignores=[]), "M3Care.ipynb", "exec"
+                    ),
+                    ns,
+                )
         missing = _M3_NAMES - set(ns)
         assert not missing, f"not found in the M3Care notebook: {missing}"
         _M3 = ns
@@ -98,7 +126,9 @@ def muse_modules():
     global _MUSE
     if _MUSE is None:
         gnn = _load_file("muse_gnn", EXT / "MUSE" / "src" / "core" / "gnn.py")
-        ffn = _load_file("muse_ffn", EXT / "MUSE" / "src" / "encoder" / "ffn_encoder.py")
+        ffn = _load_file(
+            "muse_ffn", EXT / "MUSE" / "src" / "encoder" / "ffn_encoder.py"
+        )
         _MUSE = (gnn.MML, ffn.FFNEncoder)
     return _MUSE
 
@@ -115,9 +145,16 @@ class M3CareOfficial(nn.Module):
         self.relu, self.sigmoid = nn.ReLU(), nn.Sigmoid()
         self.dropout = nn.Dropout(p=dropout)
         self.bn = nn.BatchNorm1d(hidden)
-        self.simiProj = ns["clones"](nn.Sequential(
-            nn.Linear(hidden, hidden), nn.ReLU(), nn.Linear(hidden, hidden), nn.ReLU(),
-            nn.Linear(hidden, hidden)), M)
+        self.simiProj = ns["clones"](
+            nn.Sequential(
+                nn.Linear(hidden, hidden),
+                nn.ReLU(),
+                nn.Linear(hidden, hidden),
+                nn.ReLU(),
+                nn.Linear(hidden, hidden),
+            ),
+            M,
+        )
         self.eps = nn.ParameterList([nn.Parameter(torch.ones(1) + 1) for _ in range(M)])
         self.threshold = nn.Parameter(torch.ones(1) + 1)
         self.GCN = ns["clones"](ns["GraphConvolution"](hidden, hidden, bias=True), M)
@@ -127,10 +164,20 @@ class M3CareOfficial(nn.Module):
         self.token_type_embeddings = nn.Embedding(M, hidden)
         self.token_type_embeddings.apply(ns["init_weights"])
         heads = 4 if hidden % 4 == 0 else 1
-        self.MM_model = ns["MM_transformer_encoder"](input_dim=hidden, d_model=hidden,
-                                                     MHD_num_head=heads, d_ff=hidden * 4, output_dim=1)
-        self.MM_model2 = ns["MM_transformer_encoder"](input_dim=hidden, d_model=hidden,
-                                                      MHD_num_head=1, d_ff=hidden * 4, output_dim=1)
+        self.MM_model = ns["MM_transformer_encoder"](
+            input_dim=hidden,
+            d_model=hidden,
+            MHD_num_head=heads,
+            d_ff=hidden * 4,
+            output_dim=1,
+        )
+        self.MM_model2 = ns["MM_transformer_encoder"](
+            input_dim=hidden,
+            d_model=hidden,
+            MHD_num_head=1,
+            d_ff=hidden * 4,
+            output_dim=1,
+        )
         self.proj1 = nn.Linear(hidden * M, hidden * 2)
         self.out_layer = nn.Linear(hidden * 2, out_dim)
         pool = torch.zeros(n, dtype=torch.bool)
@@ -138,24 +185,27 @@ class M3CareOfficial(nn.Module):
         self.register_buffer("pool", pool)
 
     def forward(self, batch):
-        mask = batch["mask"].float()                              # N x M
+        mask = batch["mask"].float()  # n x M
         h = [self.relu(e(t)) for e, t in zip(self.enc, batch["tokens"])]
 
-        # official similarity: two kernels mixed by eps, summed over shared modalities
+        # similarity resmi: dua kernel dicampur dengan eps, dijumlah pada modality
+        # bersama
         num, den = 0.0, 0.0
         for m in range(self.M):
-            k1 = self.kernel(self.bn(self.relu(self.simiProj[m](h[m]))), kernel_mul=2.0, kernel_num=3)
+            k1 = self.kernel(
+                self.bn(self.relu(self.simiProj[m](h[m]))), kernel_mul=2.0, kernel_num=3
+            )
             k2 = self.kernel(self.bn(h[m]), kernel_mul=2.0, kernel_num=3)
             km = ((1 - self.sigmoid(self.eps[m])) * k1 + self.sigmoid(self.eps[m])) * k2
-            shared = mask[:, m:m + 1] * mask[:, m:m + 1].T
+            shared = mask[:, m : m + 1] * mask[:, m : m + 1].T
             num = num + km * shared
             den = den + shared
         sim = num / den.clamp(min=1)
         sim = self.relu(sim - self.sigmoid(self.threshold)[0])
         sim = sim + (sim > 0) * self.sigmoid(self.threshold)[0].detach()
 
-        # imputation by two GCN layers; donors = fit-set patients that observe m,
-        # excluding the patient itself so that fit and test nodes are treated alike
+        # imputation dengan dua layer gcn; donor = fit-set patient yang mengamati m,
+        # tanpa patient itu sendiri supaya node fit dan test diperlakukan sama
         final = []
         not_self = 1.0 - torch.eye(len(mask))
         for m in range(self.M):
@@ -166,11 +216,12 @@ class M3CareOfficial(nn.Module):
             w1 = torch.sigmoid(self.weight1[m](g))
             w2 = torch.sigmoid(self.weight2[m](h[m]))
             w1 = w1 / (w1 + w2)
-            obs = mask[:, m:m + 1] > 0
+            obs = mask[:, m : m + 1] > 0
             final.append(torch.where(obs, w1 * g + (1 - w1) * h[m], g))
 
         z0 = torch.stack(final, dim=1) + self.token_type_embeddings(
-            torch.arange(self.M).unsqueeze(0).expand(len(mask), -1))
+            torch.arange(self.M).unsqueeze(0).expand(len(mask), -1)
+        )
         att_mask = torch.ones(len(mask), 1, self.M, dtype=torch.int)
         z1 = self.relu(self.MM_model(z0, att_mask))
         z2 = self.relu(self.MM_model2(z1, att_mask))
@@ -181,9 +232,18 @@ class M3CareOfficial(nn.Module):
 def m3care_official():
     def method(ctx):
         ff = ctx.ff
-        net = M3CareOfficial(ff.dims, ctx.out_dim, ctx.fit_idx, ctx.data.n, config.HIDDEN_DIM, config.DROPOUT)
+        net = M3CareOfficial(
+            ff.dims,
+            ctx.out_dim,
+            ctx.fit_idx,
+            ctx.data.n,
+            config.HIDDEN_DIM,
+            config.DROPOUT,
+        )
         batch = to_batch(ff)
-        net = train_torch(net, batch, ctx.y, ctx.fit_idx, ctx.val_idx, "class_weight", seed=ctx.seed)
+        net = train_torch(
+            net, batch, ctx.y, ctx.fit_idx, ctx.val_idx, "class_weight", seed=ctx.seed
+        )
         return {"prob": predict_torch(net, batch)}
 
     return method
@@ -194,20 +254,36 @@ class MuseOfficial(nn.Module):
     def __init__(self, dims, hidden=32, dropout=0.5, ffn_layers=2, gnn_layers=2):
         super().__init__()
         MML, FFNEncoder = muse_modules()
-        self.enc = nn.ModuleList([FFNEncoder(input_dim=d, hidden_dim=hidden, output_dim=hidden,
-                                             num_layers=ffn_layers, dropout_prob=dropout) for d in dims])
+        self.enc = nn.ModuleList(
+            [
+                FFNEncoder(
+                    input_dim=d,
+                    hidden_dim=hidden,
+                    output_dim=hidden,
+                    num_layers=ffn_layers,
+                    dropout_prob=dropout,
+                )
+                for d in dims
+            ]
+        )
         self.mapper = nn.ModuleList([nn.Linear(hidden, hidden) for _ in dims])
         self.dropout_layer = nn.Dropout(dropout)
-        self.mml = MML(num_modalities=len(dims), hidden_channels=hidden, normalize_embs=None,
-                       num_layers=gnn_layers, dropout=dropout, num_classes=1)
+        self.mml = MML(
+            num_modalities=len(dims),
+            hidden_channels=hidden,
+            normalize_embs=None,
+            num_layers=gnn_layers,
+            dropout=dropout,
+            num_classes=1,
+        )
 
     def embed(self, tokens, flag):
         xs = []
         for m, (enc, mp) in enumerate(zip(self.enc, self.mapper)):
             e = mp(enc(tokens[m]))
-            e = e.masked_fill(~flag[:, m:m + 1], 0.0)
+            e = e.masked_fill(~flag[:, m : m + 1], 0.0)
             xs.append(self.dropout_layer(e) if self.training else e)
-        return torch.stack(xs, dim=1)                            # B x M x H
+        return torch.stack(xs, dim=1)  # b x M x H
 
     def _graph(self, x, x_flag):
         mml, b, hdim = self.mml, x.size(0), x.size(2)
@@ -219,7 +295,7 @@ class MuseOfficial(nn.Module):
         return mml.gnn(nodes, ea, ei)[:b]
 
     def loss(self, tokens, flag, y, pos_weight):
-        # official MML.forward with x1..x3 generalized to M modalities
+        # MML.forward resmi dengan x1..x3 digeneralisasi ke M modality
         mml = self.mml
         x, x_flag = self.embed(tokens, flag), flag
         z = self._graph(x, x_flag)
@@ -227,7 +303,9 @@ class MuseOfficial(nn.Module):
         u = F.normalize(mml.cl_projection(z), dim=-1)
         au = F.normalize(mml.cl_projection(az), dim=-1)
         unsup = mml.unsup_ce_loss(torch.matmul(u, au.t()) * mml.tau)
-        sup = mml.sup_ce_loss(torch.matmul(u, u.t()) * mml.tau, torch.matmul(u, au.t()) * mml.tau, y)
+        sup = mml.sup_ce_loss(
+            torch.matmul(u, u.t()) * mml.tau, torch.matmul(u, au.t()) * mml.tau, y
+        )
         logits = mml.classifier(z).squeeze(-1)
         cls = F.binary_cross_entropy_with_logits(logits, y, pos_weight=pos_weight)
         return 0.5 * unsup + 0.5 * sup + cls
@@ -240,7 +318,7 @@ class MuseOfficial(nn.Module):
 def _muse_logits(net, batch, idx, bs=512):
     out = []
     for s in range(0, len(idx), bs):
-        i = idx[s:s + bs]
+        i = idx[s : s + bs]
         out.append(net.logits([t[i] for t in batch["tokens"]], batch["mask"][i]))
     return torch.cat(out)
 
@@ -255,24 +333,29 @@ def muse_official(bs=512):
         pos = float(y[fit].sum())
         pos_weight = torch.tensor((len(fit) - pos) / max(pos, 1.0))
         net = MuseOfficial(ctx.ff.dims, config.HIDDEN_DIM, config.DROPOUT)
-        opt = torch.optim.Adam(net.parameters(), lr=config.LR, weight_decay=config.WEIGHT_DECAY)
+        opt = torch.optim.Adam(
+            net.parameters(), lr=config.LR, weight_decay=config.WEIGHT_DECAY
+        )
         rng = np.random.default_rng(ctx.seed)
         best, best_state, wait = np.inf, copy.deepcopy(net.state_dict()), 0
         for _ in range(config.EPOCHS):
             net.train()
             perm = rng.permutation(fit)
             for s in range(0, len(perm), bs):
-                i = perm[s:s + bs]
+                i = perm[s : s + bs]
                 if len(i) < 2:
                     continue
                 opt.zero_grad()
-                loss = net.loss([t[i] for t in batch["tokens"]], batch["mask"][i], y[i], pos_weight)
+                loss = net.loss(
+                    [t[i] for t in batch["tokens"]], batch["mask"][i], y[i], pos_weight
+                )
                 loss.backward()
                 opt.step()
             net.eval()
             with torch.no_grad():
-                vl = F.binary_cross_entropy_with_logits(_muse_logits(net, batch, val), y[val],
-                                                        pos_weight=pos_weight).item()
+                vl = F.binary_cross_entropy_with_logits(
+                    _muse_logits(net, batch, val), y[val], pos_weight=pos_weight
+                ).item()
             if vl < best - 1e-4:
                 best, best_state, wait = vl, copy.deepcopy(net.state_dict()), 0
             else:
@@ -282,7 +365,9 @@ def muse_official(bs=512):
         net.load_state_dict(best_state)
         net.eval()
         with torch.no_grad():
-            prob = torch.sigmoid(_muse_logits(net, batch, np.arange(ctx.data.n))).numpy()
+            prob = torch.sigmoid(
+                _muse_logits(net, batch, np.arange(ctx.data.n))
+            ).numpy()
         return {"prob": prob}
 
     return method

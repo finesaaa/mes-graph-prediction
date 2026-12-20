@@ -8,7 +8,7 @@ Tiga dataset dipakai: MMIST-ccRCC, UPenn-GBM, dan ODIR-5K. Evaluasi memakai pati
 
 ```
 data/        dataset mentah dan feature, satu folder per dataset (lihat README di dalamnya)
-src/mesgraph/  komponen bersama: data loader, graph, model, training, metrics
+src/mesgraph/  komponen bersama: data loader, graph, model, MES-Graph (mes.py), training, metrics
 notebooks/   satu notebook per stage eksperimen, ditambah notebook figure
 scripts/     skrip eksperimen yang lebih panjang dan analisis hasil
 results/     output CSV semua eksperimen
@@ -98,4 +98,4 @@ Dua batasan. Pertama, baris studi lain di Table comparison with published result
 
 ## Figure
 
-`notebooks/07_paper_figures.ipynb` membuat `fig_graph_viz.pdf` dan `fig_ct_mnar_diag.pdf` di `figures/`. `framework.pdf` diekspor dari `figures/framework.drawio`, dan `experiments.drawio` serta `med3d_plan.drawio` adalah diagram sumber lain.
+`notebooks/07_paper_figures.ipynb` membuat `fig_graph_viz.pdf` dan `fig_ct_mnar_diag.pdf` di `figures/`. `framework.pdf` diekspor dari `figures/framework.drawio`.
